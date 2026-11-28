@@ -1,0 +1,50 @@
+name: Hoshi Civic & Brownfield Sweep
+
+on:
+  workflow_dispatch:
+    inputs:
+      county_fips:
+        description: '5-digit County FIPS Code (e.g., 17201 for Winnebago IL, 36029 for Erie NY)'
+        required: true
+        default: '17201'
+        type: string
+      site_limit:
+        description: 'Max EPA FRS / Brownfield facilities to harvest'
+        required: true
+        default: '25'
+        type: string
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  harvest-civic-compendium:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout hoshi-engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Civic & Brownfield Harvester
+        env:
+          COUNTY_FIPS: ${{ github.event.inputs.county_fips || '17201' }}
+        run: |
+          python hoshi/civic_harvester.py "${COUNTY_FIPS}"
+
+      - name: Commit Verified Compendium to canon/
+        run: |
+          git config user.name "hoshi-bot"
+          git config user.email "hoshi-bot@://github.com"
+          git add canon/
+          if ! git diff --staged --quiet; then
+            git commit -m "Hoshi Civic Sweep: Verified Brownfield Compendium for FIPS ${{ github.event.inputs.county_fips || '17201' }}"
+            git push
+          else
+            echo "No changes to canon/."
+          fi
