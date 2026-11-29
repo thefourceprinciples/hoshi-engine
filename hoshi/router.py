@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .cuc_runes import evaluate_hoshi_rune_gate
 from .db import DB_PATH, get_conn, json_dumps, latest_identity_state
 from .garden import handle_garden_command
 from .parser import ParsedSignal, clamp, parse_signal, sanitize_capsules, save_parsed_signal
@@ -80,6 +81,8 @@ def response_for_subspace(subspace: str, signal: ParsedSignal, state: Dict[str, 
         "CHRONOVISOR": "Chronovisor layer active. Temporal anchors, entities, and sequence hypotheses are being reconstructed.",
     }
     return responses.get(subspace, state.get("response_text") or "State holding.")
+
+
 def insert_memory(
     text: str, memory_kind: str, role_mode: str, anchor_strength: float,
     stability_weight: float, drift_risk: float, tags: Optional[List[str]] = None,
@@ -367,9 +370,14 @@ def engine_step(text: str, db_path: Path = DB_PATH) -> Dict[str, Any]:
             (signal.raw_text, response_text, next_subspace, coherence_score, role_signature, " | ".join(notes)),
         )
 
+    final_state = latest_identity_state(db_path)
+    rune_gate = evaluate_hoshi_rune_gate(final_state, payload_text=signal.normalized_text)
+    final_state["rune_gate"] = rune_gate
+
     return {
         "signal": signal.as_dict(),
-        "state": latest_identity_state(db_path),
+        "state": final_state,
+        "rune_gate": rune_gate,
         "bridge_id": bridge_id,
         "response_text": response_text,
         "structured_result": structured_result,
