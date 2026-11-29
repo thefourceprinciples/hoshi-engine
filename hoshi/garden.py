@@ -6,6 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .cuc_runes import compute_sigillum_sha256
 from .db import DB_PATH, get_conn, json_dumps, json_loads
 
 VALID_STAGES = {
@@ -57,10 +58,17 @@ def init_garden_db(db_path: Path = DB_PATH) -> None:
                 fruit_json TEXT DEFAULT '[]',
                 mycelium_json TEXT DEFAULT '[]',
                 quarantine_notes TEXT DEFAULT '',
+                rune_sig TEXT DEFAULT 'ᛢ → ᛥ → ᛪ',
+                sha256 TEXT DEFAULT '',
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
             """
         )
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(garden_seeds)").fetchall()}
+        if "rune_sig" not in cols:
+            conn.execute("ALTER TABLE garden_seeds ADD COLUMN rune_sig TEXT DEFAULT 'ᛢ → ᛥ → ᛪ'")
+        if "sha256" not in cols:
+            conn.execute("ALTER TABLE garden_seeds ADD COLUMN sha256 TEXT DEFAULT ''")
 
 
 def plant_seed(
@@ -71,6 +79,8 @@ def plant_seed(
     status: str = "seed",
     return_phrase: str = "",
     quarantine_notes: str = "",
+    rune_sig: str = "ᛢ → ᛥ → ᛪ",
+    sha256: str = "",
     db_path: Path = DB_PATH,
 ) -> Dict[str, Any]:
     init_garden_db(db_path)
@@ -81,14 +91,15 @@ def plant_seed(
         stage = "seed"
     shelfmark = f"ALMANAC::{almanac_zone_for(code)}::{clean_bed}::{code}"
     ret = return_phrase.strip() or f"Return to {name.strip()}."
+    digest = sha256.strip() or compute_sigillum_sha256(f"{code}|{name.strip()}|{clean_bed}|{invariant.strip()}")
 
     with closing(get_conn(db_path)) as conn, conn:
         conn.execute(
             """
             INSERT INTO garden_seeds (
                 framework_id, name, bed, almanac_shelfmark,
-                status, one_line_invariant, return_phrase, quarantine_notes
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                status, one_line_invariant, return_phrase, quarantine_notes, rune_sig, sha256
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(framework_id) DO UPDATE SET
                 name = excluded.name,
                 bed = excluded.bed,
@@ -97,32 +108,33 @@ def plant_seed(
                 one_line_invariant = excluded.one_line_invariant,
                 return_phrase = excluded.return_phrase,
                 quarantine_notes = excluded.quarantine_notes,
+                rune_sig = excluded.rune_sig,
+                sha256 = excluded.sha256,
                 updated_at = CURRENT_TIMESTAMP
             """,
-            (code, name.strip(), clean_bed, shelfmark, stage, invariant.strip(), ret, quarantine_notes.strip()),
+            (code, name.strip(), clean_bed, shelfmark, stage, invariant.strip(), ret, quarantine_notes.strip(), rune_sig.strip(), digest),
         )
     return water_framework(code, level=1, db_path=db_path) or {}
-
-
 def update_stage(fr_id: str, stage: str, note: str = "", db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
     init_garden_db(db_path)
     code = fr_id.upper().strip()
     clean_stage = stage.lower().strip()
     if clean_stage not in VALID_STAGES:
         clean_stage = "rooted"
+    new_sig = "ᛰ → ᚺ → ᛁ" if clean_stage == "quarantined" else ("ᛟ → ᛞ → ᛪ" if clean_stage == "tree" else "ᛢ → ᛥ → ᛪ")
     with closing(get_conn(db_path)) as conn, conn:
         row = conn.execute("SELECT framework_id FROM garden_seeds WHERE framework_id = ?", (code,)).fetchone()
         if not row:
             return None
         if note.strip():
             conn.execute(
-                "UPDATE garden_seeds SET status = ?, quarantine_notes = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
-                (clean_stage, note.strip(), code),
+                "UPDATE garden_seeds SET status = ?, quarantine_notes = ?, rune_sig = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
+                (clean_stage, note.strip(), new_sig, code),
             )
         else:
             conn.execute(
-                "UPDATE garden_seeds SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
-                (clean_stage, code),
+                "UPDATE garden_seeds SET status = ?, rune_sig = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
+                (clean_stage, new_sig, code),
             )
     return water_framework(code, level=1, db_path=db_path)
 
@@ -143,7 +155,7 @@ def list_garden_seeds(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
 
 
 def build_cas_field_card(seed: Dict[str, Any]) -> Dict[str, Any]:
-    """Minimalist CAS Pocket Field Card enriched with CUC v0.2 Darkness/Propensity."""
+    """Minimalist CAS Pocket Field Card enriched with CUC v0.2 Darkness/Propensity & 32-Rune Seal."""
     stage_coherence = {
         "tree": 0.96,
         "fruiting": 0.94,
@@ -159,6 +171,8 @@ def build_cas_field_card(seed: Dict[str, Any]) -> Dict[str, Any]:
     coherence = stage_coherence.get(str(seed.get("status", "seed")).lower(), 0.60)
     darkness = round(max(0.0, 0.25 * (1.0 - coherence) + (0.20 if seed.get("quarantine_notes") else 0.0)), 4)
     q_cuc = round(coherence * math.exp(-darkness), 4)
+    rune_sig = seed.get("rune_sig") or ("ᛰ → ᚺ → ᛁ" if darkness > 0.150 else "ᛢ → ᛥ → ᛪ")
+    digest = seed.get("sha256") or compute_sigillum_sha256(f"{seed['framework_id']}|{seed['name']}|{seed['one_line_invariant']}")
 
     return {
         "cas_id": f"{seed['framework_id']} | {seed['name']} [{seed['status'].upper()}]",
@@ -166,6 +180,8 @@ def build_cas_field_card(seed: Dict[str, Any]) -> Dict[str, Any]:
         "invariant": seed["one_line_invariant"],
         "fruit_count": len(seed.get("fruit", [])),
         "gate_status": seed.get("quarantine_notes") or "CLEAR",
+        "rune_sig": rune_sig,
+        "sigillum_sha256": digest,
         "cuc_v02_status": {
             "coherence_C": coherence,
             "darkness_D": darkness,
@@ -197,6 +213,8 @@ def water_framework(fr_id: str, level: int = 1, db_path: Path = DB_PATH) -> Opti
             "almanac_shelfmark": seed["almanac_shelfmark"],
             "one_line_invariant": seed["one_line_invariant"],
             "return_phrase": seed["return_phrase"],
+            "rune_sig": seed.get("rune_sig", "ᛢ → ᛥ → ᛪ"),
+            "sha256": seed.get("sha256", ""),
             "cas_field_card": build_cas_field_card(seed),
         }
     return {
@@ -216,8 +234,18 @@ def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[s
         flags=re.IGNORECASE,
     )
     if plant_match:
-        fr_id, name, bed, invariant = plant_match.groups()
-        planted = plant_seed(fr_id, name, invariant, bed=bed, status="seed", db_path=db_path)
+        fr_id, name, bed, raw_inv = plant_match.groups()
+        rune_sig = "ᛢ → ᛥ → ᛪ"
+        sha_tag = ""
+        tag_match = re.search(r"\s*\[([^|\]]+)\s*\|\s*SHA256:([a-fA-F0-9]+)\]\s*$", raw_inv)
+        if tag_match:
+            rune_sig = tag_match.group(1).strip()
+            sha_tag = tag_match.group(2).strip()
+            raw_inv = raw_inv[: tag_match.start()].strip()
+        planted = plant_seed(
+            fr_id, name, raw_inv, bed=bed, status="seed",
+            rune_sig=rune_sig, sha256=sha_tag, db_path=db_path,
+        )
         return {"command": "PLANT", **planted}
 
     stage_match = re.match(
