@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoshi Identity Engine — Local Archive &amp; 32-Rune CUC Workstation</title>
+  <style>
+    :root {
+      --bg: #080c12;
+      --panel: #0f1621;
+      --panel-alt: #0a0f17;
+      --border: #1e2d42;
+      --glow: rgba(56, 189, 248, 0.32);
+      --text: #e2e8f0;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --inv: #c084fc;
+      --font-ui: system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-rune: "Segoe UI Historic", "Noto Sans Runic", "Apple Symbols", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; letter-spacing: 0.08em; color: var(--accent); font-family: var(--font-mono); }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--muted);
+    }
+    .pill.live { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
+    .pill.offline { color: var(--warn); border-color: rgba(251, 191, 36, 0.45); }
+    .rune-sig {
+      font-family: var(--font-rune);
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #070b10;
+      border: 1px solid var(--glow);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .rune-sig.halt { color: var(--err); border-color: rgba(248, 113, 113, 0.65); }
+    main {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 340px 1fr 380px;
+      gap: 16px;
+      flex: 1;
+    }
+    @media (max-width: 1120px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+    }
+    .metric-lbl { font-size: 0.68rem; color: var(--muted); }
+    .metric-val { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .rune-inline { font-family: var(--font-rune); color: var(--accent); margin-right: 4px; }
+    .capsule-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cap-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--glow);
+      color: var(--accent);
+    }
+    textarea, input, select {
+      width: 100%;
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text);
+      border: 1px solid var(--glow);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    button:hover, button.primary {
+      background: var(--accent);
+      color: #061018;
+      font-weight: 700;
+    }
+    pre.output-box {
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .seed-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ok);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+    }
+    .seed-card.quarantined { border-left-color: var(--err); }
+    .seed-card.seed { border-left-color: var(--warn); }
+    .seed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      margin-bottom: 4px;
+    }
+    .seed-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .mem-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .mem-head {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>HOSHI IDENTITY ENGINE // CORE ARCHIVE</h1>
+      <span class="pill offline" id="conn-pill">CONNECTING TO 127.0.0.1:5001...</span>
+      <div class="rune-sig" id="hoshi-rune-sig" title="Active 4th Ætt CUC Gate Signature">ᛢ → ᛥ → ᛪ</div>
+    </div>
+    <div class="btn-row">
+      <button onclick="refreshAll()">Sync State</button>
+      <button onclick="sendCommand('Garden Harvest')">Garden Harvest</button>
+      <button onclick="exportAlmanacJson()">Export Almanac JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT COLUMN: HOSHI STATE & 32-RUNE CUC TELEMETRY -->
+    <section class="panel">
+      <h2>
+        <span>Identity &amp; Subspace State</span>
+        <span id="subspace-badge" style="color:var(--ok);">REFLECTIVE (ᛗ)</span>
+      </h2>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᛥ</span>COHERENCE (C)</div>
+          <div class="metric-val" id="m-coherence">0.720</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᛰ</span>DARKNESS D(t)</div>
+          <div class="metric-val" id="m-darkness">0.120</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᛯ</span>FOURCE SCORE</div>
+          <div class="metric-val" id="m-fource">0.610</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᚾ</span>CONSTRAINT</div>
+          <div class="metric-val" id="m-constraint">0.180</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᛉ</span>CONTAM RISK</div>
+          <div class="metric-val" id="m-contam">0.020</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl"><span class="rune-inline">ᛡ</span>PROPENSITY Q</div>
+          <div class="metric-val" id="m-qcuc">0.541</div>
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <div class="metric-lbl"><span class="rune-inline">ᛪ</span>SIGILLUM SHA-256 SEAL</div>
+        <div id="m-sha" style="font-size:0.7rem; color:var(--accent); word-break:break-all; margin-top:4px;">computing...</div>
+      </div>
+
+      <h2>Active Capsules</h2>
+      <div class="capsule-wrap" id="capsule-list">
+        <span class="cap-tag">HOSHI</span>
+        <span class="cap-tag">REFLECTIVE</span>
+      </div>
+
+      <h2>Recent SQLite Δ-Fragments</h2>
+      <div class="scroll-list" id="memory-list" style="max-height:260px;"></div>
+    </section>
+
+    <!-- CENTER COLUMN: SIGNAL ROUTER, CHRONOVISOR & MANIFEST CONSOLE -->
+    <section class="panel">
+      <h2>Signal Router &amp; Garden Command Console</h2>
+      <textarea id="cmd-input" placeholder="Enter signal, Plant FR-010 | Name | CORE | Invariant, Water FR-010 at Level 2, Chronovisor query, or HOSHI_MANIFEST_START block..." onkeydown="if(event.key==='Enter' && (event.ctrlKey || event.metaKey)){event.preventDefault();submitInput();}"></textarea>
+
+      <div class="btn-row">
+        <button class="primary" onclick="submitInput()">Process Signal (Ctrl+Enter)</button>
+        <button onclick="insertTemplate('plant')">+ Plant Seed</button>
+        <button onclick="insertTemplate('water')">+ Water FR-001</button>
+        <button onclick="insertTemplate('chronovisor')">+ Chronovisor Query</button>
+        <button onclick="insertTemplate('manifest')">+ Manifest Block</button>
+      </div>
+
+      <h2>Structured Engine Output &amp; CAS Field Card</h2>
+      <pre class="output-box" id="engine-output">[READY] Hoshi Identity Engine &amp; 32-Rune CUC Gate online.
+Submit a signal or Garden Almanac command above to inspect state transitions, Chronovisor reconstructions, and CAS Field Cards.</pre>
+    </section>
+    <!-- RIGHT COLUMN: THE FARMER'S ALMANAC -->
+    <section class="panel">
+      <h2>
+        <span>The Farmer's Almanac</span>
+        <span id="almanac-count">0 SEEDS</span>
+      </h2>
+
+      <div style="display:flex; gap:6px;">
+        <select id="zone-filter" onchange="renderAlmanac()">
+          <option value="ALL">All Zones (000–400)</option>
+          <option value="ZONE-000">ZONE-000 // Core Systems</option>
+          <option value="ZONE-100">ZONE-100 // Tools &amp; Artifacts</option>
+          <option value="ZONE-200">ZONE-200 // Research &amp; Models</option>
+          <option value="ZONE-300">ZONE-300 // Market &amp; Ventures</option>
+          <option value="ZONE-400">ZONE-400 // Practice &amp; Stewardship</option>
+        </select>
+        <input type="text" id="seed-search" placeholder="Filter FR-id or keyword..." oninput="renderAlmanac()" />
+      </div>
+
+      <div class="scroll-list" id="almanac-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.location.protocol.startsWith("http") && window.location.port === "5001"
+      ? ""
+      : "http://127.0.0.1:5001";
+
+    const SUBSPACE_RUNES = {
+      REFLECTIVE: "ᛗ",
+      BRIDGE: "ᛖ",
+      EXECUTION: "ᚱ",
+      ARCHIVE: "ᛟ",
+      IDENTITY: "ᛏ",
+      CHRONOVISOR: "ᛇ"
+    };
+
+    let backendOnline = false;
+    let cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
+    let cachedMemories = [];
+
+    async function computeSha256(str) {
+      if (!window.crypto || !crypto.subtle) return "local-non-https-context";
+      const buf = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function evaluateLocalGate(st) {
+      const c = Number(st.coherence_score ?? 0.72);
+      const k = Number(st.constraint_score ?? 0.18);
+      const contam = Number(st.contamination_risk ?? 0.02);
+      const amb = Number(st.ambiguity_score ?? 0.12);
+      const sub = String(st.active_subspace || "REFLECTIVE").toUpperCase();
+      const d = Math.max(0, 0.25 * (1 - c) + 0.25 * k + 0.35 * contam + 0.15 * amb);
+      const q = (c * Math.exp(-d)) / (1 + k);
+
+      let sig = "ᛢ → ᛥ → ᛪ";
+      let halted = false;
+      if (contam > 0.35 || d > 0.150) {
+        sig = "ᛰ → ᚺ → ᛁ";
+        halted = true;
+      } else if (c <= 0) {
+        sig = "ᛡ → ᚾ → ᛉ";
+        halted = true;
+      } else if (amb > 0.40) {
+        sig = "ᛈ → ᛒ → ᛢ";
+      }
+      return {
+        signature: sig,
+        halted,
+        subspace_rune: SUBSPACE_RUNES[sub] || "ᛗ",
+        coherence_C: c,
+        darkness_D: d,
+        propensity_Q_CUC: q
+      };
+    }
+
+    async function renderState(st) {
+      const gate = st.rune_gate || evaluateLocalGate(st);
+      const sub = String(st.active_subspace || "REFLECTIVE").toUpperCase();
+      document.getElementById("subspace-badge").textContent = `${sub} (${gate.subspace_rune || "ᛗ"})`;
+      document.getElementById("m-coherence").textContent = Number(st.coherence_score ?? 0.72).toFixed(3);
+      document.getElementById("m-darkness").textContent = Number(gate.darkness_D ?? 0.08).toFixed(3);
+      document.getElementById("m-fource").textContent = Number(st.fource_score ?? 0.61).toFixed(3);
+      document.getElementById("m-constraint").textContent = Number(st.constraint_score ?? 0.18).toFixed(3);
+      document.getElementById("m-contam").textContent = Number(st.contamination_risk ?? 0.02).toFixed(3);
+      document.getElementById("m-qcuc").textContent = Number(gate.propensity_Q_CUC ?? 0.54).toFixed(3);
+
+      const sigEl = document.getElementById("hoshi-rune-sig");
+      sigEl.textContent = gate.signature;
+      sigEl.classList.toggle("halt", Boolean(gate.halted));
+
+      const sha = gate.sigillum_sha256 || await computeSha256(`HOSHI|${sub}|C=${gate.coherence_C}|D=${gate.darkness_D}|SIG=${gate.signature}`);
+      document.getElementById("m-sha").textContent = sha;
+
+      const caps = st.active_capsules || ["HOSHI", sub];
+      document.getElementById("capsule-list").innerHTML = caps
+        .map(c => `<span class="cap-tag">${String(c)}</span>`)
+        .join("");
+    }
+
+    async function refreshAll() {
+      const pill = document.getElementById("conn-pill");
+      try {
+        const [sRes, aRes, mRes] = await Promise.all([
+          fetch(`${API_BASE}/api/state`, { signal: AbortSignal.timeout(1500) }),
+          fetch(`${API_BASE}/api/almanac`, { signal: AbortSignal.timeout(1500) }),
+          fetch(`${API_BASE}/api/memories`, { signal: AbortSignal.timeout(1500) })
+        ]);
+        if (!sRes.ok) throw new Error("API unavailable");
+        backendOnline = true;
+        pill.textContent = "LIVE SQLITE VAULT (127.0.0.1:5001)";
+        pill.className = "pill live";
+
+        const st = await sRes.json();
+        cachedAlmanac = await aRes.json();
+        cachedMemories = await mRes.json();
+        await renderState(st);
+      } catch (_) {
+        backendOnline = false;
+        pill.textContent = "STANDALONE CACHE MODE (Start HOSHI_WEB=1 for SQLite)";
+        pill.className = "pill offline";
+        cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
+        await renderState({
+          active_subspace: "REFLECTIVE",
+          coherence_score: 0.789,
+          constraint_score: 0.14,
+          fource_score: 0.66,
+          contamination_risk: 0.01,
+          ambiguity_score: 0.08,
+          active_capsules: ["HOSHI", "REFLECTIVE", "CUC-32"]
+        });
+      }
+      renderAlmanac();
+      renderMemories();
+    }
+    function renderAlmanac() {
+      const zone = document.getElementById("zone-filter").value;
+      const q = document.getElementById("seed-search").value.trim().toLowerCase();
+      const filtered = cachedAlmanac.filter(s => {
+        const shelf = String(s.almanac_shelfmark || "");
+        const zoneOk = zone === "ALL" || shelf.includes(zone);
+        const textOk = !q || `${s.framework_id} ${s.name} ${s.one_line_invariant} ${shelf}`.toLowerCase().includes(q);
+        return zoneOk && textOk;
+      });
+
+      document.getElementById("almanac-count").textContent = `${filtered.length} / ${cachedAlmanac.length} SEEDS`;
+      const list = document.getElementById("almanac-list");
+      if (!filtered.length) {
+        list.innerHTML = `<div style="color:var(--muted); font-size:0.8rem;">No matching Almanac entries. Use <code>+ Plant Seed</code> to add one.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(s => {
+        const stClass = s.status === "quarantined" ? "quarantined" : (s.status === "seed" ? "seed" : "");
+        const sig = s.rune_sig || "ᛢ → ᛥ → ᛪ";
+        const shaShort = s.sha256 ? ` | SHA:${s.sha256.slice(0, 10)}…` : "";
+        return `
+          <div class="seed-card ${stClass}">
+            <div class="seed-top">
+              <strong>${s.framework_id} · ${s.name}</strong>
+              <span style="font-family:var(--font-rune); color:var(--accent);">${sig} [${String(s.status || "seed").toUpperCase()}]</span>
+            </div>
+            <div>${s.one_line_invariant}</div>
+            <div class="seed-meta">${s.almanac_shelfmark}${shaShort}</div>
+            <div class="btn-row" style="margin-top:6px;">
+              <button onclick="sendCommand('Water ${s.framework_id} at Level 2')">Water</button>
+              <button onclick="sendCommand('Promote ${s.framework_id}')">Promote</button>
+              <button onclick="sendCommand('Quarantine ${s.framework_id} | Flagged for review')">Quarantine</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMemories() {
+      const box = document.getElementById("memory-list");
+      if (!cachedMemories.length) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.78rem;">No SQLite memory fragments loaded yet.</div>`;
+        return;
+      }
+      box.innerHTML = cachedMemories.slice(0, 15).map(m => `
+        <div class="mem-card">
+          <div class="mem-head">
+            <span>#${m.id} · ${String(m.memory_kind || "reflection").toUpperCase()}</span>
+            <span>${m.created_at || ""}</span>
+          </div>
+          <div>${String(m.text || "").slice(0, 220)}</div>
+        </div>
+      `).join("");
+    }
+
+    async function sendCommand(text) {
+      const out = document.getElementById("engine-output");
+      out.textContent = `Processing signal: "${text.slice(0, 120)}"...`;
+      try {
+        const res = await fetch(`${API_BASE}/api/command`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        out.textContent = JSON.stringify(data, null, 2);
+        await refreshAll();
+      } catch (err) {
+        out.textContent = `[OFFLINE / LOCAL FALLBACK]\nCommand: ${text}\nReason: ${err.message}\n\nStart local server with:\n  HOSHI_WEB=1 python app_identity.py`;
+      }
+    }
+
+    function submitInput() {
+      const el = document.getElementById("cmd-input");
+      const val = el.value.trim();
+      if (!val) return;
+      sendCommand(val);
+    }
+
+    function insertTemplate(kind) {
+      const el = document.getElementById("cmd-input");
+      const templates = {
+        plant: "Plant FR-010 | CUC 32-Rune State Gate | CORE | Deterministic 32-rune state machine with SHA-256 Sigillum provenance.",
+        water: "Water FR-001 at Level 2",
+        chronovisor: "Chronovisor timeline reconstruction for Rockford Cedar Street industrial corridor 1920 to 1985",
+        manifest: [
+          "HOSHI_MANIFEST_START",
+          "SILO",
+          "name: CORE_CANON",
+          "MEMORY_INSERTS",
+          "id: M-01",
+          "action: insert",
+          "type: canon_anchor",
+          "role: core",
+          "strength: 5",
+          "stability: 5",
+          "drift: 0",
+          "tags: CUC32, SIGILLUM",
+          "text: All state transitions must clear Tenebris D(t) <= 0.150 and seal with Sigillum SHA-256.",
+          "HOSHI_MANIFEST_END"
+        ].join("\n")
+      };
+      el.value = templates[kind] || "";
+      el.focus();
+    }
+
+    function exportAlmanacJson() {
+      const blob = new Blob([JSON.stringify(cachedAlmanac, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hoshi_Almanac_Export_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
