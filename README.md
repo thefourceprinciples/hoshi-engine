@@ -1,6 +1,6 @@
 # Hoshi Engine (`v3.2.0`)
 
-**Web Workstation:** https://github.io  
+**Web Workstation:** (https://thefourceprinciples.github.io/hoshi-engine/hoshi/index.html)  
 **Complete Technical & Operator Manual:** [`USER_GUIDE.md`](./USER_GUIDE.md)  
 **Paired Frontend Observatory:** (https://thefourceprinciples.github.io/Lumen/)
 
