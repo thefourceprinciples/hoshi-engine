@@ -68,5 +68,3 @@ hoshi-engine/
   ```
 ### License
 AGPL-3.0 / MIT Dual-Track Open-Core Research Architecture — `thefourceprinciples`
-### License
-AGPL-3.0 / MIT Dual-Track Open-Core Research Architecture — `thefourceprinciples`
