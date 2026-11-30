@@ -2,9 +2,9 @@
 
 **Web Workstation:** https://github.io  
 **Complete Technical & Operator Manual:** [`USER_GUIDE.md`](./USER_GUIDE.md)  
-**Paired Frontend Observatory:** [[`thefourceprinciples/Lumen`](https://github.com)](https://thefourceprinciples.github.io/Lumen/)
+**Paired Frontend Observatory:** (https://thefourceprinciples.github.io/Lumen/)
 
-**Local-first cognitive archive, zero-speculation epistemic backend, and autonomous multi-pillar research engine built with Python 3, Flask, SQLite, and GitHub Actions.**
+**Local-first cognitive archive, zero-speculation epistemic exocortex, and autonomous multi-pillar research engine built with Python 3, Flask, SQLite, and GitHub Actions.**
 
 Hoshi functions as a cryptographically hashed knowledge vault (`O = 1.00`) and deterministic state router that supplies verified primary texts, museum catalog leads, civic/environmental records, and geospatial dossiers to the **Lumen Observatory** front-end rather than allowing unverified web browsing or hallucinations.
 
@@ -59,7 +59,7 @@ hoshi-engine/
 > For complete REST API documentation, manifest schemas, and Almanac command syntax, see **[`USER_GUIDE.md`](./USER_GUIDE.md)**.
 
 * **Autonomous Cloud Research Mode:** Dispatch topics from the **Lumen Observatory** via `queue <topic>` or trigger the `chronovisor_sleep.yml` GitHub Action.
-* **Web Workstation Mode:** Open [https://github.io](https://github.io) (or click **Hoshi Core** inside Lumen); automatically connects to `http://127.0.0.1:5001` when local Flask is running and falls back to browser cache when offline.
+* **Web Workstation Mode:** Open (https://thefourceprinciples.github.io/hoshi-engine/hoshi/index.html) (or click **Hoshi Core** inside Lumen); automatically connects to `http://127.0.0.1:5001` when local Flask is running and falls back to browser cache when offline.
 * **Local SQLite & Flask Server Mode:**
   ```bash
   pip install -r requirements.txt
