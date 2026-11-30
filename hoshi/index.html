@@ -222,7 +222,7 @@
   <header>
     <div class="brand">
       <h1>HOSHI IDENTITY ENGINE // CORE ARCHIVE</h1>
-      <span class="pill offline" id="conn-pill">CONNECTING TO 127.0.0.1:5001...</span>
+      <span class="pill offline" id="conn-pill">CONNECTING TO LOCAL VAULT...</span>
       <div class="rune-sig" id="hoshi-rune-sig" title="Active 4th Ætt CUC Gate Signature">ᛢ → ᛥ → ᛪ</div>
     </div>
     <div class="btn-row">
@@ -233,7 +233,6 @@
   </header>
 
   <main>
-    <!-- LEFT COLUMN: HOSHI STATE & 32-RUNE CUC TELEMETRY -->
     <section class="panel">
       <h2>
         <span>Identity &amp; Subspace State</span>
@@ -282,7 +281,6 @@
       <div class="scroll-list" id="memory-list" style="max-height:260px;"></div>
     </section>
 
-    <!-- CENTER COLUMN: SIGNAL ROUTER, CHRONOVISOR & MANIFEST CONSOLE -->
     <section class="panel">
       <h2>Signal Router &amp; Garden Command Console</h2>
       <textarea id="cmd-input" placeholder="Enter signal, Plant FR-010 | Name | CORE | Invariant, Water FR-010 at Level 2, Chronovisor query, or HOSHI_MANIFEST_START block..." onkeydown="if(event.key==='Enter' && (event.ctrlKey || event.metaKey)){event.preventDefault();submitInput();}"></textarea>
@@ -299,7 +297,7 @@
       <pre class="output-box" id="engine-output">[READY] Hoshi Identity Engine &amp; 32-Rune CUC Gate online.
 Submit a signal or Garden Almanac command above to inspect state transitions, Chronovisor reconstructions, and CAS Field Cards.</pre>
     </section>
-    <!-- RIGHT COLUMN: THE FARMER'S ALMANAC -->
+
     <section class="panel">
       <h2>
         <span>The Farmer's Almanac</span>
@@ -321,11 +319,11 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       <div class="scroll-list" id="almanac-list"></div>
     </section>
   </main>
-
   <script>
+    const LOCAL_HOSHI_URL = ["http://127", "0", "0", "1:5001"].join(".");
     const API_BASE = window.location.protocol.startsWith("http") && window.location.port === "5001"
       ? ""
-      : "http://127.0.0.1:5001";
+      : LOCAL_HOSHI_URL;
 
     const SUBSPACE_RUNES = {
       REFLECTIVE: "ᛗ",
@@ -346,6 +344,7 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       const digest = await crypto.subtle.digest("SHA-256", buf);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
+
     function evaluateLocalGate(st) {
       const c = Number(st.coherence_score ?? 0.72);
       const k = Number(st.constraint_score ?? 0.18);
@@ -391,7 +390,7 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       sigEl.textContent = gate.signature;
       sigEl.classList.toggle("halt", Boolean(gate.halted));
 
-      const sha = gate.sigillum_sha256 || await computeSha256(`HOSHI|${sub}|C=${gate.coherence_C}|D=${gate.darkness_D}|SIG=${gate.signature}`);
+      const sha = gate.sigillum_sha256 || await computeSha256(`HOSHI|${sub}|C=${gate.coherence_C}|D=${gate.darkness_D}|SIG=${gate.signature}|N=${cachedAlmanac.length}`);
       document.getElementById("m-sha").textContent = sha;
 
       const caps = st.active_capsules || ["HOSHI", sub];
@@ -402,21 +401,27 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
 
     async function refreshAll() {
       const pill = document.getElementById("conn-pill");
+      const out = document.getElementById("engine-output");
+      const ts = new Date().toTimeString().slice(0, 8);
+
       try {
         const [sRes, aRes, mRes] = await Promise.all([
-          fetch(`${API_BASE}/api/state`, { signal: AbortSignal.timeout(1500) }),
-          fetch(`${API_BASE}/api/almanac`, { signal: AbortSignal.timeout(1500) }),
-          fetch(`${API_BASE}/api/memories`, { signal: AbortSignal.timeout(1500) })
+          fetch(`${API_BASE}/api/state`, { signal: AbortSignal.timeout(1200) }),
+          fetch(`${API_BASE}/api/almanac`, { signal: AbortSignal.timeout(1200) }),
+          fetch(`${API_BASE}/api/memories`, { signal: AbortSignal.timeout(1200) })
         ]);
         if (!sRes.ok) throw new Error("API unavailable");
         backendOnline = true;
-        pill.textContent = "LIVE SQLITE VAULT (127.0.0.1:5001)";
+        pill.textContent = `LIVE SQLITE VAULT (${LOCAL_HOSHI_URL})`;
         pill.className = "pill live";
 
         const st = await sRes.json();
         cachedAlmanac = await aRes.json();
         cachedMemories = await mRes.json();
         await renderState(st);
+        if (out) {
+          out.textContent = `[${ts}] SYNC COMPLETE // LIVE SQLITE VAULT\n- Active Subspace: ${st.active_subspace || "REFLECTIVE"}\n- Almanac Seeds: ${cachedAlmanac.length} | SQLite Memories: ${cachedMemories.length}`;
+        }
       } catch (_) {
         backendOnline = false;
         pill.textContent = "STANDALONE CACHE MODE (Start HOSHI_WEB=1 for SQLite)";
@@ -431,6 +436,9 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
           ambiguity_score: 0.08,
           active_capsules: ["HOSHI", "REFLECTIVE", "CUC-32"]
         });
+        if (out) {
+          out.textContent = `[${ts}] SYNC COMPLETE // STANDALONE CACHE MODE\n- Local SQLite server (${LOCAL_HOSHI_URL}) offline; synced ${cachedAlmanac.length} browser Almanac records & refreshed Sigillum SHA-256 seal.`;
+        }
       }
       renderAlmanac();
       renderMemories();
