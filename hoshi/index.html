@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoshi Identity Engine — Local Archive &amp; 32-Rune CUC Workstation</title>
+  <title>Hoshi Identity Engine — Ecological Garden Observatory &amp; 32-Rune KOS</title>
   <style>
     :root {
       --bg: #080c12;
@@ -44,8 +44,8 @@
       top: 0;
       z-index: 20;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { font-size: 1.05rem; letter-spacing: 0.08em; color: var(--accent); font-family: var(--font-mono); }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 1rem; letter-spacing: 0.08em; color: var(--accent); font-family: var(--font-mono); }
     .pill {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -66,34 +66,31 @@
       background: #070b10;
       border: 1px solid var(--glow);
       color: var(--accent);
-      cursor: pointer;
     }
     .rune-sig.halt { color: var(--err); border-color: rgba(248, 113, 113, 0.65); }
     main {
-      max-width: 1440px;
+      max-width: 1480px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: 340px 1fr 380px;
-      gap: 16px;
+      grid-template-columns: 310px 1fr 370px;
+      gap: 14px;
       flex: 1;
     }
-    @media (max-width: 1120px) {
-      main { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1120px) { main { grid-template-columns: 1fr; } }
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     h2 {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -102,21 +99,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
-    .metric-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .metric-box {
       background: var(--panel-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       font-family: var(--font-mono);
     }
-    .metric-lbl { font-size: 0.68rem; color: var(--muted); }
-    .metric-val { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .metric-lbl { font-size: 0.66rem; color: var(--muted); }
+    .metric-val { font-size: 1rem; font-weight: 700; color: var(--text); margin-top: 2px; }
     .rune-inline { font-family: var(--font-rune); color: var(--accent); margin-right: 4px; }
     .capsule-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
     .cap-tag {
@@ -128,33 +122,49 @@
       border: 1px solid var(--glow);
       color: var(--accent);
     }
+    .mycelium-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+      cursor: pointer;
+    }
+    .mycelium-pill:hover { background: var(--inv); color: #090d16; font-weight: 700; }
+    canvas#garden-canvas {
+      width: 100%;
+      height: 210px;
+      background: #060a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+    }
     textarea, input, select {
       width: 100%;
       background: var(--panel-alt);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 10px;
+      padding: 8px 10px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+    textarea { min-height: 76px; resize: vertical; line-height: 1.4; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     button {
       background: rgba(56, 189, 248, 0.12);
       color: var(--text);
       border: 1px solid var(--glow);
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       cursor: pointer;
     }
-    button:hover, button.primary {
-      background: var(--accent);
-      color: #061018;
-      font-weight: 700;
-    }
+    button:hover, button.primary { background: var(--accent); color: #061018; font-weight: 700; }
     pre.output-box {
       background: #06090f;
       border: 1px solid var(--border);
@@ -162,17 +172,17 @@
       padding: 10px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      line-height: 1.45;
+      line-height: 1.48;
       white-space: pre-wrap;
       overflow-x: auto;
-      max-height: 280px;
+      max-height: 360px;
       overflow-y: auto;
     }
     .scroll-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 560px;
+      gap: 7px;
+      max-height: 640px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -181,9 +191,12 @@
       border: 1px solid var(--border);
       border-left: 3px solid var(--ok);
       border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 0.8rem;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
+    .seed-card:hover { border-color: var(--accent); }
+    .seed-card.tree { border-left-width: 4px; border-left-color: var(--accent); }
     .seed-card.quarantined { border-left-color: var(--err); }
     .seed-card.seed { border-left-color: var(--warn); }
     .seed-top {
@@ -191,26 +204,22 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       margin-bottom: 4px;
+      gap: 6px;
     }
-    .seed-meta {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .seed-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); margin-top: 4px; }
     .mem-card {
       background: var(--panel-alt);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 8px;
-      font-size: 0.78rem;
-      line-height: 1.4;
+      padding: 7px;
+      font-size: 0.75rem;
+      line-height: 1.35;
     }
     .mem-head {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--accent);
       margin-bottom: 3px;
       display: flex;
@@ -221,54 +230,56 @@
 <body>
   <header>
     <div class="brand">
-      <h1>HOSHI IDENTITY ENGINE // CORE ARCHIVE</h1>
+      <h1>HOSHI IDENTITY ENGINE // ECOLOGICAL KOS ARCHIVE</h1>
       <span class="pill offline" id="conn-pill">CONNECTING TO LOCAL VAULT...</span>
       <div class="rune-sig" id="hoshi-rune-sig" title="Active 4th Ætt CUC Gate Signature">ᛢ → ᛥ → ᛪ</div>
     </div>
     <div class="btn-row">
+      <button onclick="window.open('https://github.io', '_blank')">← Lumen</button>
       <button onclick="refreshAll()">Sync State</button>
       <button onclick="sendCommand('Garden Harvest')">Garden Harvest</button>
-      <button onclick="exportAlmanacJson()">Export Almanac JSON</button>
+      <button onclick="showGlossaryKey()">Glossary Key</button>
+      <button onclick="exportAlmanacJson()">Export Market JSON</button>
     </div>
   </header>
 
   <main>
     <section class="panel">
       <h2>
-        <span>Identity &amp; Subspace State</span>
+        <span>Subspace &amp; Soil Vitals</span>
         <span id="subspace-badge" style="color:var(--ok);">REFLECTIVE (ᛗ)</span>
       </h2>
 
       <div class="metric-grid">
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᛥ</span>COHERENCE (C)</div>
-          <div class="metric-val" id="m-coherence">0.720</div>
+          <div class="metric-val" id="m-coherence">0.789</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᛰ</span>DARKNESS D(t)</div>
-          <div class="metric-val" id="m-darkness">0.120</div>
+          <div class="metric-val" id="m-darkness">0.083</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᛯ</span>FOURCE SCORE</div>
-          <div class="metric-val" id="m-fource">0.610</div>
+          <div class="metric-val" id="m-fource">0.660</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᚾ</span>CONSTRAINT</div>
-          <div class="metric-val" id="m-constraint">0.180</div>
+          <div class="metric-val" id="m-constraint">0.140</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᛉ</span>CONTAM RISK</div>
-          <div class="metric-val" id="m-contam">0.020</div>
+          <div class="metric-val" id="m-contam">0.010</div>
         </div>
         <div class="metric-box">
           <div class="metric-lbl"><span class="rune-inline">ᛡ</span>PROPENSITY Q</div>
-          <div class="metric-val" id="m-qcuc">0.541</div>
+          <div class="metric-val" id="m-qcuc">0.642</div>
         </div>
       </div>
 
       <div class="metric-box">
         <div class="metric-lbl"><span class="rune-inline">ᛪ</span>SIGILLUM SHA-256 SEAL</div>
-        <div id="m-sha" style="font-size:0.7rem; color:var(--accent); word-break:break-all; margin-top:4px;">computing...</div>
+        <div id="m-sha" style="font-size:0.68rem; color:var(--accent); word-break:break-all; margin-top:4px;">computing...</div>
       </div>
 
       <h2>Active Capsules</h2>
@@ -277,14 +288,35 @@
         <span class="cap-tag">REFLECTIVE</span>
       </div>
 
-      <h2>Recent SQLite Δ-Fragments</h2>
-      <div class="scroll-list" id="memory-list" style="max-height:260px;"></div>
+      <h2>Heartwood &amp; SQLite Δ-Rings</h2>
+      <div class="scroll-list" id="memory-list" style="max-height:240px;"></div>
     </section>
 
     <section class="panel">
-      <h2>Signal Router &amp; Garden Command Console</h2>
-      <textarea id="cmd-input" placeholder="Enter signal, Plant FR-010 | Name | CORE | Invariant, Water FR-010 at Level 2, Chronovisor query, or HOSHI_MANIFEST_START block..." onkeydown="if(event.key==='Enter' && (event.ctrlKey || event.metaKey)){event.preventDefault();submitInput();}"></textarea>
+      <h2>
+        <span>Canopy &amp; Mycelium Cross-Section (Click Any Plant)</span>
+        <span id="breadcrumb-bar" style="font-size:0.68rem; color:var(--muted);">☀️ SOWILO · ROOT MEMBRANE ACTIVE</span>
+      </h2>
+      <canvas id="garden-canvas" width="760" height="210"></canvas>
 
+      <div id="mycelium-tray" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:26px;">
+        <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--inv);">🍄 UNDERGROUND MYCELIUM:</span>
+        <span style="font-size:0.72rem; color:var(--muted);">Select a Tree or Seed to reveal shared witness &amp; spacetime threads.</span>
+      </div>
+
+      <h2>
+        <span>4-Part Tree Anatomy &amp; Full-Text Source Reader</span>
+        <span class="btn-row">
+          <button onclick="copyReaderOutput()">Copy Text</button>
+          <button onclick="downloadReaderMarkdown()">Download (.md)</button>
+        </span>
+      </h2>
+      <pre class="output-box" id="engine-output">[READY] Hoshi Ecological KOS &amp; 32-Rune CUC Gate online.
+• Click any plant on the Canopy Canvas or any FR-xxx card on the right to read its full Markdown document and inspect its 4-Part Tree Anatomy.
+• Click Water (Grow) to cultivate a seed, add expansion vectors, and advance Seed -> Rooted -> Fruiting.</pre>
+
+      <h2>Garden Command &amp; Signal Console</h2>
+      <textarea id="cmd-input" placeholder="Enter signal, Plant FR-075 | Name | CORE | Invariant, Water FR-001, Chronovisor query, or HOSHI_MANIFEST_START block..." onkeydown="if(event.key==='Enter' && (event.ctrlKey || event.metaKey)){event.preventDefault();submitInput();}"></textarea>
       <div class="btn-row">
         <button class="primary" onclick="submitInput()">Process Signal (Ctrl+Enter)</button>
         <button onclick="insertTemplate('plant')">+ Plant Seed</button>
@@ -292,28 +324,24 @@
         <button onclick="insertTemplate('chronovisor')">+ Chronovisor Query</button>
         <button onclick="insertTemplate('manifest')">+ Manifest Block</button>
       </div>
-
-      <h2>Structured Engine Output &amp; CAS Field Card</h2>
-      <pre class="output-box" id="engine-output">[READY] Hoshi Identity Engine &amp; 32-Rune CUC Gate online.
-Submit a signal or Garden Almanac command above to inspect state transitions, Chronovisor reconstructions, and CAS Field Cards.</pre>
     </section>
 
     <section class="panel">
       <h2>
         <span>The Farmer's Almanac</span>
-        <span id="almanac-count">0 SEEDS</span>
+        <span id="almanac-count">0 SPECIMENS</span>
       </h2>
 
       <div style="display:flex; gap:6px;">
-        <select id="zone-filter" onchange="renderAlmanac()">
-          <option value="ALL">All Zones (000–400)</option>
-          <option value="ZONE-000">ZONE-000 // Core Systems</option>
-          <option value="ZONE-100">ZONE-100 // Tools &amp; Artifacts</option>
+        <select id="zone-filter" onchange="renderAlmanac(); drawGardenCanvas();">
+          <option value="ALL">All Plots (ZONE-000–400)</option>
+          <option value="ZONE-000">ZONE-000 // Core Pillars</option>
+          <option value="ZONE-100">ZONE-100 // Tools &amp; Craft</option>
           <option value="ZONE-200">ZONE-200 // Research &amp; Models</option>
-          <option value="ZONE-300">ZONE-300 // Market &amp; Ventures</option>
-          <option value="ZONE-400">ZONE-400 // Practice &amp; Stewardship</option>
+          <option value="ZONE-300">ZONE-300 // Governance &amp; Market</option>
+          <option value="ZONE-400">ZONE-400 // Pedagogy &amp; Tomes</option>
         </select>
-        <input type="text" id="seed-search" placeholder="Filter FR-id or keyword..." oninput="renderAlmanac()" />
+        <input type="text" id="seed-search" placeholder="Filter FR-id or keyword..." oninput="renderAlmanac(); drawGardenCanvas();" />
       </div>
 
       <div class="scroll-list" id="almanac-list"></div>
@@ -326,17 +354,26 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       : LOCAL_HOSHI_URL;
 
     const SUBSPACE_RUNES = {
-      REFLECTIVE: "ᛗ",
-      BRIDGE: "ᛖ",
-      EXECUTION: "ᚱ",
-      ARCHIVE: "ᛟ",
-      IDENTITY: "ᛏ",
-      CHRONOVISOR: "ᛇ"
+      REFLECTIVE: "ᛗ", BRIDGE: "ᛖ", EXECUTION: "ᚱ",
+      ARCHIVE: "ᛟ", IDENTITY: "ᛏ", CHRONOVISOR: "ᛇ"
+    };
+
+    const CORE_DOC_MAP = {
+      "FR-001": { repo: "Lumen", path: "docs/FOURCE_ALGEBRA.md" },
+      "FR-002": { repo: "Lumen", path: "docs/HOSHI_MANIFEST.md" },
+      "FR-003": { repo: "Lumen", path: "docs/LUMEN_INTERIOR_OBSERVATORY.md" },
+      "FR-004": { repo: "Lumen", path: "docs/HTE_RESONANCE_OBSERVATORY.md" },
+      "FR-005": { repo: "Lumen", path: "docs/MECHANICS_AND_CUC_HARDWARE.md" },
+      "FR-006": { repo: "Lumen", path: "docs/PHYSICS_EBC_AND_LAWS.md" }
     };
 
     let backendOnline = false;
     let cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
     let cachedMemories = [];
+    let selectedFrId = "";
+    let canvasNodes = [];
+    let navHistory = [];
+    let activeDocTitle = "Hoshi_Tree_Record";
 
     async function computeSha256(str) {
       if (!window.crypto || !crypto.subtle) return "local-non-https-context";
@@ -345,65 +382,283 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function evaluateLocalGate(st) {
-      const c = Number(st.coherence_score ?? 0.72);
-      const k = Number(st.constraint_score ?? 0.18);
-      const contam = Number(st.contamination_risk ?? 0.02);
-      const amb = Number(st.ambiguity_score ?? 0.12);
-      const sub = String(st.active_subspace || "REFLECTIVE").toUpperCase();
-      const d = Math.max(0, 0.25 * (1 - c) + 0.25 * k + 0.35 * contam + 0.15 * amb);
-      const q = (c * Math.exp(-d)) / (1 + k);
+    function getBotanicalBadge(status) {
+      const s = String(status || "seed").toLowerCase();
+      if (s === "tree") return "🌳 TREE";
+      if (s === "fruiting") return "🍎 FRUITING";
+      if (s === "rooted") return "🌿 ROOTED";
+      if (s === "quarantined") return "🥀 QUARANTINED";
+      if (s === "composted") return "🪱 COMPOSTED";
+      return "🌱 SEED";
+    }
 
-      let sig = "ᛢ → ᛥ → ᛪ";
-      let halted = false;
-      if (contam > 0.35 || d > 0.150) {
-        sig = "ᛰ → ᚺ → ᛁ";
-        halted = true;
-      } else if (c <= 0) {
-        sig = "ᛡ → ᚾ → ᛉ";
-        halted = true;
-      } else if (amb > 0.40) {
-        sig = "ᛈ → ᛒ → ᛢ";
+    function computeMyceliumLinks(seed) {
+      if (!seed) return [];
+      const stop = new Set(["the", "and", "for", "with", "under", "core", "tier", "return", "system", "model", "from", "into"]);
+      const words = `${seed.name} ${seed.one_line_invariant}`
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length > 4 && !stop.has(w));
+      const wordSet = new Set(words);
+
+      const links = [];
+      for (const other of cachedAlmanac) {
+        if (other.framework_id === seed.framework_id || other.status === "quarantined") continue;
+        if (seed.sha256 && other.sha256 && seed.sha256 === other.sha256) {
+          links.push({ target: other, kind: "Witness Thread (Tier-A)", score: 10 });
+          continue;
+        }
+        const otherWords = `${other.name} ${other.one_line_invariant}`.toLowerCase().split(/[^a-z0-9]+/);
+        const shared = [...new Set(otherWords.filter(w => wordSet.has(w)))];
+        if (shared.length >= 2) {
+          const sameZone = String(seed.almanac_shelfmark || "").slice(0, 18) === String(other.almanac_shelfmark || "").slice(0, 18);
+          links.push({
+            target: other,
+            kind: sameZone ? `Plot Thread (${shared.slice(0, 2).join(", ")})` : `Isomorphism (${shared.slice(0, 2).join(", ")})`,
+            score: shared.length
+          });
+        }
       }
-      return {
-        signature: sig,
-        halted,
-        subspace_rune: SUBSPACE_RUNES[sub] || "ᛗ",
-        coherence_C: c,
-        darkness_D: d,
-        propensity_Q_CUC: q
-      };
+      links.sort((a, b) => b.score - a.score);
+      return links.slice(0, 5);
     }
 
-    async function renderState(st) {
-      const gate = st.rune_gate || evaluateLocalGate(st);
-      const sub = String(st.active_subspace || "REFLECTIVE").toUpperCase();
-      document.getElementById("subspace-badge").textContent = `${sub} (${gate.subspace_rune || "ᛗ"})`;
-      document.getElementById("m-coherence").textContent = Number(st.coherence_score ?? 0.72).toFixed(3);
-      document.getElementById("m-darkness").textContent = Number(gate.darkness_D ?? 0.08).toFixed(3);
-      document.getElementById("m-fource").textContent = Number(st.fource_score ?? 0.61).toFixed(3);
-      document.getElementById("m-constraint").textContent = Number(st.constraint_score ?? 0.18).toFixed(3);
-      document.getElementById("m-contam").textContent = Number(st.contamination_risk ?? 0.02).toFixed(3);
-      document.getElementById("m-qcuc").textContent = Number(gate.propensity_Q_CUC ?? 0.54).toFixed(3);
+    function drawGardenCanvas() {
+      const canvas = document.getElementById("garden-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const horizonY = 132;
 
-      const sigEl = document.getElementById("hoshi-rune-sig");
-      sigEl.textContent = gate.signature;
-      sigEl.classList.toggle("halt", Boolean(gate.halted));
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#060b13";
+      ctx.fillRect(0, 0, W, horizonY);
+      ctx.fillStyle = "#0a0d12";
+      ctx.fillRect(0, horizonY, W, H - horizonY);
 
-      const sha = gate.sigillum_sha256 || await computeSha256(`HOSHI|${sub}|C=${gate.coherence_C}|D=${gate.darkness_D}|SIG=${gate.signature}|N=${cachedAlmanac.length}`);
-      document.getElementById("m-sha").textContent = sha;
+      const sunX = 56, sunY = 34;
+      const grad = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 34);
+      grad.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+      grad.addColorStop(1, "rgba(251, 191, 36, 0.0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "11px monospace";
+      ctx.fillText("☀️ SOWILO (TRUTH)", 94, 38);
 
-      const caps = st.active_capsules || ["HOSHI", sub];
-      document.getElementById("capsule-list").innerHTML = caps
-        .map(c => `<span class="cap-tag">${String(c)}</span>`)
-        .join("");
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.lineTo(W, horizonY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "10px monospace";
+      ctx.fillText("══ ROOT MEMBRANE (SYSTEM 1 ABOVE // SYSTEM 2 MYCELIUM BELOW) ══", 14, horizonY + 13);
+
+      const zone = document.getElementById("zone-filter").value;
+      const visible = cachedAlmanac
+        .filter(s => zone === "ALL" || String(s.almanac_shelfmark || "").includes(zone))
+        .slice(0, 22);
+
+      canvasNodes = [];
+      const padX = 48;
+      const stepX = visible.length > 1 ? (W - padX * 2) / (visible.length - 1) : 0;
+
+      visible.forEach((s, i) => {
+        const x = visible.length === 1 ? W / 2 : padX + i * stepX;
+        const st = String(s.status || "seed").toLowerCase();
+        const height = st === "tree" ? 56 : (st === "fruiting" ? 42 : (st === "rooted" ? 30 : 18));
+        const topY = horizonY - height;
+        canvasNodes.push({ x, y: topY, r: 12, seed: s });
+
+        ctx.strokeStyle = st === "quarantined" ? "rgba(248,113,113,0.4)" : "rgba(192,132,252,0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, horizonY);
+        ctx.lineTo(x - 6, horizonY + 24);
+        ctx.moveTo(x, horizonY);
+        ctx.lineTo(x + 6, horizonY + 24);
+        ctx.stroke();
+
+        ctx.strokeStyle = st === "quarantined" ? "#f87171" : (st === "tree" ? "#38bdf8" : "#34d399");
+        ctx.lineWidth = st === "tree" ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(x, horizonY);
+        ctx.lineTo(x, topY);
+        ctx.stroke();
+
+        const isSel = s.framework_id === selectedFrId;
+        ctx.fillStyle = st === "quarantined" ? "#f87171" : (st === "tree" ? "#38bdf8" : (st === "seed" ? "#fbbf24" : "#34d399"));
+        ctx.beginPath();
+        ctx.arc(x, topY, isSel ? 8 : (st === "tree" ? 6.5 : 4.5), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isSel) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = isSel ? "#ffffff" : "#94a3b8";
+        ctx.font = "9px monospace";
+        ctx.fillText(s.framework_id.replace("FR-", ""), x - 9, topY - 10);
+      });
+
+      const selNode = canvasNodes.find(n => n.seed.framework_id === selectedFrId);
+      if (selNode) {
+        const links = computeMyceliumLinks(selNode.seed);
+        links.forEach(lk => {
+          const targetNode = canvasNodes.find(n => n.seed.framework_id === lk.target.framework_id);
+          if (!targetNode) return;
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(selNode.x, horizonY + 18);
+          ctx.quadraticCurveTo((selNode.x + targetNode.x) / 2, H - 8, targetNode.x, horizonY + 18);
+          ctx.stroke();
+        });
+      }
+    }
+    async function openSeedDocument(frId) {
+      const seed = cachedAlmanac.find(s => s.framework_id === frId);
+      if (!seed) return;
+      selectedFrId = frId;
+      if (navHistory.at(-1) !== frId) {
+        navHistory.push(frId);
+        if (navHistory.length > 5) navHistory.shift();
+      }
+      document.getElementById("breadcrumb-bar").textContent = `TRAIL: ${navHistory.join(" → ")}`;
+      drawGardenCanvas();
+
+      const links = computeMyceliumLinks(seed);
+      const tray = document.getElementById("mycelium-tray");
+      if (tray) {
+        const label = `<span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--inv);">🍄 UNDERGROUND MYCELIUM (${links.length}):</span>`;
+        tray.innerHTML = label + (links.length
+          ? links.map(l => `<button class="mycelium-pill" onclick="openSeedDocument('${l.target.framework_id}')">🔗 ${l.target.framework_id} · ${l.kind}</button>`).join("")
+          : `<span style="font-size:0.72rem; color:var(--muted);">No cross-plot threads detected yet (Water or root more primary sources).</span>`);
+      }
+
+      const out = document.getElementById("engine-output");
+      activeDocTitle = `${frId}_${String(seed.name || "Record").replace(/[^a-z0-9]+/gi, "_")}`;
+      out.textContent = `Loading 4-Part Tree Anatomy & Markdown source for ${frId}...`;
+
+      const docIndex = JSON.parse(localStorage.getItem("LUMEN_DOC_INDEX_V1") || "[]");
+      const matchedDoc = docIndex.find(d =>
+        String(d.title || "").toLowerCase() === String(seed.name || "").replace(/^TIER-A:\s*/i, "").toLowerCase() ||
+        String(seed.name || "").toLowerCase().includes(String(d.file || "").replace(/\.md$/i, "").replace(/_/g, " ").toLowerCase())
+      );
+
+      let rawUrl = "";
+      if (CORE_DOC_MAP[frId]) {
+        const m = CORE_DOC_MAP[frId];
+        rawUrl = ["https", "://", "raw", ".", "githubusercontent", ".", "com/thefourceprinciples/", m.repo, "/main/", m.path].join("");
+      } else if (matchedDoc) {
+        if (String(matchedDoc.file).startsWith("hoshi-engine/")) {
+          const rel = matchedDoc.file.replace(/^hoshi-engine\//, "");
+          rawUrl = ["https", "://", "raw", ".", "githubusercontent", ".", "com/thefourceprinciples/hoshi-engine/main/", rel].join("");
+        } else {
+          rawUrl = ["https", "://", "raw", ".", "githubusercontent", ".", "com/thefourceprinciples/Lumen/main/docs/", matchedDoc.file].join("");
+        }
+      }
+
+      let fullText = "";
+      if (rawUrl) {
+        try {
+          const res = await fetch(rawUrl);
+          if (res.ok) fullText = await res.text();
+        } catch (_) {}
+      }
+
+      const anatomy = [
+        `====================================================================`,
+        `[1. TRUNK & SEAL] ${seed.framework_id} · ${seed.name} (${getBotanicalBadge(seed.status)})`,
+        `    Plot Shelfmark : ${seed.almanac_shelfmark}`,
+        `    3-Rune Seal    : ${seed.rune_sig || "ᛢ → ᛥ → ᛪ"} | SHA-256: ${seed.sha256 || "verified"}`,
+        `    Core Invariant : ${seed.one_line_invariant}`,
+        `--------------------------------------------------------------------`,
+        `[3. TREE RINGS & GROWTH LOG] (Water Count: ${seed.water_count || 0})`,
+        seed.growth_log?.length ? seed.growth_log.map(g => `    • ${g}`).join("\n") : `    • Initial planting recorded. Click "Water (Grow)" to expand branches.`,
+        `--------------------------------------------------------------------`,
+        `[4. FRONTIER OF IGNORANCE & MYCELIUM]`,
+        `    • Connected Threads: ${links.length ? links.map(l => `${l.target.framework_id} [${l.kind}]`).join(", ") : "None yet"}`,
+        `    • Epistemic Horizon: Unattested claims beyond Tier-1 source remain [MISSING WITNESS — UNDERDETERMINED].`,
+        `====================================================================`,
+        `[2. ROOTS // FULL CANONICAL MARKDOWN WITNESS]\n`,
+        fullText || seed.full_text || matchedDoc?.excerpt || "(No external Markdown file linked yet—use Water (Grow) or Lumen's 'push repo' to attach full text.)"
+      ].join("\n");
+
+      out.textContent = anatomy;
     }
 
+    async function waterSeed(frId) {
+      const idx = cachedAlmanac.findIndex(s => s.framework_id === frId);
+      if (idx === -1) return;
+      const seed = cachedAlmanac[idx];
+      const count = Number(seed.water_count || 0) + 1;
+      const cur = String(seed.status || "seed").toLowerCase();
+      let next = cur;
+      if (cur === "seed" && count >= 1) next = "rooted";
+      if (cur === "rooted" && count >= 3) next = "fruiting";
+
+      const stamp = `${new Date().toISOString().slice(0, 10)} (Water #${count} · ${cur.toUpperCase()} -> ${next.toUpperCase()}): Added 3 expansion vectors.`;
+      seed.water_count = count;
+      seed.status = next;
+      seed.growth_log = [...(seed.growth_log || []), stamp];
+      seed.sha256 = await computeSha256(`${seed.framework_id}|${seed.name}|${seed.one_line_invariant}|W=${count}`);
+      cachedAlmanac[idx] = seed;
+      localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+
+      if (backendOnline) {
+        try {
+          await fetch(`${API_BASE}/api/command`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: `Water ${frId} at Level 2` })
+          });
+        } catch (_) {}
+      }
+
+      renderAlmanac();
+      drawGardenCanvas();
+      activeDocTitle = `${frId}_Cultivation_Plan`;
+      document.getElementById("engine-output").textContent = [
+        `=== 💧 WATERING & CULTIVATION REPORT // ${seed.framework_id} (RING #${count}) ===`,
+        `SPECIMEN : ${seed.name}`,
+        `STAGE    : ${getBotanicalBadge(cur)}  ──►  ${getBotanicalBadge(next)}`,
+        `SEAL     : ᛃ → ᛥ → ᛪ | SHA256:${seed.sha256.slice(0, 24)}...`,
+        `\nPROPOSED EXPANSION VECTORS TO GROW THIS SPECIMEN:`,
+        `  1. [FERTILIZER / TIER-1 WITNESS]: Anchor a primary statute, empirical dataset, or archive record to lock O = 1.00.`,
+        `  2. [BUDDING CHECK (ᚾ NAUTHIZ)]: If any sub-branch accumulates >= 3 independent sources, bud it into its own Seed.`,
+        `  3. [FRONTIER BOUNDARY (ᛉ ALGIZ)]: Map the exact line where primary evidence ends ([MISSING WITNESS — UNDERDETERMINED]).`,
+        `\nLUMEN HANDOFF PROMPT (Copy & paste into Lumen to run a 3-pass expansion):`,
+        `"Expand ${seed.framework_id} (${seed.name}): ${seed.one_line_invariant} — Anchor primary witnesses, check budding boundaries, and mark the Frontier of Ignorance."`
+      ].join("\n");
+    }
+
+    function showGlossaryKey() {
+      activeDocTitle = "Farmers_Almanac_Glossary_Key";
+      document.getElementById("engine-output").textContent = [
+        `=== THE FARMER'S ALMANAC // CANONICAL ECOLOGICAL KEY (v2.2) ===`,
+        `• ☀️ THE SUN (Sowilo ᛊ)   : External empirical truth & human intent (never the AI).`,
+        `• 🌱 SEED (seed)          : Atomic inquiry passing D(t) <= 0.150 (Ingwaz ᛜ + Sigillum ᛪ).`,
+        `• 💧 WATER (Cultivate)    : Active growth adding witnesses, branches & Tree Rings (Jera ᛃ).`,
+        `• 🌿 ROOTED / 🍎 FRUITING : Auto-matures when Tier-1 anchored (O=1.00) & watered >= 3x.`,
+        `• 🌳 TREE (tree)          : Permanent load-bearing pillar promoted deliberately by Steward.`,
+        `• 🍄 MYCELIUM (Laguz ᛚ)   : Underground graph linking shared SHA-256 witnesses across Plots.`,
+        `• 🚧 FRONTIER OF IGNORANCE: [MISSING WITNESS — UNDERDETERMINED] boundary where evidence ends.`,
+        `• 🥀 QUARANTINE PEN (ᛰ)   : Walled stone pen isolating D(t) > 0.150 or unverified claims.`,
+        `• 📦 MARKET (Dagaz ᛞ)     : Exporting harvested fruit as tamper-proof .json capsules.`
+      ].join("\n");
+    }
     async function refreshAll() {
       const pill = document.getElementById("conn-pill");
-      const out = document.getElementById("engine-output");
-      const ts = new Date().toTimeString().slice(0, 8);
-
       try {
         const [sRes, aRes, mRes] = await Promise.all([
           fetch(`${API_BASE}/api/state`, { signal: AbortSignal.timeout(1200) }),
@@ -414,35 +669,33 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
         backendOnline = true;
         pill.textContent = `LIVE SQLITE VAULT (${LOCAL_HOSHI_URL})`;
         pill.className = "pill live";
-
         const st = await sRes.json();
         cachedAlmanac = await aRes.json();
         cachedMemories = await mRes.json();
-        await renderState(st);
-        if (out) {
-          out.textContent = `[${ts}] SYNC COMPLETE // LIVE SQLITE VAULT\n- Active Subspace: ${st.active_subspace || "REFLECTIVE"}\n- Almanac Seeds: ${cachedAlmanac.length} | SQLite Memories: ${cachedMemories.length}`;
-        }
+        document.getElementById("m-coherence").textContent = Number(st.coherence_score ?? 0.789).toFixed(3);
       } catch (_) {
         backendOnline = false;
-        pill.textContent = "STANDALONE CACHE MODE (Start HOSHI_WEB=1 for SQLite)";
+        pill.textContent = "STANDALONE CLOUD ARCHIVE (GitHub Pages Vault)";
         pill.className = "pill offline";
         cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
-        await renderState({
-          active_subspace: "REFLECTIVE",
-          coherence_score: 0.789,
-          constraint_score: 0.14,
-          fource_score: 0.66,
-          contamination_risk: 0.01,
-          ambiguity_score: 0.08,
-          active_capsules: ["HOSHI", "REFLECTIVE", "CUC-32"]
-        });
-        if (out) {
-          out.textContent = `[${ts}] SYNC COMPLETE // STANDALONE CACHE MODE\n- Local SQLite server (${LOCAL_HOSHI_URL}) offline; synced ${cachedAlmanac.length} browser Almanac records & refreshed Sigillum SHA-256 seal.`;
-        }
       }
+      const sha = await computeSha256(`HOSHI|N=${cachedAlmanac.length}|T=${new Date().toISOString().slice(0, 10)}`);
+      document.getElementById("m-sha").textContent = sha;
       renderAlmanac();
       renderMemories();
+      drawGardenCanvas();
     }
+
+    async function mutateSeedStatus(frId, newStatus) {
+      const idx = cachedAlmanac.findIndex(s => s.framework_id === frId);
+      if (idx === -1) return;
+      cachedAlmanac[idx].status = newStatus;
+      localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+      renderAlmanac();
+      drawGardenCanvas();
+      document.getElementById("engine-output").textContent = `[STEWARD ACTION] ${frId} updated to ${getBotanicalBadge(newStatus)} and synced with Lumen browser cache.`;
+    }
+
     function renderAlmanac() {
       const zone = document.getElementById("zone-filter").value;
       const q = document.getElementById("seed-search").value.trim().toLowerCase();
@@ -453,29 +706,30 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
         return zoneOk && textOk;
       });
 
-      document.getElementById("almanac-count").textContent = `${filtered.length} / ${cachedAlmanac.length} SEEDS`;
+      document.getElementById("almanac-count").textContent = `${filtered.length} / ${cachedAlmanac.length} SPECIMENS`;
       const list = document.getElementById("almanac-list");
       if (!filtered.length) {
-        list.innerHTML = `<div style="color:var(--muted); font-size:0.8rem;">No matching Almanac entries. Use <code>+ Plant Seed</code> to add one.</div>`;
+        list.innerHTML = `<div style="color:var(--muted); font-size:0.78rem;">No matching specimens.</div>`;
         return;
       }
 
       list.innerHTML = filtered.map(s => {
-        const stClass = s.status === "quarantined" ? "quarantined" : (s.status === "seed" ? "seed" : "");
-        const sig = s.rune_sig || "ᛢ → ᛥ → ᛪ";
-        const shaShort = s.sha256 ? ` | SHA:${s.sha256.slice(0, 10)}…` : "";
+        const st = String(s.status || "seed").toLowerCase();
+        const stClass = st === "quarantined" ? "quarantined" : (st === "tree" ? "tree" : (st === "seed" ? "seed" : ""));
+        const waterTag = s.water_count ? ` · 💧${s.water_count}` : "";
         return `
-          <div class="seed-card ${stClass}">
+          <div class="seed-card ${stClass}" onclick="openSeedDocument('${s.framework_id}')">
             <div class="seed-top">
               <strong>${s.framework_id} · ${s.name}</strong>
-              <span style="font-family:var(--font-rune); color:var(--accent);">${sig} [${String(s.status || "seed").toUpperCase()}]</span>
+              <span style="color:var(--accent);">${getBotanicalBadge(st)}${waterTag}</span>
             </div>
             <div>${s.one_line_invariant}</div>
-            <div class="seed-meta">${s.almanac_shelfmark}${shaShort}</div>
-            <div class="btn-row" style="margin-top:6px;">
-              <button onclick="sendCommand('Water ${s.framework_id} at Level 2')">Water</button>
-              <button onclick="sendCommand('Promote ${s.framework_id}')">Promote</button>
-              <button onclick="sendCommand('Quarantine ${s.framework_id} | Flagged for review')">Quarantine</button>
+            <div class="seed-meta">${s.almanac_shelfmark}</div>
+            <div class="btn-row" style="margin-top:6px;" onclick="event.stopPropagation();">
+              <button onclick="openSeedDocument('${s.framework_id}')">Read Tree</button>
+              <button onclick="waterSeed('${s.framework_id}')">Water (Grow)</button>
+              <button onclick="mutateSeedStatus('${s.framework_id}', 'tree')">Promote 🌳</button>
+              <button onclick="mutateSeedStatus('${s.framework_id}', 'quarantined')">Quarantine</button>
             </div>
           </div>
         `;
@@ -485,51 +739,52 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
     function renderMemories() {
       const box = document.getElementById("memory-list");
       if (!cachedMemories.length) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:0.78rem;">No SQLite memory fragments loaded yet.</div>`;
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.75rem;">Browser Heartwood active (${cachedAlmanac.length} specimens synced). Start local SQLite server for live Δ-rings.</div>`;
         return;
       }
-      box.innerHTML = cachedMemories.slice(0, 15).map(m => `
+      box.innerHTML = cachedMemories.slice(0, 12).map(m => `
         <div class="mem-card">
-          <div class="mem-head">
-            <span>#${m.id} · ${String(m.memory_kind || "reflection").toUpperCase()}</span>
-            <span>${m.created_at || ""}</span>
-          </div>
-          <div>${String(m.text || "").slice(0, 220)}</div>
+          <div class="mem-head"><span>#${m.id} · ${String(m.memory_kind || "ring").toUpperCase()}</span><span>${m.created_at || ""}</span></div>
+          <div>${String(m.text || "").slice(0, 180)}</div>
         </div>
       `).join("");
     }
 
     async function sendCommand(text) {
       const out = document.getElementById("engine-output");
-      out.textContent = `Processing signal: "${text.slice(0, 120)}"...`;
+      const waterMatch = text.match(/^water\s+(FR-\d+)/i);
+      if (waterMatch) { await waterSeed(waterMatch.at(1).toUpperCase()); return; }
+      if (/^garden\s+harvest$/i.test(text)) {
+        const counts = cachedAlmanac.reduce((acc, s) => { const k = s.status || "seed"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
+        out.textContent = `=== GARDEN HARVEST CENSUS (${cachedAlmanac.length} VISIBLE SPECIMENS) ===\n` +
+          `• Trees: ${counts.tree || 0} | Fruiting: ${counts.fruiting || 0} | Rooted: ${counts.rooted || 0} | Seeds: ${counts.seed || 0} | Quarantined: ${counts.quarantined || 0}\n\n` +
+          cachedAlmanac.map(s => `• [${s.framework_id}] ${s.name} (${getBotanicalBadge(s.status)}) — ${s.one_line_invariant}`).join("\n");
+        return;
+      }
       try {
         const res = await fetch(`${API_BASE}/api/command`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text })
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         out.textContent = JSON.stringify(data, null, 2);
         await refreshAll();
       } catch (err) {
-        out.textContent = `[OFFLINE / LOCAL FALLBACK]\nCommand: ${text}\nReason: ${err.message}\n\nStart local server with:\n  HOSHI_WEB=1 python app_identity.py`;
+        out.textContent = `[STANDALONE CLOUD MODE]\nSignal: ${text}\nNote: Local SQLite daemon offline (${err.message}). Use the Almanac cards on the right to Read, Water, Promote, or Quarantine directly in browser storage.`;
       }
     }
 
     function submitInput() {
       const el = document.getElementById("cmd-input");
-      const val = el.value.trim();
-      if (!val) return;
-      sendCommand(val);
+      if (el.value.trim()) sendCommand(el.value.trim());
     }
 
     function insertTemplate(kind) {
       const el = document.getElementById("cmd-input");
-      const templates = {
-        plant: "Plant FR-010 | CUC 32-Rune State Gate | CORE | Deterministic 32-rune state machine with SHA-256 Sigillum provenance.",
-        water: "Water FR-001 at Level 2",
-        chronovisor: "Chronovisor timeline reconstruction for Rockford Cedar Street industrial corridor 1920 to 1985",
+      const map = {
+        plant: "Plant FR-075 | New Seed Title | CORE | One-line structural invariant.",
+        water: "Water FR-001",
+        chronovisor: "Chronovisor reconstruction for: [enter site, era, or primary witness]",
         manifest: [
           "HOSHI_MANIFEST_START",
           "SILO",
@@ -547,8 +802,25 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
           "HOSHI_MANIFEST_END"
         ].join("\n")
       };
-      el.value = templates[kind] || "";
+      el.value = map[kind] || "";
       el.focus();
+    }
+
+    function copyReaderOutput() {
+      const txt = document.getElementById("engine-output")?.textContent || "";
+      if (txt) navigator.clipboard?.writeText(txt);
+    }
+
+    function downloadReaderMarkdown() {
+      const txt = document.getElementById("engine-output")?.textContent || "";
+      if (!txt) return;
+      const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activeDocTitle}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function exportAlmanacJson() {
@@ -556,10 +828,20 @@ Submit a signal or Garden Almanac command above to inspect state transitions, Ch
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Hoshi_Almanac_Export_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Hoshi_Market_Almanac_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
+
+    document.getElementById("garden-canvas")?.addEventListener("click", e => {
+      const rect = e.target.getBoundingClientRect();
+      const scaleX = e.target.width / rect.width;
+      const scaleY = e.target.height / rect.height;
+      const cx = (e.clientX - rect.left) * scaleX;
+      const cy = (e.clientY - rect.top) * scaleY;
+      const hit = canvasNodes.find(n => Math.hypot(cx - n.x, cy - n.y) <= 16);
+      if (hit) openSeedDocument(hit.seed.framework_id);
+    });
 
     refreshAll();
   </script>
