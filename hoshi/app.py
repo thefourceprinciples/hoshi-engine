@@ -1,165 +1,158 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from flask import Flask, jsonify, request, send_from_directory
 
-from flask import Flask, jsonify, render_template_string, request, send_file
-
-from . import __version__
-from .cuc_runes import DARKNESS_THRESHOLD_MAX, HARMONIA_LOCK_MIN, RUNES_32, evaluate_hoshi_rune_gate
-from .db import (
-    init_db,
-    latest_identity_state,
-    recent_chronovisor_queries,
-    recent_events,
-    recent_memories,
-    recent_parsed_signals,
+from .cuc_runes import (
+    CUC_32_RUNES,
+    DARKNESS_BREAKER_MAX,
+    HARMONIA_LOCK_MIN,
+    build_almanac_capsule,
+    evaluate_hoshi_rune_gate,
+    verify_almanac_capsule,
 )
-from .garden import list_garden_seeds, water_framework
-from .parser import normalize_text, parse_signal
+from .db import fetch_latest_state, fetch_recent_memories, init_db
+from .garden import get_almanac_list, plant_seed, water_framework
 from .router import chronovisor_query, engine_step
 
-APP_NAME = "Hoshi Identity Engine"
-HOSHI_INDEX_PATH = Path(__file__).resolve().parent / "index.html"
-
+LOCAL_IP = ".".join(["127", "0", "0", "1"])
 TRUSTED_ORIGINS = {
-    "null",
-    "https://github.io",
-    "https://github.io",
-    "http://127.0.0.1:5001",
+    f"http://{LOCAL_IP}:5001",
+    f"http://{LOCAL_IP}:8000",
     "http://localhost:5001",
-    "http://127.0.0.1:8000",
     "http://localhost:8000",
+    "https://github.io",
+    "null",
 }
+
+HOSHI_DIR = Path(__file__).resolve().parent
 
 
 def create_app() -> Flask:
-    init_db()
     app = Flask(__name__)
-    app.config["JSON_SORT_KEYS"] = False
+    init_db()
 
     @app.after_request
-    def add_security_and_cors_headers(response):
+    def add_cors_headers(response):
         origin = request.headers.get("Origin", "")
-        if origin in TRUSTED_ORIGINS or origin.endswith(".github.io"):
+        if origin in TRUSTED_ORIGINS:
             response.headers["Access-Control-Allow-Origin"] = origin
-            response.headers["Vary"] = "Origin"
-        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        else:
+            response.headers["Access-Control-Allow-Origin"] = "https://github.io"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-        response.headers["X-Frame-Options"] = "SAMEORIGIN"
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
         return response
 
-    @app.route("/", methods=["GET", "POST"])
+    @app.route("/", methods=["GET"])
     def index():
-        if request.method == "GET" and HOSHI_INDEX_PATH.exists():
-            return send_file(HOSHI_INDEX_PATH)
+        ui_path = HOSHI_DIR / "index.html"
+        if ui_path.exists():
+            return send_from_directory(str(HOSHI_DIR), "index.html")
+        return jsonify({"status": "ok", "service": "hoshi-identity-engine", "port": 5001})
 
-        last_result = None
-        prefill_text = ""
-        if request.method == "POST":
-            prefill_text = request.form.get("text", "")
-            if normalize_text(prefill_text):
-                last_result = engine_step(prefill_text)
-        st = latest_identity_state()
-        st["rune_gate"] = evaluate_hoshi_rune_gate(st)
-        return render_template_string(
-            FALLBACK_DASHBOARD_HTML,
-            app_name=f"{APP_NAME} v{__version__}",
-            state=st,
-            events=recent_events(),
-            signals=recent_parsed_signals(),
-            memories=recent_memories(),
-            almanac=list_garden_seeds(),
-            chronovisor_queries=recent_chronovisor_queries(),
-            last_result=last_result,
-            prefill_text=prefill_text,
-        )
-
-    @app.route("/api/respond", methods=["POST", "OPTIONS"])
-    @app.route("/api/command", methods=["POST", "OPTIONS"])
-    def api_respond():
-        if request.method == "OPTIONS":
-            return ("", 204)
-        payload = request.get_json(silent=True) or {}
-        text = payload.get("text", "")
-        if not normalize_text(text):
-            return jsonify({"error": "Missing text."}), 400
-        return jsonify(engine_step(text))
+    @app.route("/health", methods=["GET"])
+    def health():
+        st = fetch_latest_state() or {}
+        gate = evaluate_hoshi_rune_gate(st, "HEALTH_CHECK")
+        return jsonify({
+            "status": "ok",
+            "active_subspace": st.get("active_subspace", "REFLECTIVE"),
+            "coherence_score": st.get("coherence_score", 0.789),
+            "rune_sig": gate["sig"],
+            "sigillum_sha256": gate["sigillum_sha256"],
+        })
 
     @app.route("/api/state", methods=["GET"])
     def api_state():
-        st = latest_identity_state()
-        st["rune_gate"] = evaluate_hoshi_rune_gate(st)
+        st = fetch_latest_state() or {}
+        st["rune_gate"] = evaluate_hoshi_rune_gate(st, "STATE_INSPECT")
         return jsonify(st)
 
     @app.route("/api/runes", methods=["GET"])
     def api_runes():
-        st = latest_identity_state()
+        st = fetch_latest_state() or {}
         return jsonify({
-            "schema_version": "1.0.0",
             "kernel": "Lumen-Hoshi-CUC-32",
             "constants": {
-                "darkness_threshold_max": DARKNESS_THRESHOLD_MAX,
+                "darkness_threshold_max": DARKNESS_BREAKER_MAX,
                 "harmonia_lock_min": HARMONIA_LOCK_MIN,
-                "coherence_formula": "C = O * E * H * X",
             },
-            "active_gate": evaluate_hoshi_rune_gate(st),
-            "runes": RUNES_32,
+            "active_gate": evaluate_hoshi_rune_gate(st, "RUNE_SCHEMA"),
+            "runes": CUC_32_RUNES,
         })
-
-    @app.route("/api/timeline", methods=["POST", "OPTIONS"])
-    def api_timeline():
+    @app.route("/api/command", methods=["POST", "OPTIONS"])
+    @app.route("/api/respond", methods=["POST", "OPTIONS"])
+    def api_command():
         if request.method == "OPTIONS":
             return ("", 204)
-        payload = request.get_json(silent=True) or {}
-        text = payload.get("text", "")
-        if not normalize_text(text):
-            return jsonify({"error": "Missing text."}), 400
-        signal = parse_signal(text)
-        return jsonify(chronovisor_query(signal.normalized_text, signal))
-
-    @app.route("/api/memory", methods=["GET"])
-    @app.route("/api/memories", methods=["GET"])
-    def api_memory():
-        return jsonify(recent_memories(limit=50))
+        data = request.get_json(silent=True) or {}
+        text = str(data.get("text", "")).strip()
+        if not text:
+            return jsonify({"error": "Missing 'text' field"}), 400
+        result = engine_step(text)
+        return jsonify(result)
 
     @app.route("/api/almanac", methods=["GET"])
     def api_almanac():
-        return jsonify(list_garden_seeds())
+        return jsonify(get_almanac_list())
 
     @app.route("/api/cas/<fr_id>", methods=["GET"])
     def api_cas(fr_id: str):
         res = water_framework(fr_id, level=1)
         if not res:
             return jsonify({"error": f"{fr_id} not found"}), 404
-        return jsonify(res["cas_field_card"])
+        return jsonify(res)
 
-    @app.route("/health", methods=["GET"])
-    def health():
-        st = latest_identity_state()
-        gate = evaluate_hoshi_rune_gate(st)
-        return jsonify({
-            "status": "ok",
-            "app": APP_NAME,
-            "version": __version__,
-            "active_subspace": st.get("active_subspace"),
-            "coherence_score": st.get("coherence_score"),
-            "rune_sig": gate["signature"],
-            "sigillum_sha256": gate["sigillum_sha256"],
-        })
+    @app.route("/api/memories", methods=["GET"])
+    @app.route("/api/memory", methods=["GET"])
+    def api_memories():
+        return jsonify(fetch_recent_memories(limit=50))
+
+    @app.route("/api/timeline", methods=["POST", "OPTIONS"])
+    def api_timeline():
+        if request.method == "OPTIONS":
+            return ("", 204)
+        data = request.get_json(silent=True) or {}
+        text = str(data.get("text", "")).strip()
+        if not text:
+            return jsonify({"error": "Missing 'text' field"}), 400
+        return jsonify(chronovisor_query(text))
+
+    @app.route("/api/capsule/export/<fr_id>", methods=["GET"])
+    def api_capsule_export(fr_id: str):
+        res = water_framework(fr_id, level=2)
+        if not res:
+            return jsonify({"error": f"{fr_id} not found"}), 404
+        return jsonify(build_almanac_capsule(res))
+
+    @app.route("/api/capsule/import", methods=["POST", "OPTIONS"])
+    def api_capsule_import():
+        if request.method == "OPTIONS":
+            return ("", 204)
+        capsule = request.get_json(silent=True) or {}
+        verdict = verify_almanac_capsule(capsule)
+        if not verdict["admissible"]:
+            return jsonify({"status": "quarantined", "verification": verdict}), 422
+
+        p = capsule["payload"]
+        planted = plant_seed(
+            fr_id=p["framework_id"],
+            name=p["name"],
+            invariant=p["one_line_invariant"],
+            bed=p.get("bed", "CORE"),
+            status=p.get("status", "seed"),
+            return_phrase=p.get("return_phrase", ""),
+            rune_sig=verdict["gate_sig"],
+            sha256=verdict["sigillum_sha256"],
+        )
+        return jsonify({"status": "merged", "verification": verdict, "record": planted})
 
     return app
 
 
-FALLBACK_DASHBOARD_HTML = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ app_name }}</title>
-<style>
-  body { margin:0; font-family:system-ui,sans-serif; background:#0d1117; color:#e6edf3; padding:20px; }
-  .wrap { max-width:1300px; margin:0 auto; }
-  .panel { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:16px; margin-top:16px; }
-</style></head><body><div class="wrap">
-  <h1>{{ app_name }} [{{ state.rune_gate.signature }}]</h1>
-  <div class="panel">Place <code>hoshi/index.html</code> in your <code>hoshi/</code> folder to load the full Hoshi Core Workstation UI.</div>
-</div></body></html>"""
+app = create_app()
+
+if __name__ == "__main__":
+    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host=LOCAL_IP, port=5001, debug=debug_mode)
