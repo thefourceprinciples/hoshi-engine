@@ -673,14 +673,33 @@
         cachedAlmanac = await aRes.json();
         cachedMemories = await mRes.json();
         document.getElementById("m-coherence").textContent = Number(st.coherence_score ?? 0.789).toFixed(3);
-      } catch (_) {
+            } catch (_) {
         backendOnline = false;
         pill.textContent = "STANDALONE CLOUD ARCHIVE (GitHub Pages Vault)";
         pill.className = "pill offline";
         cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
+        const docIndex = JSON.parse(localStorage.getItem("LUMEN_DOC_INDEX_V1") || "[]");
+        const knownNames = new Set(cachedAlmanac.map(s => String(s.name || "").toLowerCase()));
+        let nextNum = cachedAlmanac.length + 1;
+        for (const d of docIndex) {
+          const title = String(d.title || d.file || "").trim();
+          if (!title || knownNames.has(title.toLowerCase())) continue;
+          knownNames.add(title.toLowerCase());
+          const frId = `FR-${String(nextNum++).padStart(3, "0")}`;
+          cachedAlmanac.push({
+            framework_id: frId,
+            name: title,
+            almanac_shelfmark: `ALMANAC::ZONE-200::CANON::${frId}`,
+            status: "rooted",
+            one_line_invariant: String(d.excerpt || "Canonical reference document indexed from Lumen/docs.").slice(0, 140),
+            sha256: d.sha256 || ""
+          });
+        }
+        localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
       }
       const sha = await computeSha256(`HOSHI|N=${cachedAlmanac.length}|T=${new Date().toISOString().slice(0, 10)}`);
       document.getElementById("m-sha").textContent = sha;
+      document.getElementById("engine-output").textContent = `[SYNCED ${new Date().toTimeString().slice(0, 8)}] Hoshi Vault synchronized: ${cachedAlmanac.length} specimens active across Plots 000–400.`;
       renderAlmanac();
       renderMemories();
       drawGardenCanvas();
