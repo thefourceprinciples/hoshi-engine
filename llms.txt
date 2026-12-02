@@ -1,0 +1,17 @@
+# Hoshi Identity Engine — Ecological Garden Observatory & Autonomous Memory Vault
+
+> Local-first SQLite + Cloud Archive memory engine implementing the Farmer's Almanac (`FR-001`..`FR-xxx`), Root Membrane separation, and automated Tier-1 Night Gardener irrigation (`irrigate.py`). Licensed under AGPLv3.
+
+## Architecture & Epistemic Laws
+- **Primary Archive Law:** "No harvest may claim more archive than it can see."
+- **Root Membrane Law:** System 2 Underground Mycelium (`Laguz ᛚ` + `Speculum ᛥ`) maps cross-plot witness threads (`SHA-256`) without silently mutating System 1 Above-Ground Trees (`ZONE-000`–`400`).
+- **Customs Gate (`verify_almanac_capsule`):** Verifies incoming `LUMEN_ALMANAC_CAPSULE_V1` `.json` packages via canonical key sorting, `SHA-256` digest matching, and upstream breaker checks (`D(t) <= 0.150`).
+
+## Live Interface & Python Modules
+- [Hoshi Ecological Observatory](https://github.io): Interactive Canopy & Mycelium cross-section, 4-Part Tree Reader, and Farmer's Almanac browser.
+- [Garden State Machine (garden.py)](https://githubusercontent.com): SQLite lifecycle manager (`seed` → `rooted` → `fruiting` → `tree` / `quarantined`) and CAS Pocket Field Card generator.
+- [32-Rune Customs Gate (cuc_runes.py)](https://githubusercontent.com): Python implementation of the 32-Rune CUC Kernel, `evaluate_hoshi_rune_gate`, and `LUMEN_ALMANAC_CAPSULE_V1` signing/verification.
+- [Night Gardener Irrigator (irrigate.py)](https://githubusercontent.com): Autonomous Tier-1 primary witness harvester (arXiv, PubMed, Federal Register, Library of Congress) gated by $D(t) \le 0.150$.
+- [Tier-3 Vault Hunter (vault_hunter.py)](https://githubusercontent.com): Archival lead scanner querying OpenAlex papyrology and Internet Archive collections.
+- [Tier-4 Stratigraphy Engine (stratigraphy.py)](https://githubusercontent.com): Geospatial & taphonomic provenance corridor modeler.
+- [Civic Brownfield Harvester (civic_harvester.py)](https://githubusercontent.com): Pre-Phase I EPA FRS county parcel triage scorer ($C = O \cdot E \cdot H \cdot X$) by 5-digit FIPS.
