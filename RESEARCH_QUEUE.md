@@ -6,3 +6,4 @@
 [HARVESTED] Artificial Intelligence Act | DETECTIVE | 2_SOURCES | SHA256:8b69a149d041
 [HARVESTED] Brownfield 17201 | BASE | 1_SOURCES | SHA256:cefba05ad5f1
 [HARVESTED] World's Fairs in the Americas 1853 to 1986 | DETECTIVE | 1_SOURCES | SHA256:87aa48169b08
+Mani the Prophet | DETECTIVE
