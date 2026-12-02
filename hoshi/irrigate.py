@@ -9,9 +9,8 @@ import urllib.request
 CANON_DIR = "canon"
 QUEUE_FILE = "RESEARCH_QUEUE.md"
 DEW_FILE = os.path.join(CANON_DIR, "MORNING_DEW.md")
-UA = "Hoshi-Garden-Irrigator/2.2 (AGPLv3; https://github.com)"
+UA = "Hoshi-Garden-Irrigator/2.2 (AGPLv3; https://github.io)"
 
-# Generalized 10-Archetype Tier-1 Drip Channels (No geographic or narrow bias)
 ARCHETYPE_CHANNELS = {
     "BASE": {
         "day": 0,
@@ -86,10 +85,8 @@ def fetch_text(url, timeout=12):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
-
-
 def harvest_arxiv(query, max_items=2):
-    url = f"http://arxiv.org{urllib.parse.quote(query, safe=':+')}&start=0&max_results={max_items}&sortBy=submittedDate&sortOrder=descending"
+    url = f"https://arxiv.org{urllib.parse.quote(query, safe=':+')}&start=0&max_results={max_items}&sortBy=submittedDate&sortOrder=descending"
     xml = fetch_text(url)
     entries = re.findall(r"<entry>(.*?)</entry>", xml, flags=re.S)
     results = []
@@ -100,7 +97,7 @@ def harvest_arxiv(query, max_items=2):
         if title_m and sum_m:
             title = re.sub(r"\s+", " ", title_m.group(1)).strip()
             summary = re.sub(r"\s+", " ", sum_m.group(1)).strip()
-            link = id_m.group(1).strip() if id_m else "arXiv"
+            link = id_m.group(1).strip() if id_m else "https://arxiv.org"
             results.append({"title": title, "summary": summary, "url": link, "tier": "TIER-1 // ARXIV PREPRINT"})
     return results
 
@@ -184,7 +181,6 @@ def passes_garden_gate(item):
         return False, 0.25
     if re.search(r"\b(UNVERIFIED|SPECULATIVE|FABRICATED)\b", text, flags=re.I):
         return False, 0.22
-    # Clean primary witness baseline D(t) = 0.065 <= 0.150
     return True, 0.065
 
 
@@ -229,7 +225,6 @@ def run_irrigation():
     known_hashes = existing_canon_hashes()
     dew_entries = []
 
-    # 1. Process any unharvested priority lines in RESEARCH_QUEUE.md first
     updated_lines = []
     if os.path.exists(QUEUE_FILE):
         with open(QUEUE_FILE, "r", encoding="utf-8") as f:
@@ -253,7 +248,6 @@ def run_irrigation():
         with open(QUEUE_FILE, "w", encoding="utf-8") as f:
             f.writelines(updated_lines)
 
-    # 2. Run scheduled 10-Archetype Drip Irrigation for today's rotation
     todays_archetypes = [k for k, v in ARCHETYPE_CHANNELS.items() if v["day"] == weekday]
     for arch in todays_archetypes:
         items = dispatch_channel(arch)
@@ -263,7 +257,6 @@ def run_irrigation():
             digest = hashlib.sha256((label + valid[0]["summary"]).encode("utf-8")).hexdigest()
             write_anchor(arch, f"{arch} Scheduled Drip ({date_str})", valid, digest, date_str, known_hashes, dew_entries)
 
-    # 3. Write Morning Dew Digest for Lumen & Hoshi
     if dew_entries:
         dew_body = [
             f"# MORNING DEW // NIGHT GARDENER IRRIGATION DIGEST ({date_str})",
