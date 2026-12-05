@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FourceLang — Reactive Constraint Node Graph</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      margin: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { width: 100%; max-width: 960px; }
+    h1 { font-size: 1.4rem; color: #58a6ff; margin: 0 0 0.25rem 0; }
+    p.sub { color: #8b949e; font-size: 0.9rem; margin: 0 0 1rem 0; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      background: #161b22; padding: 0.85rem 1rem; border-radius: 8px;
+      border: 1px solid #30363d; margin-bottom: 1rem;
+    }
+    button {
+      background: #238636; color: #fff; border: none;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;
+      font-size: 0.85rem;
+    }
+    button:hover { background: #2ea043; }
+    button.secondary { background: #21262d; border: 1px solid #30363d; }
+    button.secondary:hover { background: #30363d; }
+    button.warn { background: #da3633; }
+    button.warn:hover { background: #f85149; }
+    label { font-size: 0.85rem; color: #c9d1d9; display: flex; align-items: center; gap: 0.4rem; }
+    input[type="range"] { width: 90px; accent-color: #58a6ff; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 310px; gap: 1rem;
+    }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    canvas {
+      width: 100%; height: 420px; background: #161b22;
+      border: 1px solid #30363d; border-radius: 8px; cursor: pointer; display: block;
+    }
+    .panel {
+      background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+      padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .panel h2 { font-size: 1rem; margin: 0; color: #79c0ff; }
+    .metric {
+      display: flex; justify-content: space-between; font-size: 0.85rem;
+      padding: 0.4rem 0.6rem; background: #0d1117; border-radius: 6px;
+      border: 1px solid #21262d;
+    }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; background: #0d1117; color: #a5d6ff;
+      padding: 0.75rem; border-radius: 6px; border: 1px solid #21262d;
+      white-space: pre-wrap; line-height: 1.4;
+    }
+    .hint { font-size: 0.8rem; color: #8b949e; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FourceLang Reactive Node Graph</h1>
+    <p class="sub">Constraint-backed harmonic graph with Forward Evolution &amp; Backward Coherence Projection (&Pscr;<sub>C</sub>)</p>
+
+    <div class="toolbar">
+      <button id="toggleBtn" onclick="toggleRun()">Pause</button>
+      <button class="warn" onclick="injectShock()">Inject Drift Shock</button>
+      <button class="secondary" onclick="runBackwardPass()">Run Backward Prune (&eta;)</button>
+      <button class="secondary" onclick="resetGraph()">Reset Eigenmode</button>
+      <label>Damping (&nu;): <input id="nuSlider" type="range" min="0" max="0.8" step="0.05" value="0.25"><span id="nuVal">0.25</span></label>
+      <label>Cap (C<sub>max</sub>): <input id="capSlider" type="range" min="1.0" max="4.0" step="0.2" value="2.4"><span id="capVal">2.4</span></label>
+    </div>
+
+    <div class="grid">
+      <canvas id="graphCanvas" width="620" height="420"></canvas>
+
+      <div class="panel">
+        <h2>Kernel Telemetry</h2>
+        <div class="metric"><span>Global Conservation (&Sigma;x):</span><strong id="mSum">1.000</strong></div>
+        <div class="metric"><span>System Energy (||x||<sub>2</sub>):</span><strong id="mNorm">0.000</strong></div>
+        <div class="metric"><span>Harmonic Drift (Residual):</span><strong id="mDrift">0.000</strong></div>
+        <div class="metric"><span>Constraint Gate (&Pscr;<sub>C</sub>):</span><strong id="mGate" style="color:#3fb950">ACTIVE</strong></div>
+
+        <h2>FourceLang Graph Spec</h2>
+        <div class="code-box" id="dslSpec">graph FourceCore {
+  manifold C: sum(x) == 1.0 && norm(x) <= 2.4
+  node U0 [Source]   -> N1, N2
+  node N1 [Kernel]   -> N3, N4
+  node N2 [Harmonic] -> N4, N5
+  node N3 [Audit]    -> T6
+  node N4 [Bridge]   -> T6
+  node N5 [Memory]   -> T6
+  anchor T6 [CIF_Target]
+  law: x[t+1] = P_C(x[t] + dt*(F(x,u) - nu*L*x))
+}</div>
+        <p class="hint">Tip: Click directly on any node in the canvas to excite it and watch &Pscr;<sub>C</sub> stabilize the network.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const nodes = [
+      { id: 'U0', label: 'Source',     x: 90,  y: 210, val: 0.25, target: 1/7 },
+      { id: 'N1', label: 'Kernel',     x: 230, y: 110, val: 0.15, target: 1/7 },
+      { id: 'N2', label: 'Harmonic',   x: 230, y: 310, val: 0.15, target: 1/7 },
+      { id: 'N3', label: 'Audit',      x: 390, y: 80,  val: 0.10, target: 1/7 },
+      { id: 'N4', label: 'Bridge',     x: 390, y: 210, val: 0.15, target: 1/7 },
+      { id: 'N5', label: 'Memory',     x: 390, y: 340, val: 0.10, target: 1/7 },
+      { id: 'T6', label: 'CIF Anchor', x: 535, y: 210, val: 0.10, target: 1/7 }
+    ];
+
+    const edges = [, [0, 2],
+, [1, 4],
+, [2, 5],
+, [4, 6], [5, 6]
+    ];
+
+    let running = true;
+    let pulsePhase = 0;
+
+    const nuSlider = document.getElementById('nuSlider');
+    const capSlider = document.getElementById('capSlider');
+    nuSlider.oninput = () => document.getElementById('nuVal').textContent = parseFloat(nuSlider.value).toFixed(2);
+    capSlider.oninput = () => document.getElementById('capVal').textContent = parseFloat(capSlider.value).toFixed(1);
+
+    function projectManifold() {
+      const n = nodes.length;
+      const maxNorm = parseFloat(capSlider.value);
+      const targetSum = 1.0;
+
+      const currentSum = nodes.reduce((acc, node) => acc + node.val, 0);
+      const shift = (currentSum - targetSum) / n;
+      nodes.forEach(node => node.val -= shift);
+
+      const norm = Math.hypot(...nodes.map(node => node.val));
+      let clipped = false;
+      if (norm > maxNorm) {
+        clipped = true;
+        nodes.forEach(node => node.val *= (maxNorm / norm));
+      }
+      document.getElementById('mGate').textContent = clipped ? 'CLAMPED' : 'COHERENT';
+      document.getElementById('mGate').style.color = clipped ? '#d29922' : '#3fb950';
+    }
+
+    function stepForward() {
+      const nu = parseFloat(nuSlider.value);
+      const dt = 0.08;
+      const n = nodes.length;
+      const nextVals = nodes.map(node => node.val);
+
+      for (let i = 0; i < n; i++) {
+        let neighborSum = 0;
+        let degree = 0;
+        edges.forEach(([u, v]) => {
+          if (u === i) { neighborSum += nodes[v].val; degree++; }
+          if (v === i) { neighborSum += nodes[u].val; degree++; }
+        });
+        const laplacian = degree * nodes[i].val - neighborSum;
+        const harmonicRestore = 0.35 * (nodes[i].target - nodes[i].val);
+        nextVals[i] = nodes[i].val + dt * (harmonicRestore - nu * laplacian);
+      }
+
+      nodes.forEach((node, i) => node.val = nextVals[i]);
+      projectManifold();
+    }
+
+    function runBackwardPass() {
+      const eta = 0.65;
+      const anchorVal = nodes[6].val;
+      for (let i = nodes.length - 2; i >= 0; i--) {
+        const residual = nodes[i].val - anchorVal;
+        nodes[i].val -= eta * residual;
+      }
+      projectManifold();
+    }
+
+    function injectShock() {
+      nodes.forEach((node, idx) => {
+        if (idx < 6) node.val += (Math.random() - 0.3) * 1.4;
+      });
+      projectManifold();
+    }
+
+    function resetGraph() {
+      nodes.forEach(node => node.val = 1 / nodes.length);
+      projectManifold();
+    }
+
+    function toggleRun() {
+      running = !running;
+      document.getElementById('toggleBtn').textContent = running ? 'Pause' : 'Resume';
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX;
+      const my = (e.clientY - rect.top) * scaleY;
+
+      nodes.forEach(node => {
+        if (Math.hypot(mx - node.x, my - node.y) < 30) {
+          node.val += 0.9;
+          projectManifold();
+        }
+      });
+    });
+
+    function updateTelemetry() {
+      const sum = nodes.reduce((a, b) => a + b.val, 0);
+      const norm = Math.hypot(...nodes.map(n => n.val));
+      const drift = Math.hypot(...nodes.map(n => n.val - n.target));
+      document.getElementById('mSum').textContent = sum.toFixed(3);
+      document.getElementById('mNorm').textContent = norm.toFixed(3);
+      document.getElementById('mDrift').textContent = drift.toFixed(3);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pulsePhase = (pulsePhase + 0.02) % 1;
+
+      edges.forEach(([uIdx, vIdx]) => {
+        const u = nodes[uIdx];
+        const v = nodes[vIdx];
+        const flux = Math.abs(u.val - v.val);
+
+        ctx.strokeStyle = flux > 0.15 ? '#58a6ff' : '#30363d';
+        ctx.lineWidth = 1.5 + Math.min(flux * 6, 3);
+        ctx.beginPath();
+        ctx.moveTo(u.x, u.y);
+        ctx.lineTo(v.x, v.y);
+        ctx.stroke();
+
+        const px = u.x + (v.x - u.x) * pulsePhase;
+        const py = u.y + (v.y - u.y) * pulsePhase;
+        ctx.fillStyle = '#79c0ff';
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      nodes.forEach((node, idx) => {
+        const radius = 22 + Math.min(Math.abs(node.val) * 28, 18);
+        const isAnchor = idx === 6;
+        const deviation = Math.abs(node.val - node.target);
+
+        ctx.fillStyle = isAnchor ? '#1f6feb' : (deviation > 0.2 ? '#da3633' : '#238636');
+        ctx.strokeStyle = '#e6edf3';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(node.id, node.x, node.y - 3);
+
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(node.val.toFixed(2), node.x, node.y + 12);
+
+        ctx.fillStyle = '#8b949e';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(node.label, node.x, node.y + radius + 15);
+      });
+    }
+
+    function loop() {
+      if (running) stepForward();
+      updateTelemetry();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
