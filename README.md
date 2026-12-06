@@ -1,8 +1,10 @@
 # Hoshi Engine (`v3.2.0`)
 
-**Web Workstation:** (https://thefourceprinciples.github.io/hoshi-engine/hoshi/index.html)  
-**Complete Technical & Operator Manual:** [`USER_GUIDE.md`](./USER_GUIDE.md)  
-**Paired Frontend Observatory:** (https://thefourceprinciples.github.io/Lumen/)
+## Live Demo & What This Does
+
+* **Live Web Workstation (No Install Required):** [https://thefourceprinciples.github.io/hoshi-engine/hoshi/index.html]
+* **What It Does:** A local-first cognitive archive, SHA-256 verified knowledge vault (`O = 1.00`), and deterministic state router built with Python 3, Flask, SQLite, and GitHub Actions. It enforces a 32-Rune Coherence-Under-Constraint gate (`D(t) ≤ 0.150`), harvests verified primary sources and civic/EPA parcel records, and feeds tamper-evident dossiers into the [Lumen Observatory](https://thefourceprinciples.github.io/Lumen/).
+* **Complete Technical & Operator Manual:** [USER_GUIDE.md](USER_GUIDE.md)
 
 **Local-first cognitive archive, zero-speculation epistemic exocortex, and autonomous multi-pillar research engine built with Python 3, Flask, SQLite, and GitHub Actions.**
 
