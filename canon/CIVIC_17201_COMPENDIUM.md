@@ -1,5 +1,5 @@
 ---
-sha256: 1b59956094531399ddbe28390bfbfcaf21759c5e0e379de8b66d245095100f43
+sha256: 3769c1bd3bc31e67edec97eb1feb0e84a89f59834275d643bd701ebf90a779cc
 fips: 17201
 type: CIVIC_COMPENDIUM
 ---
@@ -7,7 +7,7 @@ type: CIVIC_COMPENDIUM
 # PRE-PHASE I HISTORICAL & REGULATORY RECONNAISSANCE COMPENDIUM
 - **Jurisdiction:** Winnebago County, IL (FIPS `17201`)
 - **Primary Municipality:** City of Rockford
-- **Generated (UTC):** 2026-11-30T17:58:24Z
+- **Generated (UTC):** 2026-12-07T18:03:35Z
 - **Boundary Notice:** Reconnaissance ledger only; formal ASTM E1527-21 Phase I / E1903 Phase II determinations require a licensed Environmental Professional (EP / PE / PG).
 
 ## 1. 3-TIER JURISDICTIONAL INHERITANCE STACK
