@@ -306,10 +306,11 @@
 
       <h2>
         <span>4-Part Tree Anatomy &amp; Full-Text Source Reader</span>
-        <span class="btn-row">
-          <button onclick="copyReaderOutput()">Copy Text</button>
-          <button onclick="downloadReaderMarkdown()">Download (.md)</button>
-        </span>
+       <span class="btn-row">
+       <button onclick="copyReaderOutput()">Copy Text</button>
+       <button onclick="downloadReaderMarkdown()">Download (.md)</button>
+       <button onclick="exportMyceliumBundle()">Bundle Mycelium (.md)</button>
+     </span>
       </h2>
       <pre class="output-box" id="engine-output">[READY] Hoshi Ecological KOS &amp; 32-Rune CUC Gate online.
 • Click any plant on the Canopy Canvas or any FR-xxx card on the right to read its full Markdown document and inspect its 4-Part Tree Anatomy.
@@ -845,16 +846,60 @@
     }
 
     function downloadReaderMarkdown() {
-      const txt = document.getElementById("engine-output")?.textContent || "";
-      if (!txt) return;
-      const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${activeDocTitle}.md`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+   const txt = document.getElementById("engine-output")?.textContent || "";
+   if (!txt) return;
+   const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = `${activeDocTitle}.md`;
+   a.click();
+   URL.revokeObjectURL(url);
+ }
+
+ async function exportMyceliumBundle() {
+   const rootSeed = cachedAlmanac.find(s => s.framework_id === selectedFrId) || cachedAlmanac[0];
+   if (!rootSeed) return;
+   const links = computeMyceliumLinks(rootSeed);
+   const bundleNodes = [rootSeed, ...links.map(l => l.target)];
+   const bundleSha = await computeSha256(bundleNodes.map(n => `${n.framework_id}:${n.sha256 || n.name}`).join("|"));
+
+   const lines = [
+     `# HOSHI MYCELIUM SYNTHESIS BUNDLE // ${rootSeed.framework_id} (${rootSeed.name})`,
+     `- **Generated:** ${new Date().toISOString()}`,
+     `- **Root Shelfmark:** \`${rootSeed.almanac_shelfmark}\``,
+     `- **Connected Threads:** ${links.length} specimens`,
+     `- **Bundle SHA-256 Digest:** \`${bundleSha}\``,
+     ``,
+     `## 1. Cross-Linked Specimen Matrix`,
+     `| ID | Name | Stage | Thread Relation | Shelfmark |`,
+     `| :--- | :--- | :--- | :--- | :--- |`,
+     `| **${rootSeed.framework_id}** | ${rootSeed.name} | ${getBotanicalBadge(rootSeed.status)} | **ROOT ANCHOR** | \`${rootSeed.almanac_shelfmark}\` |`,
+     ...links.map(l => `| **${l.target.framework_id}** | ${l.target.name} | ${getBotanicalBadge(l.target.status)} | ${l.kind} | \`${l.target.almanac_shelfmark}\` |`),
+     ``,
+     `## 2. Compiled Invariants & Witness Excerpts`,
+     ...bundleNodes.flatMap((n, idx) => [
+       `### ${idx === 0 ? "[ROOT]" : "[THREAD]"} ${n.framework_id} — ${n.name}`,
+       `- **Invariant:** ${n.one_line_invariant}`,
+       `- **SHA-256:** \`${n.sha256 || "verified"}\``,
+       ``,
+       n.full_text ? String(n.full_text).slice(0, 1500) : "(Anchored via canonical index.)",
+       ``
+     ])
+   ];
+
+   const mdText = lines.join("\n");
+   activeDocTitle = `${rootSeed.framework_id}_Mycelium_Bundle`;
+   document.getElementById("engine-output").textContent = mdText;
+
+   const blob = new Blob([mdText], { type: "text/markdown;charset=utf-8" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = `${activeDocTitle}_${new Date().toISOString().slice(0, 10)}.md`;
+   a.click();
+   URL.revokeObjectURL(url);
+ }
 
     function exportAlmanacJson() {
       const blob = new Blob([JSON.stringify(cachedAlmanac, null, 2)], { type: "application/json" });
