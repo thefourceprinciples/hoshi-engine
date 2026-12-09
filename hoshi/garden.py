@@ -69,6 +69,8 @@ def init_garden_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE garden_seeds ADD COLUMN rune_sig TEXT DEFAULT 'ᛢ → ᛥ → ᛪ'")
         if "sha256" not in cols:
             conn.execute("ALTER TABLE garden_seeds ADD COLUMN sha256 TEXT DEFAULT ''")
+        if "water_count" not in cols:
+            conn.execute("ALTER TABLE garden_seeds ADD COLUMN water_count INTEGER DEFAULT 0")
 
 
 def plant_seed(
@@ -191,14 +193,29 @@ def build_cas_field_card(seed: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def water_framework(fr_id: str, level: int = 1, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
+def water_framework(fr_id: str, level: int = 1, increment: bool = False, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
     init_garden_db(db_path)
     code = fr_id.upper().strip()
-    with closing(get_conn(db_path)) as conn:
+    growth_ladder = ["seed", "sprout", "rooted", "branching", "tree", "fruiting"]
+    with closing(get_conn(db_path)) as conn, conn:
         row = conn.execute("SELECT * FROM garden_seeds WHERE framework_id = ?", (code,)).fetchone()
-    if not row:
-        return None
-    seed = dict(row)
+        if not row:
+            return None
+        seed = dict(row)
+        if increment:
+            new_count = int(seed.get("water_count") or 0) + 1
+            cur_status = str(seed.get("status", "seed")).lower()
+            next_status = cur_status
+            if cur_status in growth_ladder:
+                idx = min(len(growth_ladder) - 1, max(growth_ladder.index(cur_status), min(new_count, len(growth_ladder) - 1)))
+                next_status = growth_ladder[idx]
+            conn.execute(
+                "UPDATE garden_seeds SET water_count = ?, status = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
+                (new_count, next_status, code),
+            )
+            seed["water_count"] = new_count
+            seed["status"] = next_status
+
     seed["roots"] = json_loads(seed.pop("roots_json", "[]"), [])
     seed["branches"] = json_loads(seed.pop("branches_json", "[]"), [])
     seed["fruit"] = json_loads(seed.pop("fruit_json", "[]"), [])
@@ -207,6 +224,7 @@ def water_framework(fr_id: str, level: int = 1, db_path: Path = DB_PATH) -> Opti
     if level <= 1:
         return {
             "watering_level": 1,
+            "water_count": seed.get("water_count", 0),
             "framework_id": seed["framework_id"],
             "name": seed["name"],
             "status": seed["status"],
@@ -222,7 +240,6 @@ def water_framework(fr_id: str, level: int = 1, db_path: Path = DB_PATH) -> Opti
         **seed,
         "cas_field_card": build_cas_field_card(seed),
     }
-
 
 def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
     """Handles Plant, Water/Restore, Compost, Quarantine, Market, and Garden Harvest commands."""
@@ -270,7 +287,7 @@ def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[s
     if water_match:
         fr_id = water_match.group(1).upper()
         lvl = int(water_match.group(2)) if water_match.group(2) else 1
-        res = water_framework(fr_id, level=lvl, db_path=db_path)
+        res = water_framework(fr_id, level=lvl, increment=True, db_path=db_path)
         if res:
             return {"command": "WATER", **res}
         return {"command": "WATER", "error": f"{fr_id} is not planted yet. Use: Plant {fr_id} | Name | Bed | Invariant"}
