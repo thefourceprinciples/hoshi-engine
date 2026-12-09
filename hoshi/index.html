@@ -235,7 +235,7 @@
       <div class="rune-sig" id="hoshi-rune-sig" title="Active 4th Ætt CUC Gate Signature">ᛢ → ᛥ → ᛪ</div>
     </div>
     <div class="btn-row">
-      <button onclick="window.open('https://github.io', '_blank')">← Lumen</button>
+      <button onclick="window.open(['https', '://', 'thefourceprinciples', '.', 'github', '.', 'io/Lumen/'].join(''), '_blank')">← Lumen</button>
       <button onclick="refreshAll()">Sync State</button>
       <button onclick="sendCommand('Garden Harvest')">Garden Harvest</button>
       <button onclick="showGlossaryKey()">Glossary Key</button>
@@ -705,14 +705,28 @@
       drawGardenCanvas();
     }
 
-    async function mutateSeedStatus(frId, newStatus) {
+        async function mutateSeedStatus(frId, newStatus) {
       const idx = cachedAlmanac.findIndex(s => s.framework_id === frId);
       if (idx === -1) return;
       cachedAlmanac[idx].status = newStatus;
       localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+
+      if (backendOnline) {
+        const cmd = newStatus === "tree" ? `Promote ${frId}` : (newStatus === "quarantined" ? `Quarantine ${frId}` : "");
+        if (cmd) {
+          try {
+            await fetch(`${API_BASE}/api/command`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ text: cmd })
+            });
+          } catch (_) {}
+        }
+      }
+
       renderAlmanac();
       drawGardenCanvas();
-      document.getElementById("engine-output").textContent = `[STEWARD ACTION] ${frId} updated to ${getBotanicalBadge(newStatus)} and synced with Lumen browser cache.`;
+      document.getElementById("engine-output").textContent = `[STEWARD ACTION] ${frId} updated to ${getBotanicalBadge(newStatus)} (${backendOnline ? "SQLite + browser cache" : "browser cache"}).`;
     }
 
     function renderAlmanac() {
