@@ -300,3 +300,6 @@ def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[s
             "almanac_catalog": [build_cas_field_card(s) for s in seeds],
         }
     return None
+
+get_almanac_list = list_garden_seeds
+
