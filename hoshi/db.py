@@ -225,3 +225,7 @@ def recent_chronovisor_queries(limit: int = 8, db_path: Path = DB_PATH) -> List[
         item["reconstruction"] = json_loads(item.pop("reconstruction_json", "{}"), {})
         out.append(item)
     return out
+
+fetch_latest_state = latest_identity_state
+fetch_recent_memories = recent_memories
+
