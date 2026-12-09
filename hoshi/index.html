@@ -240,6 +240,8 @@
       <button onclick="sendCommand('Garden Harvest')">Garden Harvest</button>
       <button onclick="showGlossaryKey()">Glossary Key</button>
       <button onclick="exportAlmanacJson()">Export Market JSON</button>
+      <button onclick="document.getElementById('hoshi-import-file').click()">Import Capsule (.json)</button>
+      <input type="file" id="hoshi-import-file" accept=".json,application/json" style="display:none" onchange="importHoshiCapsuleFile(event)">
     </div>
   </header>
 
@@ -306,11 +308,12 @@
 
       <h2>
         <span>4-Part Tree Anatomy &amp; Full-Text Source Reader</span>
-       <span class="btn-row">
-       <button onclick="copyReaderOutput()">Copy Text</button>
-       <button onclick="downloadReaderMarkdown()">Download (.md)</button>
-       <button onclick="exportMyceliumBundle()">Bundle Mycelium (.md)</button>
-     </span>
+        <span class="btn-row">
+        <button onclick="copyReaderOutput()">Copy Text</button>
+        <button onclick="downloadReaderMarkdown()">Download (.md)</button>
+        <button onclick="exportMyceliumBundle()">Bundle Mycelium (.md)</button>
+        <button onclick="sendReaderToLumen()">Send to Lumen →</button>
+      </span>
       </h2>
       <pre class="output-box" id="engine-output">[READY] Hoshi Ecological KOS &amp; 32-Rune CUC Gate online.
 • Click any plant on the Canopy Canvas or any FR-xxx card on the right to read its full Markdown document and inspect its 4-Part Tree Anatomy.
@@ -340,8 +343,9 @@
           <option value="ZONE-100">ZONE-100 // Tools &amp; Craft</option>
           <option value="ZONE-200">ZONE-200 // Research &amp; Models</option>
           <option value="ZONE-300">ZONE-300 // Governance &amp; Market</option>
-          <option value="ZONE-400">ZONE-400 // Pedagogy &amp; Tomes</option>
-        </select>
+          <option value="400">ZONE-400 // Pedagogy & Tomes</option>
+      </select>
+      <button onclick="exportFilteredPlotCompendium()" style="white-space:nowrap;">Export Plot (.md)</button>
         <input type="text" id="seed-search" placeholder="Filter FR-id or keyword..." oninput="renderAlmanac(); drawGardenCanvas();" />
       </div>
 
@@ -900,6 +904,106 @@
    a.click();
    URL.revokeObjectURL(url);
  }
+
+        async function sendReaderToLumen() {
+      const txt = document.getElementById("engine-output")?.textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard?.writeText(txt);
+        localStorage.setItem("HOSHI_LUMEN_HANDOFF_PAYLOAD", JSON.stringify({
+          source: "hoshi-engine",
+          framework_id: selectedFrId || "HOSHI-BUNDLE",
+          timestamp: new Date().toISOString(),
+          content: txt
+        }));
+      } catch (_) {}
+      document.getElementById("engine-output").textContent = `[HANDOFF READY] Copied ${activeDocTitle} (${txt.length} chars) to clipboard & opening Lumen...\n\n` + txt;
+      window.open(["https", "://", "thefourceprinciples", ".", "github", ".", "io/Lumen/"].join(""), "_blank");
+    }
+
+    async function exportFilteredPlotCompendium() {
+      const zoneVal = document.getElementById("zone-filter")?.value || "ALL";
+      const kw = (document.getElementById("seed-search")?.value || "").trim().toLowerCase();
+      const filtered = cachedAlmanac.filter(s => {
+        const zMatch = zoneVal === "ALL" || String(s.almanac_shelfmark || "").includes(zoneVal);
+        const kMatch = !kw || `${s.framework_id} ${s.name} ${s.one_line_invariant} ${s.almanac_shelfmark}`.toLowerCase().includes(kw);
+        return zMatch && kMatch;
+      });
+      if (!filtered.length) return;
+
+      const label = zoneVal === "ALL" ? "ALL-PLOTS" : zoneVal;
+      const sha = await computeSha256(filtered.map(s => `${s.framework_id}:${s.sha256 || s.name}`).join("|"));
+      const lines = [
+        `# HOSHI PLOT COMPENDIUM // ${label} (${filtered.length} SPECIMENS)`,
+        `- **Generated:** ${new Date().toISOString()}`,
+        `- **Filter:** \`${label}\`${kw ? ` (keyword: \`${kw}\`)` : ""}`,
+        `- **Compendium SHA-256 Seal:** \`${sha}\``,
+        ``,
+        `## 1. Specimen Index Table`,
+        `| ID | Name | Stage | Shelfmark | Invariant |`,
+        `| :--- | :--- | :--- | :--- | :--- |`,
+        ...filtered.map(s => `| **${s.framework_id}** | ${s.name} | ${getBotanicalBadge(s.status)} | \`${s.almanac_shelfmark}\` | ${String(s.one_line_invariant || "").replace(/\|/g, "/")} |`),
+        ``,
+        `## 2. Full Specimen Records`,
+        ...filtered.flatMap(s => [
+          `### ${s.framework_id} — ${s.name}`,
+          `- **Shelfmark:** \`${s.almanac_shelfmark}\` | **Stage:** ${getBotanicalBadge(s.status)} | **SHA-256:** \`${s.sha256 || "verified"}\``,
+          `- **Core Invariant:** ${s.one_line_invariant}`,
+          ``,
+          s.full_text ? String(s.full_text).slice(0, 1200) : "(Indexed canonical specimen.)",
+          ``
+        ])
+      ];
+
+      const mdText = lines.join("\n");
+      activeDocTitle = `Hoshi_Compendium_${label}`;
+      document.getElementById("engine-output").textContent = mdText;
+
+      const blob = new Blob([mdText], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activeDocTitle}_${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importHoshiCapsuleFile(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      try {
+        const raw = await file.text();
+        const data = JSON.parse(raw);
+        let incoming = [];
+        if (Array.isArray(data)) incoming = data;
+        else if (Array.isArray(data.specimens)) incoming = data.specimens;
+        else if (Array.isArray(data.almanac)) incoming = data.almanac;
+        else if (data.payload && data.payload.framework_id) incoming = [data.payload];
+        else if (data.framework_id) incoming = [data];
+
+        if (!incoming.length) {
+          document.getElementById("engine-output").textContent = `[IMPORT ERROR] No valid specimen records found in ${file.name}.`;
+          return;
+        }
+
+        const map = new Map(cachedAlmanac.map(s => [String(s.framework_id).toUpperCase(), s]));
+        for (const item of incoming) {
+          if (!item.framework_id) continue;
+          const id = String(item.framework_id).toUpperCase().trim();
+          map.set(id, { ...map.get(id), ...item, framework_id: id });
+        }
+
+        cachedAlmanac = Array.from(map.values());
+        localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+        renderAlmanac();
+        drawGardenCanvas();
+        document.getElementById("engine-output").textContent = `[CAPSULE IMPORTED] Merged ${incoming.length} specimen(s) from ${file.name}. Total active specimens: ${cachedAlmanac.length}.`;
+      } catch (err) {
+        document.getElementById("engine-output").textContent = `[IMPORT ERROR] Failed to parse ${file.name}: ${err.message}`;
+      } finally {
+        event.target.value = "";
+      }
+    }
 
     function exportAlmanacJson() {
       const blob = new Blob([JSON.stringify(cachedAlmanac, null, 2)], { type: "application/json" });
