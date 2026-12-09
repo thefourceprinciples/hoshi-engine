@@ -981,28 +981,47 @@
        else if (Array.isArray(data.almanac)) incoming = data.almanac;
        else if (data.payload && data.payload.framework_id) incoming = [data.payload];
        else if (data.framework_id) incoming = [data];
-     } catch (_) {
-       const cleanName = file.name.replace(/\.(md|txt|json)$/i, "").replace(/[_-]+/g, " ").trim() || "Imported Document";
-       const nextNum = cachedAlmanac.reduce((m, s) => {
-         const n = parseInt(String(s.framework_id || "").replace(/\D/g, ""), 10);
-         return Number.isFinite(n) && n > m ? n : m;
-       }, 100) + 1;
-       const frId = `FR-${String(nextNum).padStart(3, "0")}`;
-       const firstLine = raw.split("\n").map(l => l.replace(/^#+\s*/, "").trim()).find(Boolean) || cleanName;
-       const sha = await computeSha256(raw);
-       incoming = [{
-         framework_id: frId,
-         name: cleanName,
-         bed: "TOOLS",
-         almanac_shelfmark: `ALMANAC::ZONE-100::TOOLS::${frId}`,
-         status: "rooted",
-         one_line_invariant: firstLine.slice(0, 180),
-         return_phrase: `Return to ${cleanName}.`,
-         rune_sig: "ᛢ → ᛥ → ᛪ",
-         sha256: sha,
-         full_text: raw
-       }];
-     }
+             } catch (_) {
+          const explicitId = raw.match(/\b(MAE-[A-Z0-9-]+|EX-\d+|FR-\d+)\b/i)?.[1]?.toUpperCase();
+          const firstHeading = raw.split("\n").map(l => l.replace(/^#+\s*/, "").trim()).find(l => l && l.length <= 90);
+          const fileStem = file.name.replace(/\.(md|txt|json)$/i, "").replace(/[_-]+/g, " ").trim();
+          const cleanName = (explicitId && firstHeading && !firstHeading.startsWith(explicitId))
+            ? `${explicitId} — ${firstHeading}`
+            : (firstHeading || (fileStem.length <= 80 ? fileStem : fileStem.slice(0, 77) + "..."));
+
+          const corpus = `${file.name} ${raw.slice(0, 2500)}`.toLowerCase();
+          let zone = "100", bed = "TOOLS", minId = 100, maxId = 199;
+          if (/\b(graphene|kagome|materials atlas|mae-|hte|dirac|thz|metasurface|cfd|heterostructure|phonon)\b/.test(corpus)) {
+            zone = "200"; bed = "RESEARCH"; minId = 200; maxId = 299;
+          } else if (/\b(winnebago|rockford|brownfield|fips|epa|parcel|portfolio|outreach|quote)\b/.test(corpus)) {
+            zone = "300"; bed = "MARKET"; minId = 300; maxId = 399;
+          } else if (/\b(guide|manual|tutorial|walkthrough|checklist|cheatsheet|field guide)\b/.test(corpus)) {
+            zone = "400"; bed = "PRACTICE"; minId = 400; maxId = 499;
+          } else if (/\b(axiom|algebra|cuc|rune|circuit breaker|custody ladder|invariant)\b/.test(corpus)) {
+            zone = "000"; bed = "CORE"; minId = 1; maxId = 99;
+          }
+
+          const usedInZone = cachedAlmanac
+            .map(s => parseInt(String(s.framework_id || "").replace(/\D/g, ""), 10))
+            .filter(n => Number.isFinite(n) && n >= minId && n <= maxId);
+          const nextNum = usedInZone.length ? Math.max(...usedInZone) + 1 : minId;
+          const frId = `FR-${String(nextNum).padStart(3, "0")}`;
+          const firstLine = raw.split("\n").map(l => l.replace(/^#+\s*/, "").trim()).find(Boolean) || cleanName;
+          const sha = await computeSha256(raw);
+
+          incoming = [{
+            framework_id: frId,
+            name: cleanName,
+            bed,
+            almanac_shelfmark: `ALMANAC::ZONE-${zone}::${bed}::${frId}`,
+            status: "rooted",
+            one_line_invariant: firstLine.slice(0, 180),
+            return_phrase: `Return to ${cleanName}.`,
+            rune_sig: "ᛢ → ᛥ → ᛪ",
+            sha256: sha,
+            full_text: raw
+          }];
+        }
 
      if (!incoming.length) {
        document.getElementById("engine-output").textContent = `[IMPORT ERROR] No valid specimen records found in ${file.name}.`;
