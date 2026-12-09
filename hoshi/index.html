@@ -240,8 +240,8 @@
       <button onclick="sendCommand('Garden Harvest')">Garden Harvest</button>
       <button onclick="showGlossaryKey()">Glossary Key</button>
       <button onclick="exportAlmanacJson()">Export Market JSON</button>
-      <button onclick="document.getElementById('hoshi-import-file').click()">Import Capsule (.json)</button>
-      <input type="file" id="hoshi-import-file" accept=".json,application/json" style="display:none" onchange="importHoshiCapsuleFile(event)">
+      <button onclick="document.getElementById('hoshi-import-file').click()">Import Capsule (.json/.md/.txt)</button>
+   <input type="file" id="hoshi-import-file" accept=".json,.txt,.md,application/json,text/plain,text/markdown" style="display:none" onchange="importHoshiCapsuleFile(event)">
     </div>
   </header>
 
@@ -968,42 +968,65 @@
       URL.revokeObjectURL(url);
     }
 
-    async function importHoshiCapsuleFile(event) {
-      const file = event.target?.files?.[0];
-      if (!file) return;
-      try {
-        const raw = await file.text();
-        const data = JSON.parse(raw);
-        let incoming = [];
-        if (Array.isArray(data)) incoming = data;
-        else if (Array.isArray(data.specimens)) incoming = data.specimens;
-        else if (Array.isArray(data.almanac)) incoming = data.almanac;
-        else if (data.payload && data.payload.framework_id) incoming = [data.payload];
-        else if (data.framework_id) incoming = [data];
+   async function importHoshiCapsuleFile(event) {
+   const file = event.target?.files?.[0];
+   if (!file) return;
+   try {
+     const raw = await file.text();
+     let incoming = [];
+     try {
+       const data = JSON.parse(raw);
+       if (Array.isArray(data)) incoming = data;
+       else if (Array.isArray(data.specimens)) incoming = data.specimens;
+       else if (Array.isArray(data.almanac)) incoming = data.almanac;
+       else if (data.payload && data.payload.framework_id) incoming = [data.payload];
+       else if (data.framework_id) incoming = [data];
+     } catch (_) {
+       const cleanName = file.name.replace(/\.(md|txt|json)$/i, "").replace(/[_-]+/g, " ").trim() || "Imported Document";
+       const nextNum = cachedAlmanac.reduce((m, s) => {
+         const n = parseInt(String(s.framework_id || "").replace(/\D/g, ""), 10);
+         return Number.isFinite(n) && n > m ? n : m;
+       }, 100) + 1;
+       const frId = `FR-${String(nextNum).padStart(3, "0")}`;
+       const firstLine = raw.split("\n").map(l => l.replace(/^#+\s*/, "").trim()).find(Boolean) || cleanName;
+       const sha = await computeSha256(raw);
+       incoming = [{
+         framework_id: frId,
+         name: cleanName,
+         bed: "TOOLS",
+         almanac_shelfmark: `ALMANAC::ZONE-100::TOOLS::${frId}`,
+         status: "rooted",
+         one_line_invariant: firstLine.slice(0, 180),
+         return_phrase: `Return to ${cleanName}.`,
+         rune_sig: "ᛢ → ᛥ → ᛪ",
+         sha256: sha,
+         full_text: raw
+       }];
+     }
 
-        if (!incoming.length) {
-          document.getElementById("engine-output").textContent = `[IMPORT ERROR] No valid specimen records found in ${file.name}.`;
-          return;
-        }
+     if (!incoming.length) {
+       document.getElementById("engine-output").textContent = `[IMPORT ERROR] No valid specimen records found in ${file.name}.`;
+       return;
+     }
 
-        const map = new Map(cachedAlmanac.map(s => [String(s.framework_id).toUpperCase(), s]));
-        for (const item of incoming) {
-          if (!item.framework_id) continue;
-          const id = String(item.framework_id).toUpperCase().trim();
-          map.set(id, { ...map.get(id), ...item, framework_id: id });
-        }
+     const map = new Map(cachedAlmanac.map(s => [String(s.framework_id).toUpperCase(), s]));
+     for (const item of incoming) {
+       if (!item.framework_id) continue;
+       const id = String(item.framework_id).toUpperCase().trim();
+       map.set(id, { ...map.get(id), ...item, framework_id: id });
+     }
 
-        cachedAlmanac = Array.from(map.values());
-        localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
-        renderAlmanac();
-        drawGardenCanvas();
-        document.getElementById("engine-output").textContent = `[CAPSULE IMPORTED] Merged ${incoming.length} specimen(s) from ${file.name}. Total active specimens: ${cachedAlmanac.length}.`;
-      } catch (err) {
-        document.getElementById("engine-output").textContent = `[IMPORT ERROR] Failed to parse ${file.name}: ${err.message}`;
-      } finally {
-        event.target.value = "";
-      }
-    }
+     cachedAlmanac = Array.from(map.values());
+     localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+     renderAlmanac();
+     drawGardenCanvas();
+     document.getElementById("engine-output").textContent = `[CAPSULE IMPORTED] Merged ${incoming.length} specimen(s) from ${file.name}. Total active specimens: ${cachedAlmanac.length}.`;
+   } catch (err) {
+     document.getElementById("engine-output").textContent = `[IMPORT ERROR] Failed to parse ${file.name}: ${err.message}`;
+   } finally {
+     event.target.value = "";
+   }
+ }
 
     function exportAlmanacJson() {
       const blob = new Blob([JSON.stringify(cachedAlmanac, null, 2)], { type: "application/json" });
