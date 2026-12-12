@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import re
 from contextlib import closing
@@ -7,7 +8,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .cuc_runes import compute_sigillum_sha256
-from .db import DB_PATH, get_conn, json_dumps, json_loads
+from .db import BASE_DIR, DB_PATH, get_conn, json_dumps, json_loads
+
+ALMANAC_JSON_PATH = BASE_DIR / "data" / "almanac.json"
 
 VALID_STAGES = {
     "seed",
@@ -39,6 +42,79 @@ def almanac_zone_for(fr_id: str) -> str:
     return "ZONE-400::PRACTICE_STEWARDSHIP"
 
 
+def _extract_cloud_invariant(synthesis: str) -> str:
+    lines = [re.sub(r"^[#>*\-\d.\s]+", "", l).strip() for l in str(synthesis or "").splitlines()]
+    for idx, line in enumerate(lines):
+        if "core thesis" in line.lower() and idx + 1 < len(lines) and lines[idx + 1]:
+            return lines[idx + 1][:220]
+    for line in lines:
+        if len(line) > 35 and not line.lower().startswith(("sweep synthesis", "research focus")):
+            return line[:220]
+    return "Verified autonomous cloud research synthesis."
+
+
+def sync_cloud_almanac_to_garden(db_path: Path = DB_PATH, almanac_path: Path = ALMANAC_JSON_PATH) -> int:
+    """Ingests verified & quarantined ALM-XXXX entries from data/almanac.json into SQLite garden_seeds."""
+    if not almanac_path.exists():
+        return 0
+    try:
+        payload = json.loads(almanac_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, json.JSONDecodeError):
+        return 0
+
+    entries = payload.get("entries")
+    if not isinstance(entries, list) or not entries:
+        return 0
+
+    ingested = 0
+    with closing(get_conn(db_path)) as conn, conn:
+        for entry in entries:
+            alm_id = str(entry.get("id", "")).upper().strip()
+            if not alm_id:
+                continue
+
+            source = str(entry.get("source", "hoshi-autonomous")).strip()
+            topic = str(entry.get("topic", alm_id)).strip()
+            synthesis = str(entry.get("synthesis", "")).strip()
+            is_civic = "civic" in source.lower() or "brownfield" in source.lower()
+            bed = "MARKET" if is_civic else "RESEARCH"
+            zone = "ZONE-300::MARKET_VENTURES" if is_civic else "ZONE-200::RESEARCH_MODELS"
+            shelfmark = f"ALMANAC::{zone}::{bed}::{alm_id}"
+
+            raw_status = str(entry.get("status", "VERIFIED")).upper().strip()
+            is_quarantined = raw_status == "QUARANTINED"
+            stage = "quarantined" if is_quarantined else "rooted"
+            q_note = f"CUC Gate tripped (D(t)={entry.get('darkness_dt')})" if is_quarantined else ""
+
+            invariant = _extract_cloud_invariant(synthesis)
+            rune_sig = str(entry.get("rune_sig") or ("ᛰ → ᚺ → ᛁ" if is_quarantined else "ᛢ → ᛥ → ᛪ")).strip()
+            digest = str(entry.get("sigillum_sha256") or entry.get("sha256") or compute_sigillum_sha256(f"{alm_id}|{topic}")).strip()
+            display_name = f"[{source}] {topic}"
+            ret_phrase = f"Return to {alm_id}: {topic[:80]}."
+
+            conn.execute(
+                """
+                INSERT INTO garden_seeds (
+                    framework_id, name, bed, almanac_shelfmark,
+                    status, one_line_invariant, return_phrase, trunk,
+                    quarantine_notes, rune_sig, sha256, water_count
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+                ON CONFLICT(framework_id) DO UPDATE SET
+                    name = excluded.name,
+                    bed = excluded.bed,
+                    almanac_shelfmark = excluded.almanac_shelfmark,
+                    status = excluded.status,
+                    one_line_invariant = excluded.one_line_invariant,
+                    trunk = excluded.trunk,
+                    quarantine_notes = excluded.quarantine_notes,
+                    rune_sig = excluded.rune_sig,
+                    sha256 = excluded.sha256,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (alm_id, display_name, bed, shelfmark, stage, invariant, ret_phrase, synthesis, q_note, rune_sig, digest),
+            )
+            ingested += 1
+    return ingested
 def init_garden_db(db_path: Path = DB_PATH) -> None:
     with closing(get_conn(db_path)) as conn, conn:
         conn.execute(
@@ -60,6 +136,7 @@ def init_garden_db(db_path: Path = DB_PATH) -> None:
                 quarantine_notes TEXT DEFAULT '',
                 rune_sig TEXT DEFAULT 'ᛢ → ᛥ → ᛪ',
                 sha256 TEXT DEFAULT '',
+                water_count INTEGER DEFAULT 0,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
             """
@@ -71,6 +148,8 @@ def init_garden_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE garden_seeds ADD COLUMN sha256 TEXT DEFAULT ''")
         if "water_count" not in cols:
             conn.execute("ALTER TABLE garden_seeds ADD COLUMN water_count INTEGER DEFAULT 0")
+
+    sync_cloud_almanac_to_garden(db_path)
 
 
 def plant_seed(
@@ -117,6 +196,8 @@ def plant_seed(
             (code, name.strip(), clean_bed, shelfmark, stage, invariant.strip(), ret, quarantine_notes.strip(), rune_sig.strip(), digest),
         )
     return water_framework(code, level=1, db_path=db_path) or {}
+
+
 def update_stage(fr_id: str, stage: str, note: str = "", db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
     init_garden_db(db_path)
     code = fr_id.upper().strip()
@@ -154,8 +235,6 @@ def list_garden_seeds(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
         item["mycelium"] = json_loads(item.pop("mycelium_json", "[]"), [])
         out.append(item)
     return out
-
-
 def build_cas_field_card(seed: Dict[str, Any]) -> Dict[str, Any]:
     """Minimalist CAS Pocket Field Card enriched with CUC v0.2 Darkness/Propensity & 32-Rune Seal."""
     stage_coherence = {
@@ -241,6 +320,7 @@ def water_framework(fr_id: str, level: int = 1, increment: bool = False, db_path
         "cas_field_card": build_cas_field_card(seed),
     }
 
+
 def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
     """Handles Plant, Water/Restore, Compost, Quarantine, Market, and Garden Harvest commands."""
     clean = text.strip()
@@ -301,5 +381,5 @@ def handle_garden_command(text: str, db_path: Path = DB_PATH) -> Optional[Dict[s
         }
     return None
 
-get_almanac_list = list_garden_seeds
 
+get_almanac_list = list_garden_seeds
