@@ -2,7 +2,6 @@ name: Hoshi Autonomous Research & Almanac Sweep
 
 on:
   schedule:
-    # Runs every 6 hours automatically in the cloud (00:00, 06:00, 12:00, 18:00 UTC)
     - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
@@ -40,19 +39,20 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Run Autonomous Research Sweep & Almanac Builder
+      - name: Sync latest branch & Run Autonomous Research Sweep
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
           SWEEP_TOPIC: ${{ github.event.inputs.sweep_topic || 'auto' }}
         run: |
+          git pull --rebase origin main
           python scripts/autonomous_sweep.py
 
       - name: Commit and push Almanac updates
         run: |
           git config user.name "hoshi-engine[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "hoshi-bot@example.com"
 
           mkdir -p data
           git add -A data/
@@ -64,5 +64,4 @@ jobs:
           fi
 
           git commit -m "chore(almanac): autonomous research sweep [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-          git pull --rebase origin main
           git push origin main
