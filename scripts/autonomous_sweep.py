@@ -7,12 +7,14 @@ import urllib.request
 import urllib.error
 
 ALMANAC_PATH = Path("data/almanac.json")
+ALMANAC_MD_PATH = Path("data/ALMANAC.md")
 SEEDS_PATH = Path("data/sweep_seeds.json")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
 SWEEP_TOPIC = os.environ.get("SWEEP_TOPIC", "auto")
+SWEEP_SOURCE = os.environ.get("SWEEP_SOURCE", "hoshi-autonomous")
 MAX_QUEUE_SIZE = 40
 
 
@@ -70,6 +72,41 @@ def extract_followup_seed(synthesis: str) -> str:
     return candidates[-1] if candidates else ""
 
 
+def render_almanac_markdown(almanac: dict):
+    entries = almanac.get("entries", [])
+    updated = almanac.get("updated_at") or "Never"
+    lines = [
+        "# Hoshi Unified Farmer's Almanac",
+        "",
+        f"- **Last Updated (UTC):** `{updated}`",
+        f"- **Total Verified Entries:** `{len(entries)}`",
+        "",
+        "---",
+        "",
+    ]
+
+    for entry in reversed(entries):
+        entry_id = entry.get("id", "ALM-0000")
+        topic = entry.get("topic", "Untitled Sweep")
+        timestamp = entry.get("timestamp", "")
+        source = entry.get("source", "hoshi-autonomous")
+        digest = entry.get("sha256", "")[:16]
+        synthesis = entry.get("synthesis", "").strip()
+
+        lines.extend([
+            f"## {entry_id} — {topic}",
+            f"**Timestamp:** `{timestamp}` | **Source:** `{source}` | **Sigillum:** `{digest}...`",
+            "",
+            synthesis,
+            "",
+            "---",
+            "",
+        ])
+
+    ALMANAC_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ALMANAC_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
+
+
 def discover_flash_models(host: str) -> list:
     models = []
     try:
@@ -94,8 +131,6 @@ def discover_flash_models(host: str) -> list:
     ]
     ordered = [m for m in preferred if m in models] + [m for m in models if m not in preferred]
     return ordered or preferred
-
-
 def query_gemini(prompt: str) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set in GitHub Actions secrets.")
@@ -146,6 +181,7 @@ def sync_to_turso(entry: dict):
                         "CREATE TABLE IF NOT EXISTS almanac_sweeps ("
                         "id TEXT PRIMARY KEY, "
                         "timestamp TEXT, "
+                        "source TEXT, "
                         "topic TEXT, "
                         "sha256 TEXT UNIQUE, "
                         "status TEXT, "
@@ -158,12 +194,13 @@ def sync_to_turso(entry: dict):
                 "stmt": {
                     "sql": (
                         "INSERT OR IGNORE INTO almanac_sweeps "
-                        "(id, timestamp, topic, sha256, status, synthesis) "
-                        "VALUES (?, ?, ?, ?, ?, ?)"
+                        "(id, timestamp, source, topic, sha256, status, synthesis) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)"
                     ),
                     "args": [
                         {"type": "text", "value": entry["id"]},
                         {"type": "text", "value": entry["timestamp"]},
+                        {"type": "text", "value": entry["source"]},
                         {"type": "text", "value": entry["topic"]},
                         {"type": "text", "value": entry["sha256"]},
                         {"type": "text", "value": entry["status"]},
@@ -206,6 +243,7 @@ def main():
 
     prompt = (
         f"You are the autonomous research sweep worker for the Hoshi Almanac.\n"
+        f"Sweep Stream: {SWEEP_SOURCE}\n"
         f"Research Focus: {topic}\n"
         f"Recent Almanac Topics (avoid redundancy): {existing_titles}\n\n"
         f"Produce a concise, high-density structured synthesis containing:\n"
@@ -223,6 +261,7 @@ def main():
         entry = {
             "id": f"ALM-{len(almanac['entries']) + 1:04d}",
             "timestamp": now,
+            "source": SWEEP_SOURCE,
             "topic": topic,
             "sha256": content_hash,
             "status": "VERIFIED",
@@ -247,9 +286,10 @@ def main():
             print(f"Spawned new follow-up seed: {followup}")
 
     save_json(ALMANAC_PATH, almanac)
+    render_almanac_markdown(almanac)
     save_json(SEEDS_PATH, seeds)
     print(
-        f"Sweep complete for topic: {topic} | "
+        f"Sweep complete [{SWEEP_SOURCE}] for topic: {topic} | "
         f"Total Almanac entries: {len(almanac['entries'])} | "
         f"Active seed queue: {len(seeds['queue'])}"
     )
