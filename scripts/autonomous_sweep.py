@@ -9,6 +9,8 @@ ALMANAC_PATH = Path("data/almanac.json")
 SEEDS_PATH = Path("data/sweep_seeds.json")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
+TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
 SWEEP_TOPIC = os.environ.get("SWEEP_TOPIC", "auto")
 
 
@@ -35,7 +37,6 @@ def select_next_seed(seeds_data: dict) -> str:
     if not queue:
         return "Synthesize open questions and cross-link recent Almanac entries."
 
-    # Rotate seed to the back of the queue so sweeps cycle autonomously
     topic = queue.pop(0)
     queue.append(topic)
     seeds_data["queue"] = queue
@@ -63,6 +64,63 @@ def query_gemini(prompt: str) -> str:
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def sync_to_turso(entry: dict):
+    if not TURSO_DATABASE_URL or not TURSO_AUTH_TOKEN:
+        print("Turso secrets not configured; skipping remote DB sync.")
+        return
+
+    http_url = TURSO_DATABASE_URL.replace("libsql://", "https://").rstrip("/") + "/v2/pipeline"
+    payload = {
+        "requests": [
+            {
+                "type": "execute",
+                "stmt": {
+                    "sql": (
+                        "CREATE TABLE IF NOT EXISTS almanac_sweeps ("
+                        "id TEXT PRIMARY KEY, "
+                        "timestamp TEXT, "
+                        "topic TEXT, "
+                        "sha256 TEXT UNIQUE, "
+                        "status TEXT, "
+                        "synthesis TEXT)"
+                    )
+                },
+            },
+            {
+                "type": "execute",
+                "stmt": {
+                    "sql": (
+                        "INSERT OR IGNORE INTO almanac_sweeps "
+                        "(id, timestamp, topic, sha256, status, synthesis) "
+                        "VALUES (?, ?, ?, ?, ?, ?)"
+                    ),
+                    "args": [
+                        {"type": "text", "value": entry["id"]},
+                        {"type": "text", "value": entry["timestamp"]},
+                        {"type": "text", "value": entry["topic"]},
+                        {"type": "text", "value": entry["sha256"]},
+                        {"type": "text", "value": entry["status"]},
+                        {"type": "text", "value": entry["synthesis"]},
+                    ],
+                },
+            },
+            {"type": "close"},
+        ]
+    }
+    req = urllib.request.Request(
+        http_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {TURSO_AUTH_TOKEN}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        if resp.status == 200:
+            print(f"Synced {entry['id']} to Turso ledger.")
 
 
 def main():
@@ -97,17 +155,17 @@ def main():
     known_hashes = {e.get("sha256") for e in almanac["entries"]}
     if content_hash not in known_hashes:
         now = datetime.now(timezone.utc).isoformat()
-        almanac["entries"].append(
-            {
-                "id": f"ALM-{len(almanac['entries']) + 1:04d}",
-                "timestamp": now,
-                "topic": topic,
-                "sha256": content_hash,
-                "status": "VERIFIED",
-                "synthesis": synthesis,
-            }
-        )
+        entry = {
+            "id": f"ALM-{len(almanac['entries']) + 1:04d}",
+            "timestamp": now,
+            "topic": topic,
+            "sha256": content_hash,
+            "status": "VERIFIED",
+            "synthesis": synthesis,
+        }
+        almanac["entries"].append(entry)
         almanac["updated_at"] = now
+        sync_to_turso(entry)
 
     save_json(ALMANAC_PATH, almanac)
     save_json(SEEDS_PATH, seeds)
