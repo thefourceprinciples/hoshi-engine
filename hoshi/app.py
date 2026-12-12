@@ -18,13 +18,13 @@ from .router import chronovisor_query, engine_step
 
 APP_NAME = "hoshi-identity-engine"
 LOCAL_IP = ".".join(["127", "0", "0", "1"])
+PAGES_ORIGIN = "https://thefourceprinciples.github.io"
 TRUSTED_ORIGINS = {
     f"http://{LOCAL_IP}:5001",
     f"http://{LOCAL_IP}:8000",
     "http://localhost:5001",
     "http://localhost:8000",
-    "https://github.io",
-    "https://github.io",
+    PAGES_ORIGIN,
     "null",
 }
 
@@ -41,7 +41,8 @@ def create_app() -> Flask:
         if origin in TRUSTED_ORIGINS:
             response.headers["Access-Control-Allow-Origin"] = origin
         else:
-            response.headers["Access-Control-Allow-Origin"] = "https://thefourceprinciples.github.io"
+            response.headers["Access-Control-Allow-Origin"] = PAGES_ORIGIN
+        response.headers["Vary"] = "Origin"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
         response.headers["X-Frame-Options"] = "DENY"
@@ -52,7 +53,7 @@ def create_app() -> Flask:
         ui_path = HOSHI_DIR / "index.html"
         if ui_path.exists():
             return send_from_directory(str(HOSHI_DIR), "index.html")
-        return jsonify({"status": "ok", "service": "hoshi-identity-engine", "port": 5001})
+        return jsonify({"status": "ok", "service": APP_NAME, "port": 5001})
 
     @app.route("/health", methods=["GET"])
     def health():
@@ -84,6 +85,7 @@ def create_app() -> Flask:
             "active_gate": evaluate_hoshi_rune_gate(st, "RUNE_SCHEMA"),
             "runes": CUC_32_RUNES,
         })
+
     @app.route("/api/command", methods=["POST", "OPTIONS"])
     @app.route("/api/respond", methods=["POST", "OPTIONS"])
     def api_command():
