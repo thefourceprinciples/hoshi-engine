@@ -40,9 +40,7 @@ def create_app() -> Flask:
         origin = request.headers.get("Origin", "")
         if origin in TRUSTED_ORIGINS:
             response.headers["Access-Control-Allow-Origin"] = origin
-        else:
-            response.headers["Access-Control-Allow-Origin"] = PAGES_ORIGIN
-        response.headers["Vary"] = "Origin"
+            response.headers["Vary"] = "Origin"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
         response.headers["X-Frame-Options"] = "DENY"
