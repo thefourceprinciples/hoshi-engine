@@ -1,10 +1,22 @@
 import os
+import sys
 import json
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 import urllib.request
 import urllib.error
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from hoshi.cuc_runes import (
+    DARKNESS_BREAKER_MAX,
+    evaluate_hoshi_rune_gate,
+    build_almanac_capsule,
+    verify_almanac_capsule,
+)
 
 ALMANAC_PATH = Path("data/almanac.json")
 ALMANAC_MD_PATH = Path("data/ALMANAC.md")
@@ -17,21 +29,35 @@ SWEEP_TOPIC = os.environ.get("SWEEP_TOPIC", "auto")
 SWEEP_SOURCE = os.environ.get("SWEEP_SOURCE", "hoshi-autonomous")
 MAX_QUEUE_SIZE = 40
 
+INJECTION_MARKERS = (
+    "ignore previous instructions",
+    "system prompt",
+    "override protocol",
+    "<script",
+    "jailbreak",
+    "disregard all prior",
+)
+
+HEDGE_MARKERS = (
+    "i don't know",
+    "cannot verify",
+    "as an ai",
+    "speculative",
+    "unconfirmed",
+    "might be",
+)
 
 def load_json(path: Path, default):
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     return default
 
-
 def save_json(path: Path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
-
 
 def select_next_seed(seeds_data: dict) -> str:
     if SWEEP_TOPIC and SWEEP_TOPIC != "auto":
@@ -46,6 +72,32 @@ def select_next_seed(seeds_data: dict) -> str:
     seeds_data["queue"] = queue
     return topic
 
+def evaluate_sweep_cuc(topic: str, synthesis: str) -> dict:
+    lower = synthesis.lower()
+    has_thesis = "core thesis" in lower or "finding" in lower
+    has_impl = "implication" in lower or "architectural" in lower
+    has_verif = "verification" in lower or "open question" in lower
+    structure_hits = sum([has_thesis, has_impl, has_verif])
+
+    length_ok = 250 <= len(synthesis) <= 12000
+    coherence = 0.55 + (0.12 * structure_hits) + (0.08 if length_ok else -0.15)
+    coherence = max(0.0, min(0.99, coherence))
+
+    contam_hits = sum(1 for m in INJECTION_MARKERS if m in lower)
+    contamination_risk = min(1.0, contam_hits * 0.45)
+
+    hedge_hits = sum(1 for m in HEDGE_MARKERS if m in lower)
+    ambiguity_score = min(1.0, hedge_hits * 0.12)
+
+    state = {
+        "active_subspace": "CHRONOVISOR" if "chronovisor" in SWEEP_SOURCE else "ARCHIVE",
+        "coherence_score": coherence,
+        "constraint_score": 0.88 if structure_hits == 3 else 0.55,
+        "fource_score": 0.85,
+        "contamination_risk": contamination_risk,
+        "ambiguity_score": ambiguity_score,
+    }
+    return evaluate_hoshi_rune_gate(state, payload_text=f"{topic}\n{synthesis}")
 
 def extract_followup_seed(synthesis: str) -> str:
     candidates = []
@@ -71,7 +123,6 @@ def extract_followup_seed(synthesis: str) -> str:
 
     return candidates[-1] if candidates else ""
 
-
 def render_almanac_markdown(almanac: dict):
     entries = almanac.get("entries", [])
     updated = almanac.get("updated_at") or "Never"
@@ -79,7 +130,7 @@ def render_almanac_markdown(almanac: dict):
         "# Hoshi Unified Farmer's Almanac",
         "",
         f"- **Last Updated (UTC):** `{updated}`",
-        f"- **Total Verified Entries:** `{len(entries)}`",
+        f"- **Total Entries:** `{len(entries)}` | **CUC Breaker Limit:** `D(t) <= {DARKNESS_BREAKER_MAX:.3f}`",
         "",
         "---",
         "",
@@ -90,12 +141,15 @@ def render_almanac_markdown(almanac: dict):
         topic = entry.get("topic", "Untitled Sweep")
         timestamp = entry.get("timestamp", "")
         source = entry.get("source", "hoshi-autonomous")
+        status = entry.get("status", "VERIFIED")
+        rune_sig = entry.get("rune_sig", "ᛢ → ᛥ → ᛪ")
+        d_t = entry.get("darkness_dt", 0.0)
         digest = entry.get("sha256", "")[:16]
         synthesis = entry.get("synthesis", "").strip()
 
         lines.extend([
             f"## {entry_id} — {topic}",
-            f"**Timestamp:** `{timestamp}` | **Source:** `{source}` | **Sigillum:** `{digest}...`",
+            f"**Timestamp:** `{timestamp}` | **Source:** `{source}` | **Status:** `{status}` | **Gate:** `{rune_sig}` (`D(t)={d_t}`) | **Sigillum:** `{digest}...`",
             "",
             synthesis,
             "",
@@ -105,8 +159,6 @@ def render_almanac_markdown(almanac: dict):
 
     ALMANAC_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
     ALMANAC_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
-
-
 def discover_flash_models(host: str) -> list:
     models = []
     try:
@@ -131,6 +183,7 @@ def discover_flash_models(host: str) -> list:
     ]
     ordered = [m for m in preferred if m in models] + [m for m in models if m not in preferred]
     return ordered or preferred
+
 def query_gemini(prompt: str) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set in GitHub Actions secrets.")
@@ -164,7 +217,6 @@ def query_gemini(prompt: str) -> str:
             last_error = err
 
     raise RuntimeError(f"All Gemini candidate models failed. Last error: {last_error}")
-
 
 def sync_to_turso(entry: dict):
     if not TURSO_DATABASE_URL or not TURSO_AUTH_TOKEN:
@@ -224,7 +276,6 @@ def sync_to_turso(entry: dict):
         if resp.status == 200:
             print(f"Synced {entry['id']} to Turso ledger.")
 
-
 def main():
     almanac = load_json(ALMANAC_PATH, {"updated_at": None, "entries": []})
     seeds = load_json(
@@ -253,37 +304,72 @@ def main():
     )
 
     synthesis = query_gemini(prompt)
+    gate = evaluate_sweep_cuc(topic, synthesis)
     content_hash = sha256_text(synthesis)
 
     known_hashes = {e.get("sha256") for e in almanac["entries"]}
     if content_hash not in known_hashes:
         now = datetime.now(timezone.utc).isoformat()
+        entry_id = f"ALM-{len(almanac['entries']) + 1:04d}"
+        is_quarantined = bool(gate["halted"])
+        status = "QUARANTINED" if is_quarantined else "VERIFIED"
+
+        is_civic = "civic" in SWEEP_SOURCE or "brownfield" in SWEEP_SOURCE
+        zone = "ZONE-300" if is_civic else "ZONE-200"
+        bed = "MARKET" if is_civic else "RESEARCH"
+
+        parent_sha = almanac["entries"][-1]["sha256"] if almanac["entries"] else ""
+        capsule = build_almanac_capsule(
+            {
+                "framework_id": entry_id,
+                "name": topic,
+                "bed": bed,
+                "almanac_shelfmark": f"ALMANAC::{zone}::{bed}::{entry_id}",
+                "status": "quarantined" if is_quarantined else "rooted",
+                "one_line_invariant": f"CUC Gate {gate['status']} (D(t)={gate['darkness_dt']}) for {topic[:110]}",
+                "return_phrase": f"Return to {entry_id}.",
+                "rune_sig": gate["sig"],
+            },
+            origin_node=f"github-actions:{SWEEP_SOURCE}",
+            parent_sha256=parent_sha,
+        )
+        customs = verify_almanac_capsule(capsule)
+        print(f"CUC Gate: {gate['status']} | D(t)={gate['darkness_dt']} | Customs: {customs['reason']}")
+
         entry = {
-            "id": f"ALM-{len(almanac['entries']) + 1:04d}",
+            "id": entry_id,
             "timestamp": now,
             "source": SWEEP_SOURCE,
             "topic": topic,
             "sha256": content_hash,
-            "status": "VERIFIED",
+            "sigillum_sha256": gate["sigillum_sha256"],
+            "rune_sig": gate["sig"],
+            "darkness_dt": gate["darkness_dt"],
+            "cuc_status": gate["status"],
+            "status": status,
+            "capsule": capsule,
             "synthesis": synthesis,
         }
         almanac["entries"].append(entry)
         almanac["updated_at"] = now
         sync_to_turso(entry)
 
-        followup = extract_followup_seed(synthesis)
-        normalized_queue = {q.lower() for q in seeds["queue"]}
-        normalized_history = {t.lower() for t in existing_titles}
+        if not is_quarantined:
+            followup = extract_followup_seed(synthesis)
+            normalized_queue = {q.lower() for q in seeds["queue"]}
+            normalized_history = {t.lower() for t in existing_titles}
 
-        if (
-            followup
-            and followup.lower() not in normalized_queue
-            and followup.lower() not in normalized_history
-            and len(seeds["queue"]) < MAX_QUEUE_SIZE
-        ):
-            insert_pos = 1 if len(seeds["queue"]) >= 1 else 0
-            seeds["queue"].insert(insert_pos, followup)
-            print(f"Spawned new follow-up seed: {followup}")
+            if (
+                followup
+                and followup.lower() not in normalized_queue
+                and followup.lower() not in normalized_history
+                and len(seeds["queue"]) < MAX_QUEUE_SIZE
+            ):
+                insert_pos = 1 if len(seeds["queue"]) >= 1 else 0
+                seeds["queue"].insert(insert_pos, followup)
+                print(f"Spawned new follow-up seed: {followup}")
+        else:
+            print(f"Entry {entry_id} quarantined (D(t)={gate['darkness_dt']} > {DARKNESS_BREAKER_MAX}); skipping follow-up seed spawn.")
 
     save_json(ALMANAC_PATH, almanac)
     render_almanac_markdown(almanac)
@@ -293,7 +379,6 @@ def main():
         f"Total Almanac entries: {len(almanac['entries'])} | "
         f"Active seed queue: {len(seeds['queue'])}"
     )
-
 
 if __name__ == "__main__":
     main()
