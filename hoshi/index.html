@@ -662,6 +662,67 @@
         `• 📦 MARKET (Dagaz ᛞ)     : Exporting harvested fruit as tamper-proof .json capsules.`
       ].join("\n");
     }
+    function extractCloudInvariant(synthesis) {
+      const lines = String(synthesis || "").split("\n").map(l => l.replace(/^[#>*\-\d.\s]+/, "").trim());
+      const thesisIdx = lines.findIndex(l => /core thesis/i.test(l));
+      if (thesisIdx !== -1 && lines[thesisIdx + 1]) {
+        return lines[thesisIdx + 1].slice(0, 180);
+      }
+      const substantive = lines.find(l => l.length > 35 && !/^(sweep synthesis|research focus)/i.test(l));
+      return (substantive || "Autonomous cloud research synthesis.").slice(0, 180);
+    }
+
+    async function syncCloudAlmanac() {
+      const candidates = ["../data/almanac.json", "./data/almanac.json"];
+      let payload = null;
+      for (const path of candidates) {
+        try {
+          const res = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            payload = await res.json();
+            break;
+          }
+        } catch (_) {}
+      }
+      if (!payload || !Array.isArray(payload.entries)) return 0;
+
+      const byId = new Map(cachedAlmanac.map(s => [String(s.framework_id).toUpperCase(), s]));
+      let added = 0;
+
+      for (const entry of payload.entries) {
+        const id = String(entry.id || "").toUpperCase().trim();
+        if (!id) continue;
+
+        const src = String(entry.source || "hoshi-autonomous").toLowerCase();
+        const isCivic = src.includes("civic") || src.includes("brownfield");
+        const zone = isCivic ? "ZONE-300" : "ZONE-200";
+        const bed = isCivic ? "MARKET" : "RESEARCH";
+        const existing = byId.get(id);
+
+        byId.set(id, {
+          ...existing,
+          framework_id: id,
+          name: `[${entry.source || "cloud"}] ${entry.topic || id}`,
+          bed,
+          almanac_shelfmark: `ALMANAC::${zone}::${bed}::${id}`,
+          status: existing?.status || "rooted",
+          one_line_invariant: extractCloudInvariant(entry.synthesis),
+          rune_sig: "ᛢ → ᛥ → ᛪ",
+          sha256: entry.sha256 || "",
+          water_count: existing?.water_count || 1,
+          growth_log: existing?.growth_log || [
+            `${String(entry.timestamp || "").slice(0, 10)} (Cloud Sweep · ${entry.source || "hoshi-autonomous"}): Verified via GitHub Actions.`
+          ],
+          full_text: entry.synthesis || ""
+        });
+        if (!existing) added++;
+      }
+
+      cachedAlmanac = Array.from(byId.values());
+      localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
+      return added;
+    }
+    
     async function refreshAll() {
       const pill = document.getElementById("conn-pill");
       try {
@@ -702,12 +763,14 @@
         }
         localStorage.setItem("LUMEN_ALMANAC_SEEDS", JSON.stringify(cachedAlmanac));
       }
+      const newCloudCount = await syncCloudAlmanac();
       const sha = await computeSha256(`HOSHI|N=${cachedAlmanac.length}|T=${new Date().toISOString().slice(0, 10)}`);
       document.getElementById("m-sha").textContent = sha;
-      document.getElementById("engine-output").textContent = `[SYNCED ${new Date().toTimeString().slice(0, 8)}] Hoshi Vault synchronized: ${cachedAlmanac.length} specimens active across Plots 000–400.`;
+      document.getElementById("engine-output").textContent = `[SYNCED ${new Date().toTimeString().slice(0, 8)}] Hoshi Vault synchronized: ${cachedAlmanac.length} specimens active across Plots 000–400${newCloudCount ? ` (+${newCloudCount} new cloud sweep entries)` : ""}.`;
       renderAlmanac();
       renderMemories();
       drawGardenCanvas();
+
     }
 
         async function mutateSeedStatus(frId, newStatus) {
