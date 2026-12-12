@@ -14,7 +14,7 @@ on:
         default: '25'
         type: string
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '30 11 * * 1,4'
 
 permissions:
   contents: write
