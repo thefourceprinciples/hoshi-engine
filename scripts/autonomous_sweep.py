@@ -17,6 +17,7 @@ from hoshi.cuc_runes import (
     build_almanac_capsule,
     verify_almanac_capsule,
 )
+from hoshi.vault_hunter import _build_api_url, safe_fetch_json
 
 ALMANAC_PATH = Path("data/almanac.json")
 ALMANAC_MD_PATH = Path("data/ALMANAC.md")
@@ -72,15 +73,85 @@ def select_next_seed(seeds_data: dict) -> str:
     seeds_data["queue"] = queue
     return topic
 
-def evaluate_sweep_cuc(topic: str, synthesis: str) -> dict:
+def _reconstruct_openalex_abstract(inverted_index: dict) -> str:
+    if not isinstance(inverted_index, dict) or not inverted_index:
+        return ""
+    pos_map = {}
+    for word, positions in inverted_index.items():
+        for pos in positions:
+            pos_map[pos] = word
+    words = [pos_map[i] for i in sorted(pos_map.keys())]
+    return " ".join(words)[:650]
+
+def fetch_primary_witnesses(topic: str) -> list:
+    witnesses = []
+    try:
+        oa_url = _build_api_url(
+            "api.openalex.org",
+            "/works",
+            {
+                "search": topic[:140],
+                "per-page": "3",
+                "mailto": "research@thefourceprinciples.org",
+            },
+        )
+        oa_data = safe_fetch_json(oa_url)
+        for work in oa_data.get("results", []):
+            title = work.get("title") or "Untitled Work"
+            year = work.get("publication_year") or "n.d."
+            doi = work.get("doi") or work.get("id") or ""
+            abstract = _reconstruct_openalex_abstract(work.get("abstract_inverted_index") or {})
+            witnesses.append({
+                "catalog": "OpenAlex",
+                "title": title,
+                "year": str(year),
+                "url": doi,
+                "abstract": abstract,
+            })
+    except Exception as exc:
+        print(f"OpenAlex grounding warning: {exc}")
+
+    try:
+        ia_url = _build_api_url(
+            "archive.org",
+            "/advancedsearch.php",
+            {
+                "q": f"({topic[:100]}) AND mediatype:texts",
+                "fl[]": "identifier,title,date",
+                "rows": "2",
+                "page": "1",
+                "output": "json",
+            },
+        )
+        ia_data = safe_fetch_json(ia_url)
+        for doc in ia_data.get("response", {}).get("docs", []):
+            ident = doc.get("identifier", "")
+            if not ident:
+                continue
+            detail_url = _build_api_url("archive.org", f"/details/{ident}", {})
+            witnesses.append({
+                "catalog": "InternetArchive",
+                "title": doc.get("title") or ident,
+                "year": str(doc.get("date") or "n.d.")[:10],
+                "url": detail_url,
+                "abstract": "",
+            })
+    except Exception as exc:
+        print(f"Internet Archive grounding warning: {exc}")
+
+    print(f"Retrieved {len(witnesses)} whitelisted primary witnesses for topic.")
+    return witnesses
+
+def evaluate_sweep_cuc(topic: str, synthesis: str, witness_count: int = 0) -> dict:
     lower = synthesis.lower()
     has_thesis = "core thesis" in lower or "finding" in lower
     has_impl = "implication" in lower or "architectural" in lower
     has_verif = "verification" in lower or "open question" in lower
     structure_hits = sum([has_thesis, has_impl, has_verif])
 
-    length_ok = 250 <= len(synthesis) <= 12000
-    coherence = 0.55 + (0.12 * structure_hits) + (0.08 if length_ok else -0.15)
+    length_ok = 250 <= len(synthesis) <= 14000
+    witness_bonus = min(0.08, witness_count * 0.02)
+    coherence = 0.54 + (0.11 * structure_hits) + witness_bonus + (0.06 if length_ok else -0.15)
     coherence = max(0.0, min(0.99, coherence))
 
     contam_hits = sum(1 for m in INJECTION_MARKERS if m in lower)
@@ -275,7 +346,6 @@ def sync_to_turso(entry: dict):
     with urllib.request.urlopen(req, timeout=30) as resp:
         if resp.status == 200:
             print(f"Synced {entry['id']} to Turso ledger.")
-
 def main():
     almanac = load_json(ALMANAC_PATH, {"updated_at": None, "entries": []})
     seeds = load_json(
@@ -291,20 +361,38 @@ def main():
 
     topic = select_next_seed(seeds)
     existing_titles = [e.get("topic", "") for e in almanac["entries"][-15:]]
+    witnesses = fetch_primary_witnesses(topic)
+
+    if witnesses:
+        witness_context = "\n".join(
+            f"- [{w['catalog']}] {w['title']} ({w['year']}) | URL: {w['url']}"
+            + (f"\n  Excerpt: {w['abstract']}" if w["abstract"] else "")
+            for w in witnesses
+        )
+        witness_md = "\n\n### Verified Primary Catalog Witnesses\n" + "\n".join(
+            f"- **[{w['catalog']}]** {w['title']} ({w['year']}) — `{w['url']}`"
+            for w in witnesses
+        )
+    else:
+        witness_context = "No direct catalog abstracts matched; mark unverified external claims as [MISSING WITNESS — UNDERDETERMINED]."
+        witness_md = "\n\n### Verified Primary Catalog Witnesses\n- `[MISSING WITNESS — UNDERDETERMINED]`"
 
     prompt = (
         f"You are the autonomous research sweep worker for the Hoshi Almanac.\n"
         f"Sweep Stream: {SWEEP_SOURCE}\n"
         f"Research Focus: {topic}\n"
         f"Recent Almanac Topics (avoid redundancy): {existing_titles}\n\n"
-        f"Produce a concise, high-density structured synthesis containing:\n"
+        f"Retrieved Whitelisted Primary Witnesses:\n{witness_context}\n\n"
+        f"Ground your synthesis in the retrieved primary witnesses above (citing their titles/years where relevant) "
+        f"and produce a concise, high-density structured synthesis containing:\n"
         f"1. Core Thesis / Finding\n"
         f"2. Actionable Architectural Implications\n"
         f"3. Verification Criteria & Open Questions for Next Sweep"
     )
 
-    synthesis = query_gemini(prompt)
-    gate = evaluate_sweep_cuc(topic, synthesis)
+    raw_synthesis = query_gemini(prompt)
+    synthesis = raw_synthesis.strip() + witness_md
+    gate = evaluate_sweep_cuc(topic, synthesis, witness_count=len(witnesses))
     content_hash = sha256_text(synthesis)
 
     known_hashes = {e.get("sha256") for e in almanac["entries"]}
@@ -347,6 +435,7 @@ def main():
             "darkness_dt": gate["darkness_dt"],
             "cuc_status": gate["status"],
             "status": status,
+            "witnesses": witnesses,
             "capsule": capsule,
             "synthesis": synthesis,
         }
@@ -355,7 +444,7 @@ def main():
         sync_to_turso(entry)
 
         if not is_quarantined:
-            followup = extract_followup_seed(synthesis)
+            followup = extract_followup_seed(raw_synthesis)
             normalized_queue = {q.lower() for q in seeds["queue"]}
             normalized_history = {t.lower() for t in existing_titles}
 
