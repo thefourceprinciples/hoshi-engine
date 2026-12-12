@@ -50,7 +50,7 @@ jobs:
         run: |
           python hoshi/civic_harvester.py "${COUNTY_FIPS}"
 
-      - name: Synthesize Civic & Brownfield Harvest into Unified Almanac
+      - name: Sync latest branch & Synthesize Civic Harvest into Unified Almanac
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
@@ -58,6 +58,7 @@ jobs:
           SWEEP_SOURCE: civic-brownfield
           SWEEP_TOPIC: "Civic & Brownfield sweep synthesis for County FIPS ${{ github.event.inputs.county_fips || '17201' }} (limit ${{ github.event.inputs.site_limit || '25' }} sites): EPA FRS environmental remediation priorities and parcel risk patterns"
         run: |
+          git pull --rebase origin main
           python scripts/autonomous_sweep.py
 
       - name: Commit Verified Compendium & Almanac Updates
@@ -68,7 +69,6 @@ jobs:
           git add -A canon/ data/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "Hoshi Civic Sweep: Verified Brownfield Compendium & Almanac for FIPS ${{ github.event.inputs.county_fips || '17201' }}"
-            git pull --rebase origin main
             git push origin main
           else
             echo "No changes to canon/ or data/."
