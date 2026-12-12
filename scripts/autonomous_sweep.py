@@ -13,6 +13,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
 SWEEP_TOPIC = os.environ.get("SWEEP_TOPIC", "auto")
+MAX_QUEUE_SIZE = 40
 
 
 def load_json(path: Path, default):
@@ -44,6 +45,31 @@ def select_next_seed(seeds_data: dict) -> str:
     return topic
 
 
+def extract_followup_seed(synthesis: str) -> str:
+    candidates = []
+    in_open_questions = False
+
+    for raw_line in synthesis.splitlines():
+        line = raw_line.strip()
+        lower = line.lower()
+
+        if "open question" in lower or "next sweep" in lower:
+            in_open_questions = True
+            continue
+
+        cleaned = line.lstrip(" -*•#0123456789.)").strip()
+        if cleaned.startswith("**") and "**" in cleaned[2:]:
+            cleaned = cleaned.replace("**", "").strip()
+
+        if "?" in cleaned and 25 <= len(cleaned) <= 180:
+            question = cleaned.split("?")[0].strip() + "?"
+            if in_open_questions:
+                return question
+            candidates.append(question)
+
+    return candidates[-1] if candidates else ""
+
+
 def discover_flash_models(host: str) -> list:
     models = []
     try:
@@ -59,7 +85,6 @@ def discover_flash_models(host: str) -> list:
     except Exception as exc:
         print(f"Model discovery warning: {exc}")
 
-    # Prefer newest stable flash models first, followed by fallbacks
     preferred = [
         "gemini-2.5-flash",
         "gemini-3-flash-preview",
@@ -207,9 +232,27 @@ def main():
         almanac["updated_at"] = now
         sync_to_turso(entry)
 
+        followup = extract_followup_seed(synthesis)
+        normalized_queue = {q.lower() for q in seeds["queue"]}
+        normalized_history = {t.lower() for t in existing_titles}
+
+        if (
+            followup
+            and followup.lower() not in normalized_queue
+            and followup.lower() not in normalized_history
+            and len(seeds["queue"]) < MAX_QUEUE_SIZE
+        ):
+            insert_pos = 1 if len(seeds["queue"]) >= 1 else 0
+            seeds["queue"].insert(insert_pos, followup)
+            print(f"Spawned new follow-up seed: {followup}")
+
     save_json(ALMANAC_PATH, almanac)
     save_json(SEEDS_PATH, seeds)
-    print(f"Sweep complete for topic: {topic} | Total Almanac entries: {len(almanac['entries'])}")
+    print(
+        f"Sweep complete for topic: {topic} | "
+        f"Total Almanac entries: {len(almanac['entries'])} | "
+        f"Active seed queue: {len(seeds['queue'])}"
+    )
 
 
 if __name__ == "__main__":
