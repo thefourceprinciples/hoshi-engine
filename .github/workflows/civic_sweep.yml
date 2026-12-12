@@ -19,32 +19,57 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: hoshi-almanac-sweep
+  cancel-in-progress: false
+
 jobs:
   harvest-civic-compendium:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout hoshi-engine
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Run Civic & Brownfield Harvester
         env:
           COUNTY_FIPS: ${{ github.event.inputs.county_fips || '17201' }}
+          SITE_LIMIT: ${{ github.event.inputs.site_limit || '25' }}
         run: |
           python hoshi/civic_harvester.py "${COUNTY_FIPS}"
 
-      - name: Commit Verified Compendium to canon/
+      - name: Synthesize Civic & Brownfield Harvest into Unified Almanac
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          SWEEP_SOURCE: civic-brownfield
+          SWEEP_TOPIC: "Civic & Brownfield sweep synthesis for County FIPS ${{ github.event.inputs.county_fips || '17201' }} (limit ${{ github.event.inputs.site_limit || '25' }} sites): EPA FRS environmental remediation priorities and parcel risk patterns"
         run: |
+          python scripts/autonomous_sweep.py
+
+      - name: Commit Verified Compendium & Almanac Updates
+        run: |
+          mkdir -p canon data
           git config user.name "hoshi-bot"
-          git config user.email "hoshi-bot@://github.com"
-          git add canon/
+          git config user.email "hoshi-bot@example.com"
+          git add -A canon/ data/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "Hoshi Civic Sweep: Verified Brownfield Compendium for FIPS ${{ github.event.inputs.county_fips || '17201' }}"
-            git push
+            git commit -m "Hoshi Civic Sweep: Verified Brownfield Compendium & Almanac for FIPS ${{ github.event.inputs.county_fips || '17201' }}"
+            git pull --rebase origin main
+            git push origin main
           else
-            echo "No changes to canon/."
+            echo "No changes to canon/ or data/."
           fi
