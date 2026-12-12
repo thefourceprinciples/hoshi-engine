@@ -55,10 +55,10 @@ jobs:
           git config user.email "hoshi-bot@example.com"
 
           mkdir -p data
-          git add -A data/
+          git add -A data/ RESEARCH_QUEUE.md
           git status --short
 
-          if [ -z "$(git status --porcelain data/)" ]; then
+          if [ -z "$(git status --porcelain data/ RESEARCH_QUEUE.md)" ]; then
             echo "No new verified entries to commit."
             exit 0
           fi
