@@ -24,61 +24,6 @@ ALMANAC_MD_PATH = Path("data/ALMANAC.md")
 SEEDS_PATH = Path("data/sweep_seeds.json")
 QUEUE_MD_PATH = Path("RESEARCH_QUEUE.md")
 
-
-def ingest_research_queue(seeds_data: dict) -> int:
-    """Promotes pending Lumen topics and newly [HARVESTED] Chronovisor anchors into data/sweep_seeds.json."""
-    if not QUEUE_MD_PATH.exists():
-        return 0
-
-    lines = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines()
-    queue = seeds_data.setdefault("queue", [])
-    seen_hashes = set(seeds_data.setdefault("harvested_hashes", []))
-    normalized_queue = {q.lower() for q in queue}
-
-    updated_lines = []
-    added = 0
-
-    for raw in lines:
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            updated_lines.append(raw)
-            continue
-
-        if line.startswith("[HARVESTED]"):
-            # Format: [HARVESTED] Topic | MODE | N_SOURCES | SHA256:xxxx
-            body = line[len("[HARVESTED]"):].strip()
-            parts = [p.strip() for p in body.split("|")]
-            topic = parts[0] if parts else ""
-            mode = parts[1] if len(parts) > 1 else "HARVEST"
-            sources = parts[2] if len(parts) > 2 else ""
-            sha_part = next((p for p in parts if p.upper().startswith("SHA256:")), "")
-            sha_val = sha_part.split(":", 1)[1].strip() if ":" in sha_part else sha256_text(body)[:12]
-
-            if topic and sha_val not in seen_hashes:
-                seed_prompt = f"Synthesize Tier-A Chronovisor harvest: {topic} ({mode}, {sources})"
-                if seed_prompt.lower() not in normalized_queue:
-                    queue.insert(0, seed_prompt)
-                    normalized_queue.add(seed_prompt.lower())
-                    added += 1
-                seen_hashes.add(sha_val)
-            updated_lines.append(raw)
-        elif not line.startswith("[QUEUED_ALMANAC]"):
-            # Unharvested manual/Lumen inquiry line
-            clean_topic = line.lstrip("-*•[]xX ").split("|")[0].strip()
-            if len(clean_topic) >= 6 and clean_topic.lower() not in normalized_queue:
-                queue.insert(0, clean_topic)
-                normalized_queue.add(clean_topic.lower())
-                added += 1
-            updated_lines.append(f"[QUEUED_ALMANAC] {line}")
-        else:
-            updated_lines.append(raw)
-
-    seeds_data["harvested_hashes"] = sorted(seen_hashes)[-200:]
-    if added:
-        QUEUE_MD_PATH.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-        print(f"Ingested {added} new research topic(s) from RESEARCH_QUEUE.md into front of seed queue.")
-    return added
-
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "")
@@ -116,6 +61,85 @@ def save_json(path: Path, payload):
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
 
+def ingest_research_queue(seeds_data: dict) -> int:
+    """Promotes pending Lumen topics and newly [HARVESTED] Chronovisor anchors into data/sweep_seeds.json."""
+    if not QUEUE_MD_PATH.exists():
+        return 0
+
+    lines = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines()
+    queue = seeds_data.setdefault("queue", [])
+    seen_hashes = set(seeds_data.setdefault("harvested_hashes", []))
+    normalized_queue = {q.lower() for q in queue}
+
+    updated_lines = []
+    added = 0
+
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            updated_lines.append(raw)
+            continue
+
+        if line.startswith("[HARVESTED]"):
+            body = line[len("[HARVESTED]"):].strip()
+            parts = [p.strip() for p in body.split("|")]
+            topic = parts[0] if parts else ""
+            mode = parts[1] if len(parts) > 1 else "HARVEST"
+            sources = parts[2] if len(parts) > 2 else ""
+            sha_part = next((p for p in parts if p.upper().startswith("SHA256:")), "")
+            sha_val = sha_part.split(":", 1)[1].strip() if ":" in sha_part else sha256_text(body)[:12]
+
+            if topic and sha_val not in seen_hashes:
+                seed_prompt = f"Synthesize Tier-A Chronovisor harvest: {topic} ({mode}, {sources})"
+                if seed_prompt.lower() not in normalized_queue:
+                    queue.insert(0, seed_prompt)
+                    normalized_queue.add(seed_prompt.lower())
+                    added += 1
+                seen_hashes.add(sha_val)
+            updated_lines.append(raw)
+        elif not line.startswith(("[QUEUED_ALMANAC]", "[ALMANAC_SYNTHESIZED]", "[QUARANTINED_ALMANAC]")):
+            clean_topic = line.lstrip("-*•[]xX ").split("|")[0].strip()
+            if len(clean_topic) >= 6 and clean_topic.lower() not in normalized_queue:
+                queue.insert(0, clean_topic)
+                normalized_queue.add(clean_topic.lower())
+                added += 1
+            updated_lines.append(f"[QUEUED_ALMANAC] {line}")
+        else:
+            updated_lines.append(raw)
+
+    seeds_data["harvested_hashes"] = sorted(seen_hashes)[-200:]
+    if added:
+        QUEUE_MD_PATH.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+        print(f"Ingested {added} new research topic(s) from RESEARCH_QUEUE.md into front of seed queue.")
+    return added
+
+def sync_autonomous_to_research_queue(entry: dict, followup: str = "") -> None:
+    """Mirrors completed ALM-XXXX sweeps and newly spawned follow-up seeds back into RESEARCH_QUEUE.md."""
+    existing = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines() if QUEUE_MD_PATH.exists() else [
+        "# HOSHI CHRONOVISOR // AUTONOMOUS RESEARCH QUEUE"
+    ]
+    lower_blob = "\n".join(existing).lower()
+    changed = False
+
+    digest_short = str(entry.get("sigillum_sha256") or entry.get("sha256") or "")[:12]
+    witness_count = len(entry.get("witnesses") or [])
+    status_tag = "[QUARANTINED_ALMANAC]" if entry.get("status") == "QUARANTINED" else "[ALMANAC_SYNTHESIZED]"
+    completed_line = (
+        f"{status_tag} {entry['id']}: {entry['topic']} | "
+        f"{entry.get('source', 'hoshi-autonomous').upper()} | {witness_count}_SOURCES | SHA256:{digest_short}"
+    )
+
+    if digest_short and digest_short.lower() not in lower_blob:
+        existing.append(completed_line)
+        changed = True
+
+    if followup and followup.lower() not in lower_blob:
+        existing.append(f"[QUEUED_ALMANAC] {followup} | SPAWNED_FOLLOWUP")
+        changed = True
+
+    if changed:
+        QUEUE_MD_PATH.write_text("\n".join(existing) + "\n", encoding="utf-8")
+        print(f"Mirrored {entry['id']} and follow-up state back to RESEARCH_QUEUE.md.")
 def select_next_seed(seeds_data: dict) -> str:
     if SWEEP_TOPIC and SWEEP_TOPIC != "auto":
         return SWEEP_TOPIC
@@ -500,6 +524,7 @@ def main():
         almanac["updated_at"] = now
         sync_to_turso(entry)
 
+        followup = ""
         if not is_quarantined:
             followup = extract_followup_seed(raw_synthesis)
             normalized_queue = {q.lower() for q in seeds["queue"]}
@@ -516,6 +541,8 @@ def main():
                 print(f"Spawned new follow-up seed: {followup}")
         else:
             print(f"Entry {entry_id} quarantined (D(t)={gate['darkness_dt']} > {DARKNESS_BREAKER_MAX}); skipping follow-up seed spawn.")
+
+        sync_autonomous_to_research_queue(entry, followup=followup if not is_quarantined else "")
 
     save_json(ALMANAC_PATH, almanac)
     render_almanac_markdown(almanac)
