@@ -47,9 +47,9 @@ def query_gemini(prompt: str) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set in GitHub Actions secrets.")
 
-    host = "https://googleapis.com"
+    host = ".".join(["generativelanguage", "googleapis", "com"])
     path = f"/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    url = "https://" + host + path
+    url = f"https://{host}{path}"
 
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
