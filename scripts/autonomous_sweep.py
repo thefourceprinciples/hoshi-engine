@@ -22,6 +22,62 @@ from hoshi.vault_hunter import _build_api_url, safe_fetch_json
 ALMANAC_PATH = Path("data/almanac.json")
 ALMANAC_MD_PATH = Path("data/ALMANAC.md")
 SEEDS_PATH = Path("data/sweep_seeds.json")
+QUEUE_MD_PATH = Path("RESEARCH_QUEUE.md")
+
+
+def ingest_research_queue(seeds_data: dict) -> int:
+    """Promotes pending Lumen topics and newly [HARVESTED] Chronovisor anchors into data/sweep_seeds.json."""
+    if not QUEUE_MD_PATH.exists():
+        return 0
+
+    lines = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines()
+    queue = seeds_data.setdefault("queue", [])
+    seen_hashes = set(seeds_data.setdefault("harvested_hashes", []))
+    normalized_queue = {q.lower() for q in queue}
+
+    updated_lines = []
+    added = 0
+
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            updated_lines.append(raw)
+            continue
+
+        if line.startswith("[HARVESTED]"):
+            # Format: [HARVESTED] Topic | MODE | N_SOURCES | SHA256:xxxx
+            body = line[len("[HARVESTED]"):].strip()
+            parts = [p.strip() for p in body.split("|")]
+            topic = parts[0] if parts else ""
+            mode = parts[1] if len(parts) > 1 else "HARVEST"
+            sources = parts[2] if len(parts) > 2 else ""
+            sha_part = next((p for p in parts if p.upper().startswith("SHA256:")), "")
+            sha_val = sha_part.split(":", 1)[1].strip() if ":" in sha_part else sha256_text(body)[:12]
+
+            if topic and sha_val not in seen_hashes:
+                seed_prompt = f"Synthesize Tier-A Chronovisor harvest: {topic} ({mode}, {sources})"
+                if seed_prompt.lower() not in normalized_queue:
+                    queue.insert(0, seed_prompt)
+                    normalized_queue.add(seed_prompt.lower())
+                    added += 1
+                seen_hashes.add(sha_val)
+            updated_lines.append(raw)
+        elif not line.startswith("[QUEUED_ALMANAC]"):
+            # Unharvested manual/Lumen inquiry line
+            clean_topic = line.lstrip("-*•[]xX ").split("|")[0].strip()
+            if len(clean_topic) >= 6 and clean_topic.lower() not in normalized_queue:
+                queue.insert(0, clean_topic)
+                normalized_queue.add(clean_topic.lower())
+                added += 1
+            updated_lines.append(f"[QUEUED_ALMANAC] {line}")
+        else:
+            updated_lines.append(raw)
+
+    seeds_data["harvested_hashes"] = sorted(seen_hashes)[-200:]
+    if added:
+        QUEUE_MD_PATH.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+        print(f"Ingested {added} new research topic(s) from RESEARCH_QUEUE.md into front of seed queue.")
+    return added
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
@@ -359,6 +415,7 @@ def main():
         },
     )
 
+    ingest_research_queue(seeds)
     topic = select_next_seed(seeds)
     existing_titles = [e.get("topic", "") for e in almanac["entries"][-15:]]
     witnesses = fetch_primary_witnesses(topic)
