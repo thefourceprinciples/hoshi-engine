@@ -219,61 +219,90 @@ def _reconstruct_openalex_abstract(inverted_index: dict) -> str:
     words = [pos_map[i] for i in sorted(pos_map.keys())]
     return " ".join(words)[:650]
 
+def _extract_core_keywords(topic: str, max_terms: int = 4) -> str:
+    stop = {
+        "a", "an", "the", "and", "or", "for", "in", "on", "of", "to", "with", "via",
+        "from", "by", "at", "as", "into", "within", "during", "using", "based",
+        "synthesize", "tier", "chronovisor", "harvest", "detective", "base", "sources",
+    }
+    clean = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in topic.lower())
+    terms = [w for w in clean.split() if len(w) >= 3 and w not in stop and not w.isdigit()]
+    seen = []
+    for t in terms:
+        if t not in seen:
+            seen.append(t)
+    return " ".join(seen[:max_terms])
+
 def fetch_primary_witnesses(topic: str) -> list:
     witnesses = []
-    try:
-        oa_url = _build_api_url(
-            "api.openalex.org",
-            "/works",
-            {
-                "search": topic[:140],
-                "per-page": "3",
-                "mailto": "research@thefourceprinciples.org",
-            },
-        )
-        oa_data = safe_fetch_json(oa_url)
-        for work in oa_data.get("results", []):
-            title = work.get("title") or "Untitled Work"
-            year = work.get("publication_year") or "n.d."
-            doi = work.get("doi") or work.get("id") or ""
-            abstract = _reconstruct_openalex_abstract(work.get("abstract_inverted_index") or {})
-            witnesses.append({
-                "catalog": "OpenAlex",
-                "title": title,
-                "year": str(year),
-                "url": doi,
-                "abstract": abstract,
-            })
-    except Exception as exc:
-        print(f"OpenAlex grounding warning: {exc}")
+    fallback_query = _extract_core_keywords(topic, max_terms=4)
+    queries = [topic[:140]]
+    if fallback_query and fallback_query.lower() != topic[:140].lower():
+        queries.append(fallback_query)
 
-    try:
-        ia_url = _build_api_url(
-            "archive.org",
-            "/advancedsearch.php",
-            {
-                "q": f"({topic[:100]}) AND mediatype:texts",
-                "fl[]": "identifier,title,date",
-                "rows": "2",
-                "page": "1",
-                "output": "json",
-            },
-        )
-        ia_data = safe_fetch_json(ia_url)
-        for doc in ia_data.get("response", {}).get("docs", []):
-            ident = doc.get("identifier", "")
-            if not ident:
-                continue
-            detail_url = _build_api_url("archive.org", f"/details/{ident}", {})
-            witnesses.append({
-                "catalog": "InternetArchive",
-                "title": doc.get("title") or ident,
-                "year": str(doc.get("date") or "n.d.")[:10],
-                "url": detail_url,
-                "abstract": "",
-            })
-    except Exception as exc:
-        print(f"Internet Archive grounding warning: {exc}")
+    # 1. OpenAlex 2-Tier Lookup (Full Topic -> Top 4 Core Keywords)
+    for tier, q in enumerate(queries, start=1):
+        try:
+            oa_url = _build_api_url(
+                "api.openalex.org",
+                "/works",
+                {
+                    "search": q,
+                    "per-page": "3",
+                    "mailto": "research@thefourceprinciples.org",
+                },
+            )
+            oa_data = safe_fetch_json(oa_url)
+            results = oa_data.get("results", [])
+            if results:
+                for work in results:
+                    title = work.get("title") or "Untitled Work"
+                    year = work.get("publication_year") or "n.d."
+                    doi = work.get("doi") or work.get("id") or ""
+                    abstract = _reconstruct_openalex_abstract(work.get("abstract_inverted_index") or {})
+                    witnesses.append({
+                        "catalog": f"OpenAlex-T{tier}",
+                        "title": title,
+                        "year": str(year),
+                        "url": doi,
+                        "abstract": abstract,
+                    })
+                break
+        except Exception as exc:
+            print(f"OpenAlex Tier-{tier} grounding warning: {exc}")
+
+    # 2. Internet Archive 2-Tier Lookup
+    for tier, q in enumerate(queries, start=1):
+        try:
+            ia_url = _build_api_url(
+                "archive.org",
+                "/advancedsearch.php",
+                {
+                    "q": f"({q[:100]}) AND mediatype:texts",
+                    "fl[]": "identifier,title,date",
+                    "rows": "2",
+                    "page": "1",
+                    "output": "json",
+                },
+            )
+            ia_data = safe_fetch_json(ia_url)
+            docs = ia_data.get("response", {}).get("docs", [])
+            if docs:
+                for doc in docs:
+                    ident = doc.get("identifier", "")
+                    if not ident:
+                        continue
+                    detail_url = _build_api_url("archive.org", f"/details/{ident}", {})
+                    witnesses.append({
+                        "catalog": f"InternetArchive-T{tier}",
+                        "title": doc.get("title") or ident,
+                        "year": str(doc.get("date") or "n.d.")[:10],
+                        "url": detail_url,
+                        "abstract": "",
+                    })
+                break
+        except Exception as exc:
+            print(f"Internet Archive Tier-{tier} grounding warning: {exc}")
 
     print(f"Retrieved {len(witnesses)} whitelisted primary witnesses for topic.")
     return witnesses
