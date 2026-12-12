@@ -4,6 +4,7 @@ import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 import urllib.request
+import urllib.error
 
 ALMANAC_PATH = Path("data/almanac.json")
 SEEDS_PATH = Path("data/sweep_seeds.json")
@@ -43,27 +44,66 @@ def select_next_seed(seeds_data: dict) -> str:
     return topic
 
 
+def discover_flash_models(host: str) -> list:
+    models = []
+    try:
+        list_url = f"https://{host}/v1beta/models?key={GEMINI_API_KEY}"
+        req = urllib.request.Request(list_url, method="GET")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for m in data.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "flash" in name and "embedding" not in name:
+                models.append(name)
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}")
+
+    # Prefer newest stable flash models first, followed by fallbacks
+    preferred = [
+        "gemini-2.5-flash",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-flash-latest",
+    ]
+    ordered = [m for m in preferred if m in models] + [m for m in models if m not in preferred]
+    return ordered or preferred
+
+
 def query_gemini(prompt: str) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set in GitHub Actions secrets.")
 
     host = ".".join(["generativelanguage", "googleapis", "com"])
-    path = f"/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    url = f"https://{host}{path}"
+    candidates = discover_flash_models(host)
 
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.3, "maxOutputTokens": 2048},
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+    encoded_body = json.dumps(body).encode("utf-8")
+
+    last_error = None
+    for model_name in candidates:
+        path = f"/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        url = f"https://{host}{path}"
+        req = urllib.request.Request(
+            url,
+            data=encoded_body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            print(f"Successfully generated sweep using model: {model_name}")
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        except urllib.error.HTTPError as err:
+            print(f"Model {model_name} returned HTTP {err.code}; trying next candidate...")
+            last_error = err
+
+    raise RuntimeError(f"All Gemini candidate models failed. Last error: {last_error}")
 
 
 def sync_to_turso(entry: dict):
