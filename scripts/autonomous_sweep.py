@@ -307,29 +307,38 @@ def fetch_primary_witnesses(topic: str) -> list:
     print(f"Retrieved {len(witnesses)} whitelisted primary witnesses for topic.")
     return witnesses
 
-def evaluate_sweep_cuc(topic: str, synthesis: str, witness_count: int = 0) -> dict:
+def evaluate_sweep_cuc(topic: str, synthesis: str, witnesses: list = None) -> dict:
+    witnesses = witnesses or []
     lower = synthesis.lower()
+
     has_thesis = "core thesis" in lower or "finding" in lower
     has_impl = "implication" in lower or "architectural" in lower
     has_verif = "verification" in lower or "open question" in lower
     structure_hits = sum([has_thesis, has_impl, has_verif])
 
+    # Weighted witness payoff: Tier-1 exact matches score higher than Tier-2 keyword fallbacks
+    t1_hits = sum(1 for w in witnesses if "-T1" in str(w.get("catalog", "")))
+    t2_hits = len(witnesses) - t1_hits
+    witness_bonus = min(0.12, (t1_hits * 0.035) + (t2_hits * 0.020))
+
     length_ok = 250 <= len(synthesis) <= 14000
-    witness_bonus = min(0.08, witness_count * 0.02)
-    coherence = 0.54 + (0.11 * structure_hits) + witness_bonus + (0.06 if length_ok else -0.15)
+    coherence = 0.52 + (0.10 * structure_hits) + witness_bonus + (0.06 if length_ok else -0.15)
     coherence = max(0.0, min(0.99, coherence))
 
     contam_hits = sum(1 for m in INJECTION_MARKERS if m in lower)
     contamination_risk = min(1.0, contam_hits * 0.45)
 
     hedge_hits = sum(1 for m in HEDGE_MARKERS if m in lower)
-    ambiguity_score = min(1.0, hedge_hits * 0.12)
+    ungrounded_penalty = 0.035 if len(witnesses) == 0 else 0.0
+    ambiguity_score = min(1.0, (hedge_hits * 0.10) + ungrounded_penalty)
+
+    constraint_score = min(0.96, (0.86 if structure_hits == 3 else 0.52) + (0.02 * len(witnesses)))
 
     state = {
         "active_subspace": "CHRONOVISOR" if "chronovisor" in SWEEP_SOURCE else "ARCHIVE",
         "coherence_score": coherence,
-        "constraint_score": 0.88 if structure_hits == 3 else 0.55,
-        "fource_score": 0.85,
+        "constraint_score": constraint_score,
+        "fource_score": 0.88 if witnesses else 0.82,
         "contamination_risk": contamination_risk,
         "ambiguity_score": ambiguity_score,
     }
@@ -559,7 +568,7 @@ def main():
 
     raw_synthesis = query_gemini(prompt)
     synthesis = raw_synthesis.strip() + witness_md
-    gate = evaluate_sweep_cuc(topic, synthesis, witness_count=len(witnesses))
+    gate = evaluate_sweep_cuc(topic, synthesis, witnesses=witnesses)
     content_hash = sha256_text(synthesis)
 
     known_hashes = {e.get("sha256") for e in almanac["entries"]}
