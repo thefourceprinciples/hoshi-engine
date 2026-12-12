@@ -22,6 +22,7 @@ from hoshi.vault_hunter import _build_api_url, safe_fetch_json
 ALMANAC_PATH = Path("data/almanac.json")
 ALMANAC_MD_PATH = Path("data/ALMANAC.md")
 SEEDS_PATH = Path("data/sweep_seeds.json")
+FORMING_SEEDS_PATH = Path("data/forming_seeds.json")
 QUEUE_MD_PATH = Path("RESEARCH_QUEUE.md")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -62,7 +63,7 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
 
 def ingest_research_queue(seeds_data: dict) -> int:
-    """Promotes pending Lumen topics and newly [HARVESTED] Chronovisor anchors into data/sweep_seeds.json."""
+    """Interleaves pending Lumen inquiries and [HARVESTED] Chronovisor anchors 1:1 into data/sweep_seeds.json."""
     if not QUEUE_MD_PATH.exists():
         return 0
 
@@ -70,14 +71,11 @@ def ingest_research_queue(seeds_data: dict) -> int:
     queue = seeds_data.setdefault("queue", [])
     seen_hashes = set(seeds_data.setdefault("harvested_hashes", []))
     normalized_queue = {q.lower() for q in queue}
-
-    updated_lines = []
-    added = 0
+    incoming_topics = []
 
     for raw in lines:
         line = raw.strip()
-        if not line or line.startswith("#"):
-            updated_lines.append(raw)
+        if not line or line.startswith("#") or line.startswith("- "):
             continue
 
         if line.startswith("[HARVESTED]"):
@@ -92,54 +90,68 @@ def ingest_research_queue(seeds_data: dict) -> int:
             if topic and sha_val not in seen_hashes:
                 seed_prompt = f"Synthesize Tier-A Chronovisor harvest: {topic} ({mode}, {sources})"
                 if seed_prompt.lower() not in normalized_queue:
-                    queue.insert(0, seed_prompt)
+                    incoming_topics.append(seed_prompt)
                     normalized_queue.add(seed_prompt.lower())
-                    added += 1
                 seen_hashes.add(sha_val)
-            updated_lines.append(raw)
-        elif not line.startswith(("[QUEUED_ALMANAC]", "[ALMANAC_SYNTHESIZED]", "[QUARANTINED_ALMANAC]")):
+        elif not line.startswith(("[QUEUED_ALMANAC]", "[ALMANAC_SYNTHESIZED]", "[QUARANTINED_ALMANAC]", "[FORMING_FR]")):
             clean_topic = line.lstrip("-*•[]xX ").split("|")[0].strip()
             if len(clean_topic) >= 6 and clean_topic.lower() not in normalized_queue:
-                queue.insert(0, clean_topic)
+                incoming_topics.append(clean_topic)
                 normalized_queue.add(clean_topic.lower())
-                added += 1
-            updated_lines.append(f"[QUEUED_ALMANAC] {line}")
-        else:
-            updated_lines.append(raw)
+
+    # 1:1 round-robin interleave so Chronovisor/Lumen items and engineering seeds share turns fairly
+    for idx, item in enumerate(incoming_topics):
+        insert_pos = min(len(queue), (idx * 2) + 1)
+        queue.insert(insert_pos, item)
 
     seeds_data["harvested_hashes"] = sorted(seen_hashes)[-200:]
-    if added:
-        QUEUE_MD_PATH.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-        print(f"Ingested {added} new research topic(s) from RESEARCH_QUEUE.md into front of seed queue.")
-    return added
+    if incoming_topics:
+        print(f"Interleaved {len(incoming_topics)} research queue topic(s) 1:1 into seed rotation.")
+    return len(incoming_topics)
 
-def sync_autonomous_to_research_queue(entry: dict, followup: str = "") -> None:
-    """Mirrors completed ALM-XXXX sweeps and newly spawned follow-up seeds back into RESEARCH_QUEUE.md."""
-    existing = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines() if QUEUE_MD_PATH.exists() else [
-        "# HOSHI CHRONOVISOR // AUTONOMOUS RESEARCH QUEUE"
+def render_research_queue_md(seeds_data: dict, almanac: dict, forming_data: dict) -> None:
+    """Rebuilds RESEARCH_QUEUE.md as an unbiased two-way mirror of active seeds, forming FR seeds, and harvests."""
+    existing = QUEUE_MD_PATH.read_text(encoding="utf-8").splitlines() if QUEUE_MD_PATH.exists() else []
+    harvested_anchors = [l.strip() for l in existing if l.strip().startswith("[HARVESTED]")]
+
+    lines = [
+        "# HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE",
+        "",
+        "## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)",
     ]
-    lower_blob = "\n".join(existing).lower()
-    changed = False
+    for idx, topic in enumerate(seeds_data.get("queue", [])[:15], start=1):
+        lines.append(f"- `{idx:02d}` {topic}")
 
-    digest_short = str(entry.get("sigillum_sha256") or entry.get("sha256") or "")[:12]
-    witness_count = len(entry.get("witnesses") or [])
-    status_tag = "[QUARANTINED_ALMANAC]" if entry.get("status") == "QUARANTINED" else "[ALMANAC_SYNTHESIZED]"
-    completed_line = (
-        f"{status_tag} {entry['id']}: {entry['topic']} | "
-        f"{entry.get('source', 'hoshi-autonomous').upper()} | {witness_count}_SOURCES | SHA256:{digest_short}"
-    )
+    lines.extend([
+        "",
+        "## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)",
+    ])
+    for fr in forming_data.get("seeds", [])[-15:]:
+        lines.append(
+            f"- **[FORMING_FR] {fr['framework_id']}** ({fr['status'].upper()}) — {fr['name']} | "
+            f"`{fr['almanac_shelfmark']}` | `SHA256:{fr['sha256'][:12]}`"
+        )
 
-    if digest_short and digest_short.lower() not in lower_blob:
-        existing.append(completed_line)
-        changed = True
+    lines.extend([
+        "",
+        "## 3. RECENT COMPLETED ALMANAC SYNTHESES",
+    ])
+    for entry in reversed(almanac.get("entries", [])[-12:]):
+        tag = "[QUARANTINED_ALMANAC]" if entry.get("status") == "QUARANTINED" else "[ALMANAC_SYNTHESIZED]"
+        digest = str(entry.get("sigillum_sha256") or entry.get("sha256") or "")[:12]
+        w_cnt = len(entry.get("witnesses") or [])
+        lines.append(
+            f"{tag} {entry['id']}: {entry['topic']} | "
+            f"{entry.get('source', 'hoshi-autonomous').upper()} | {w_cnt}_SOURCES | SHA256:{digest}"
+        )
 
-    if followup and followup.lower() not in lower_blob:
-        existing.append(f"[QUEUED_ALMANAC] {followup} | SPAWNED_FOLLOWUP")
-        changed = True
+    lines.extend([
+        "",
+        "## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS",
+    ])
+    lines.extend(harvested_anchors or ["- `[NO TIER-A ANCHORS HARVESTED YET]`"])
 
-    if changed:
-        QUEUE_MD_PATH.write_text("\n".join(existing) + "\n", encoding="utf-8")
-        print(f"Mirrored {entry['id']} and follow-up state back to RESEARCH_QUEUE.md.")
+    QUEUE_MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 def select_next_seed(seeds_data: dict) -> str:
     if SWEEP_TOPIC and SWEEP_TOPIC != "auto":
         return SWEEP_TOPIC
@@ -152,6 +164,50 @@ def select_next_seed(seeds_data: dict) -> str:
     queue.append(topic)
     seeds_data["queue"] = queue
     return topic
+
+def crystallize_forming_fr_seed(entry: dict, forming_data: dict) -> dict:
+    """Mints or updates a forming FR-201+ / FR-301+ framework seed from a verified cloud sweep."""
+    seeds = forming_data.setdefault("seeds", [])
+    by_alm = {s.get("origin_alm_id"): s for s in seeds if s.get("origin_alm_id")}
+    if entry["id"] in by_alm:
+        return by_alm[entry["id"]]
+
+    is_civic = "civic" in entry.get("source", "").lower() or "brownfield" in entry.get("source", "").lower()
+    base_num = 301 if is_civic else 201
+    existing_nums = []
+    for s in seeds:
+        try:
+            num = int(str(s.get("framework_id", "")).split("-")[1])
+            if (is_civic and 300 <= num <= 399) or (not is_civic and 200 <= num <= 299):
+                existing_nums.append(num)
+        except (IndexError, ValueError):
+            pass
+
+    next_num = (max(existing_nums) + 1) if existing_nums else base_num
+    fr_id = f"FR-{next_num:03d}"
+    bed = "MARKET" if is_civic else "RESEARCH"
+    zone = "ZONE-300::MARKET_VENTURES" if is_civic else "ZONE-200::RESEARCH_MODELS"
+
+    clean_lines = [l.lstrip("#>* -0123456789.").strip() for l in entry.get("synthesis", "").splitlines()]
+    invariant = next((l for l in clean_lines if len(l) > 40 and "core thesis" not in l.lower()), entry["topic"])[:180]
+
+    fr_seed = {
+        "framework_id": fr_id,
+        "origin_alm_id": entry["id"],
+        "name": entry["topic"][:95],
+        "bed": bed,
+        "almanac_shelfmark": f"ALMANAC::{zone}::{bed}::{fr_id}",
+        "status": "sprout",
+        "one_line_invariant": invariant,
+        "return_phrase": f"Return to {fr_id} ({entry['id']}).",
+        "rune_sig": entry.get("rune_sig", "ᛢ → ᛥ → ᛪ"),
+        "sha256": entry.get("sigillum_sha256") or entry.get("sha256", ""),
+        "water_count": 1,
+        "timestamp": entry["timestamp"],
+    }
+    seeds.append(fr_seed)
+    print(f"Crystallized forming framework seed {fr_id} from {entry['id']}.")
+    return fr_seed
 
 def _reconstruct_openalex_abstract(inverted_index: dict) -> str:
     if not isinstance(inverted_index, dict) or not inverted_index:
@@ -428,6 +484,7 @@ def sync_to_turso(entry: dict):
             print(f"Synced {entry['id']} to Turso ledger.")
 def main():
     almanac = load_json(ALMANAC_PATH, {"updated_at": None, "entries": []})
+    forming = load_json(FORMING_SEEDS_PATH, {"seeds": []})
     seeds = load_json(
         SEEDS_PATH,
         {
@@ -524,8 +581,8 @@ def main():
         almanac["updated_at"] = now
         sync_to_turso(entry)
 
-        followup = ""
         if not is_quarantined:
+            crystallize_forming_fr_seed(entry, forming)
             followup = extract_followup_seed(raw_synthesis)
             normalized_queue = {q.lower() for q in seeds["queue"]}
             normalized_history = {t.lower() for t in existing_titles}
@@ -536,21 +593,25 @@ def main():
                 and followup.lower() not in normalized_history
                 and len(seeds["queue"]) < MAX_QUEUE_SIZE
             ):
-                insert_pos = 1 if len(seeds["queue"]) >= 1 else 0
+                insert_pos = min(len(seeds["queue"]), 2)
                 seeds["queue"].insert(insert_pos, followup)
                 print(f"Spawned new follow-up seed: {followup}")
         else:
-            print(f"Entry {entry_id} quarantined (D(t)={gate['darkness_dt']} > {DARKNESS_BREAKER_MAX}); skipping follow-up seed spawn.")
+            print(f"Entry {entry_id} quarantined (D(t)={gate['darkness_dt']} > {DARKNESS_BREAKER_MAX}); skipping FR crystallization & follow-up spawn.")
 
-        sync_autonomous_to_research_queue(entry, followup=followup if not is_quarantined else "")
+    for existing_entry in almanac["entries"]:
+        if existing_entry.get("status") != "QUARANTINED":
+            crystallize_forming_fr_seed(existing_entry, forming)
 
     save_json(ALMANAC_PATH, almanac)
+    save_json(FORMING_SEEDS_PATH, forming)
     render_almanac_markdown(almanac)
     save_json(SEEDS_PATH, seeds)
+    render_research_queue_md(seeds, almanac, forming)
     print(
         f"Sweep complete [{SWEEP_SOURCE}] for topic: {topic} | "
-        f"Total Almanac entries: {len(almanac['entries'])} | "
-        f"Active seed queue: {len(seeds['queue'])}"
+        f"Almanac: {len(almanac['entries'])} | Forming FR seeds: {len(forming['seeds'])} | "
+        f"Queue: {len(seeds['queue'])}"
     )
 
 if __name__ == "__main__":
