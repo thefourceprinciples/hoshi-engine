@@ -1,0 +1,67 @@
+name: Hoshi Autonomous Research & Almanac Sweep
+
+on:
+  schedule:
+    # Runs every 6 hours automatically in the cloud (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      sweep_topic:
+        description: 'Optional focus topic or seed query for this sweep'
+        required: false
+        default: 'auto'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hoshi-almanac-sweep
+  cancel-in-progress: false
+
+jobs:
+  autonomous-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Autonomous Research Sweep & Almanac Builder
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          SWEEP_TOPIC: ${{ github.event.inputs.sweep_topic || 'auto' }}
+        run: |
+          python scripts/autonomous_sweep.py
+
+      - name: Commit and push Almanac updates
+        run: |
+          git config user.name "hoshi-engine[bot]"
+          git config user.email "hoshi-engine[bot]@users.noreply.github.com"
+
+          # Stage Almanac, ledger, and canon index artifacts
+          git add data/ almanac/ canon/ *.json *.md 2>/dev/null || true
+
+          if git diff --staged --quiet; then
+            echo "No new verified entries to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(almanac): autonomous research sweep [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+          git pull --rebase origin main
+          git push origin main
