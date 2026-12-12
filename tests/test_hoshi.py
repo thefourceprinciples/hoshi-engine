@@ -86,9 +86,9 @@ def test_flask_api_health_and_strict_cors():
     client = app.test_client()
 
     # Trusted GitHub Pages origin is allowed
-    ok_resp = client.get("/health", headers={"Origin": "https://github.io"})
+    ok_resp = client.get("/health", headers={"Origin": "https://thefourceprinciples.github.io"})
     assert ok_resp.status_code == 200
-    assert ok_resp.headers.get("Access-Control-Allow-Origin") == "https://github.io"
+    assert ok_resp.headers.get("Access-Control-Allow-Origin") == "https://thefourceprinciples.github.io"
     assert ok_resp.headers.get("X-Frame-Options") == "DENY"
 
     # Untrusted external origin is blocked from CORS
