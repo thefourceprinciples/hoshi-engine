@@ -41,14 +41,16 @@ jobs:
       - name: Run Geospatial Stratigraphy
         run: python hoshi/stratigraphy.py
 
-      - name: Synthesize Sleep Harvest into Unified Almanac
+      - name: Sync latest branch & Synthesize Sleep Harvest into Unified Almanac
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
           SWEEP_SOURCE: chronovisor-sleep
           SWEEP_TOPIC: "Chronovisor sleep-cycle harvest synthesis: cross-linking Tier-A SHA-256 anchors, Museum Vault Hunt artifacts, and Geospatial Stratigraphy"
-        run: python scripts/autonomous_sweep.py
+        run: |
+          git pull --rebase origin main
+          python scripts/autonomous_sweep.py
 
       - name: Commit Verified Tier-A Anchors & Almanac Updates
         run: |
@@ -58,6 +60,5 @@ jobs:
           git add -A canon RESEARCH_QUEUE.md data/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "Hoshi Sleep Cycle: Harvested SHA-256 Tier-A anchors, Vault Hunt, Stratigraphy & Almanac"
-            git pull --rebase origin main
             git push origin main
           fi
