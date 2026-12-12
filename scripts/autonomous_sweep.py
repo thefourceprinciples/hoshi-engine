@@ -1,0 +1,118 @@
+import os
+import json
+import hashlib
+from datetime import datetime, timezone
+from pathlib import Path
+import urllib.request
+
+ALMANAC_PATH = Path("data/almanac.json")
+SEEDS_PATH = Path("data/sweep_seeds.json")
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+SWEEP_TOPIC = os.environ.get("SWEEP_TOPIC", "auto")
+
+
+def load_json(path: Path, default):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return default
+
+
+def save_json(path: Path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
+
+
+def select_next_seed(seeds_data: dict) -> str:
+    if SWEEP_TOPIC and SWEEP_TOPIC != "auto":
+        return SWEEP_TOPIC
+
+    queue = seeds_data.get("queue", [])
+    if not queue:
+        return "Synthesize open questions and cross-link recent Almanac entries."
+
+    # Rotate seed to the back of the queue so sweeps cycle autonomously
+    topic = queue.pop(0)
+    queue.append(topic)
+    seeds_data["queue"] = queue
+    return topic
+
+
+def query_gemini(prompt: str) -> str:
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is not set in GitHub Actions secrets.")
+
+    url = (
+        "https://googleapis.com"
+        f"gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    )
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 2048},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def main():
+    almanac = load_json(ALMANAC_PATH, {"updated_at": None, "entries": []})
+    seeds = load_json(
+        SEEDS_PATH,
+        {
+            "queue": [
+                "Emergent coherence metrics in distributed multi-agent ledgers",
+                "Self-healing state verification and quarantine patterns in DAG memory",
+                "Lightweight semantic indexing for static GitHub Pages knowledge bases",
+            ]
+        },
+    )
+
+    topic = select_next_seed(seeds)
+    existing_titles = [e.get("topic", "") for e in almanac["entries"][-15:]]
+
+    prompt = (
+        f"You are the autonomous research sweep worker for the Hoshi Almanac.\n"
+        f"Research Focus: {topic}\n"
+        f"Recent Almanac Topics (avoid redundancy): {existing_titles}\n\n"
+        f"Produce a concise, high-density structured synthesis containing:\n"
+        f"1. Core Thesis / Finding\n"
+        f"2. Actionable Architectural Implications\n"
+        f"3. Verification Criteria & Open Questions for Next Sweep"
+    )
+
+    synthesis = query_gemini(prompt)
+    content_hash = sha256_text(synthesis)
+
+    known_hashes = {e.get("sha256") for e in almanac["entries"]}
+    if content_hash not in known_hashes:
+        now = datetime.now(timezone.utc).isoformat()
+        almanac["entries"].append(
+            {
+                "id": f"ALM-{len(almanac['entries']) + 1:04d}",
+                "timestamp": now,
+                "topic": topic,
+                "sha256": content_hash,
+                "status": "VERIFIED",
+                "synthesis": synthesis,
+            }
+        )
+        almanac["updated_at"] = now
+
+    save_json(ALMANAC_PATH, almanac)
+    save_json(SEEDS_PATH, seeds)
+    print(f"Sweep complete for topic: {topic} | Total Almanac entries: {len(almanac['entries'])}")
+
+
+if __name__ == "__main__":
+    main()
