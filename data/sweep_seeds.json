@@ -1,15 +1,32 @@
 {
   "queue": [
-    "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
+    "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
     "Incremental Sync:** How can we implement \"delta-indexing\" in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
+    "Verification Criterion:** Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?",
+    "Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)",
     "Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization",
+    "Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)",
     "Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry",
+    "Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)",
     "Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction",
+    "Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)",
     "Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers",
+    "Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)",
     "Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors",
+    "Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)",
     "Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers",
     "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
     "Self-healing state verification and quarantine patterns in DAG memory",
-    "Lightweight semantic indexing for static GitHub Pages knowledge bases"
+    "Lightweight semantic indexing for static GitHub Pages knowledge bases",
+    "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels"
+  ],
+  "harvested_hashes": [
+    "39e849e18199",
+    "6804f8d8149b",
+    "87aa48169b08",
+    "8a638e313ac3",
+    "8b69a149d041",
+    "976a6a34c74f",
+    "cefba05ad5f1"
   ]
 }

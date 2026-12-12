@@ -1,0 +1,46 @@
+{
+  "seeds": [
+    {
+      "framework_id": "FR-201",
+      "origin_alm_id": "ALM-0003",
+      "name": "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-201",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
+      "return_phrase": "Return to FR-201 (ALM-0003).",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "sha256": "9985e3be5b2cd1558019f222036fc7295b909eca94f6c6d554b5b26de979a7c1",
+      "water_count": 1,
+      "timestamp": "2026-12-12T22:01:35.846016+00:00"
+    },
+    {
+      "framework_id": "FR-202",
+      "origin_alm_id": "ALM-0001",
+      "name": "Self-healing state verification and quarantine patterns in DAG memory",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-202",
+      "status": "sprout",
+      "one_line_invariant": "Research Sweep Report:** Hoshi Almanac [Cycle 001]",
+      "return_phrase": "Return to FR-202 (ALM-0001).",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "sha256": "e2483d17d1ba8d451d35ef020372681b652b22db9f6b7ba4b811144fd8f91e4c",
+      "water_count": 1,
+      "timestamp": "2026-12-12T21:14:38.230738+00:00"
+    },
+    {
+      "framework_id": "FR-203",
+      "origin_alm_id": "ALM-0002",
+      "name": "Lightweight semantic indexing for static GitHub Pages knowledge bases",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-203",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Lightweight Semantic Indexing for Static GitHub Pages Knowledge Bases",
+      "return_phrase": "Return to FR-203 (ALM-0002).",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "sha256": "19e107f4f8038e221d1450a320609871a7d70a519b81abf2f90e5d89c03a3a4f",
+      "water_count": 1,
+      "timestamp": "2026-12-12T21:22:16.464785+00:00"
+    }
+  ]
+}
