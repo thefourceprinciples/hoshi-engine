@@ -2,7 +2,7 @@ name: Hoshi Autonomous Research & Almanac Sweep
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '15 */4 * * *'
   workflow_dispatch:
     inputs:
       sweep_topic:
