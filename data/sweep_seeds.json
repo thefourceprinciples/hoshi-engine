@@ -1,6 +1,5 @@
 {
   "queue": [
-    "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
     "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
     "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
     "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression",
@@ -27,7 +26,8 @@
     "Lightweight semantic indexing for static GitHub Pages knowledge bases",
     "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
     "Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers",
-    "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)"
+    "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)",
+    "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)"
   ],
   "harvested_hashes": [
     "39e849e18199",

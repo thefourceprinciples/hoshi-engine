@@ -55,6 +55,20 @@
       "sha256": "57d95f910e2a6bd0d3fc0e58f5fdf6327a4e3e31e464ce7aa1efaa95113bfe80",
       "water_count": 1,
       "timestamp": "2026-12-13T01:11:35.793046+00:00"
+    },
+    {
+      "framework_id": "FR-205",
+      "origin_alm_id": "ALM-0005",
+      "name": "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-205",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE)",
+      "return_phrase": "Return to FR-205 (ALM-0005).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "5f5f406b23619e18e21104875daed2316320df162f3db79911dfe94f2eab39fb",
+      "water_count": 1,
+      "timestamp": "2026-12-13T13:30:26.993455+00:00"
     }
   ]
 }

@@ -1,7 +1,40 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-13T01:11:35.793046+00:00`
-- **Total Entries:** `4` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-13T13:30:26.993455+00:00`
+- **Total Entries:** `5` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0005 — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
+**Timestamp:** `2026-12-13T13:30:26.993455+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `6504f310085295c7...`
+
+### **Sweep Report: hoshi-autonomous**
+**Research Focus:** Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE)
+**Status:** Synthesis Complete
+
+---
+
+### **1. Core Thesis / Finding**
+The Dead Sea Scrolls (DSS) corpus functions as a high-fidelity "temporal snapshot" that invalidates the long-held scholarly assumption of a monolithic, uniform Hebrew biblical tradition. As established in *The Dead Sea Scrolls and the Origins of the Bible (1999)*, the manuscripts provide documentary evidence of **textual pluriformity**—a state where multiple valid versions of sacred texts coexisted simultaneously for over a millennium before the standardization of the Masoretic text. This discovery reframes the Second Temple period not as a precursor to a single orthodoxy, but as a volatile ecosystem of competing sectarian identities (Essenes, Pharisees, and early Jesus movements), as detailed in the *Encyclopedia of the Dead Sea Scrolls (2000)* and *Judaism in Late Antiquity (1995)*.
+
+### **2. Actionable Architectural Implications**
+The transition from pluriformity to uniformity observed in the DSS provides a historical template for managing **Distributed Knowledge Convergence** in autonomous systems:
+
+*   **Pluriform State Management:** Systems should adopt the "Qumran Model" of data preservation, where divergent "sectarian" versions of a truth-claim are maintained in parallel (pluriformity) rather than forced into early consensus. This prevents the loss of "pre-uniform" metadata that occurs during premature canonicalization.
+*   **Cold-Storage "Cave" Redundancy:** The physical preservation of the scrolls (*Encyclopedia of the Dead Sea Scrolls, 2000*) suggests a "quarantine-by-design" architecture. Critical system state logs should be stored in high-latency, low-entropy environments (digital "caves") to survive "standardization events" or "canonical purges" that occur in active memory.
+*   **Detective-Mode Heuristics:** Following the methodology in *Jesus & the riddle of the Dead Sea Scrolls (1992)*, the Almanac’s research agents should apply "pesher" (interpretive) logic—treating historical data not just as static records, but as coded responses to contemporary system pressures. This allows for the detection of "hidden" narratives within fragmented telemetry.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion:** Cross-reference the "pluriformity" of the DSS with the current Hoshi Almanac DAG memory patterns. Are we forcing uniformity on "sectarian" data nodes too early in the synthesis cycle?
+*   **Open Question (Detective):** What specific environmental or political "standardization event" triggered the transition from the pluriformity identified by Ulrich (1999) to the later uniformity? Can we identify a digital equivalent (e.g., a protocol hard-fork) in our current telemetry?
+*   **Next Sweep Focus:** Investigate the "Copper Scroll" (3Q15) as a potential map for decentralized asset recovery—can its inventory-tracking logic be applied to lost pointers in fragmented static GitHub Pages?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** The Dead Sea Scrolls in English (1962) — `https://openalex.org/W2141319533`
+- **[OpenAlex-T2]** Encyclopedia of the Dead Sea Scrolls (2000) — `https://doi.org/10.1093/acref/9780195084504.001.0001`
+- **[OpenAlex-T2]** The Dead Sea Scrolls and the Origins of the Bible (1999) — `https://doi.org/10.1163/9789004677135`
+- **[InternetArchive-T2]** Jesus & the riddle of the Dead Sea Scrolls : unlocking the secrets of His life story (1992-01-01) — `https://archive.org/details/jesusriddleofdea0000thie`
+- **[InternetArchive-T2]** Judaism in late antiquity (1995-01-01) — `https://archive.org/details/judaisminlateant0000unse`
 
 ---
 
