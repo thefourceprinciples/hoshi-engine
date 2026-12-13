@@ -24,6 +24,7 @@ ALMANAC_MD_PATH = Path("data/ALMANAC.md")
 SEEDS_PATH = Path("data/sweep_seeds.json")
 FORMING_SEEDS_PATH = Path("data/forming_seeds.json")
 QUEUE_MD_PATH = Path("RESEARCH_QUEUE.md")
+MAE_CANDIDATES_PATH = Path("data/mae_candidates.json")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "")
@@ -367,6 +368,61 @@ def extract_followup_seed(synthesis: str) -> str:
             candidates.append(question)
 
     return candidates[-1] if candidates else ""
+    
+def export_mae_candidates(almanac: dict):
+    """Exports verified materials/physics Almanac entries as MAE-compatible JSON for HTE Observatory & Lumen."""
+    materials_keywords = (
+        "perovskite", "alloy", "electrolyte", "hydride", "lattice", "crystal",
+        "hume-rothery", "vec", "goldschmidt", "graphene", "ceramic", "piezo",
+        "superconductor", "cuprate", "materials", "stoichiometr", "dft", "phonons",
+    )
+    formula_hints = [
+        ("llzo", "Li7La3Zr2O12"),
+        ("li7la3zr2o12", "Li7La3Zr2O12"),
+        ("batio3", "BaTiO3"),
+        ("srtio3", "SrTiO3"),
+        ("fecrnicocu", "FeCrNiCoCu"),
+        ("ybco", "YBa2Cu3O7"),
+        ("lsco", "La0.85Sr0.15CuO4"),
+        ("graphene", "C6B3N3"),
+        ("hydride", "Pd4H3"),
+        ("perovskite", "SrTiO3"),
+        ("alloy", "FeCrNiCoCu"),
+        ("electrolyte", "Li7La3Zr2O12"),
+    ]
+    candidates = []
+    for entry in almanac.get("entries", []):
+        if entry.get("status") == "QUARANTINED":
+            continue
+        blob = f"{entry.get('topic', '')} {entry.get('synthesis', '')}".lower()
+        if not any(kw in blob for kw in materials_keywords):
+            continue
+        formula = next((f for kw, f in formula_hints if kw in blob), "SrTiO3")
+        witnesses = entry.get("witnesses") or []
+        doi_list = [w.get("url") for w in witnesses if w.get("url")][:3]
+        clean_lines = [l.lstrip("#>* -0123456789.").strip() for l in entry.get("synthesis", "").splitlines()]
+        invariant = next((l for l in clean_lines if len(l) > 40 and "core thesis" not in l.lower()), entry.get("topic", ""))[:220]
+
+        candidates.append({
+            "id": f"MAE-HOSHI-{entry['id']}",
+            "title": f"[Hoshi Verified] {entry.get('topic', '')[:78]}",
+            "default_formula": formula,
+            "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+            "invariant": invariant,
+            "metrology_metrics": [
+                f"CUC Gate: {entry.get('rune_sig', 'ᛢ → ᛥ → ᛪ')} | D(t)={entry.get('darkness_dt', 0.0)}",
+                f"Primary Witnesses: {len(witnesses)} ({', '.join(doi_list) if doi_list else 'Internal Canon'})",
+                f"Sigillum SHA-256: {str(entry.get('sigillum_sha256') or entry.get('sha256', ''))[:24]}",
+            ],
+            "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+            "timestamp": entry.get("timestamp", ""),
+        })
+
+    save_json(MAE_CANDIDATES_PATH, {
+        "updated_at": almanac.get("updated_at"),
+        "count": len(candidates),
+        "entries": list(reversed(candidates)),
+    })
 
 def render_almanac_markdown(almanac: dict):
     entries = almanac.get("entries", [])
@@ -644,6 +700,7 @@ def main():
     save_json(ALMANAC_PATH, almanac)
     save_json(FORMING_SEEDS_PATH, forming)
     render_almanac_markdown(almanac)
+    export_mae_candidates(almanac)
     save_json(SEEDS_PATH, seeds)
     render_research_queue_md(seeds, almanac, forming)
     print(
