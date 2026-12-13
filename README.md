@@ -1,5 +1,7 @@
 # Hoshi Engine (`v3.2.0`)
 
+[![DOI](https://zenodo.org/badge/github/1207397827.svg)](https://doi.org/10.5281/zenodo.25140513)
+
 ## Live Demo & What This Does
 
 * **Live Web Workstation (No Install Required):** [https://thefourceprinciples.github.io/hoshi-engine/hoshi/index.html]
