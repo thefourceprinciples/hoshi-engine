@@ -1,8 +1,7 @@
 from __future__ import annotations
-
 import hashlib
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 DARKNESS_BREAKER_MAX = 0.150
 HARMONIA_LOCK_MIN = 0.850
@@ -41,130 +40,84 @@ CUC_32_RUNES: List[Dict[str, Any]] = [
     {"id": 31, "glyph": "ᛪ", "uni": "U+16EA", "name": "Sigillum", "aett": 4, "sym": "invariant",     "op": "SHA256_SEAL"},
     {"id": 32, "glyph": "ᛥ", "uni": "U+16E5", "name": "Speculum", "aett": 4, "sym": "invariant",     "op": "BIDIRECTIONAL_CHK"},
 ]
-
 RUNE_BY_GLYPH: Dict[str, Dict[str, Any]] = {r["glyph"]: r for r in CUC_32_RUNES}
 
-
 def get_rune_by_glyph(glyph: str) -> Optional[Dict[str, Any]]:
-    return RUNE_BY_GLYPH.get(glyph)
-
+    return RUNE_BY_GLYPH.get(glyph.lstrip("+-~").strip())
 
 def compute_sigillum_sha256(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-def evaluate_hoshi_rune_gate(state: Dict[str, Any], payload_text: str = "") -> Dict[str, Any]:
-    """Deterministic CUC 32-Rune gate evaluator for Hoshi state transitions."""
-    coherence = float(state.get("coherence_score", 0.789))
-    constraint = float(state.get("constraint_score", 0.90))
-    fource = float(state.get("fource_score", 0.85))
-    contam = float(state.get("contamination_risk", 0.0))
-    ambiguity = float(state.get("ambiguity_score", 0.0))
 
-    raw_d = (
-        0.25 * (1.0 - max(0.0, min(1.0, coherence)))
-        + 0.25 * max(0.0, min(1.0, constraint)) * 0.16
-        + 0.35 * max(0.0, min(1.0, contam))
-        + 0.15 * max(0.0, min(1.0, ambiguity))
-    )
-    d_t = round(max(0.0, min(1.0, raw_d)), 4)
+def parse_signed_stave(stave: str) -> Tuple[List[Dict[str, Any]], List[str]]:
+    tokens, violations = [], []
+    for raw in [t.strip() for t in stave.replace("->", "→").replace(",", "→").split("→") if t.strip()]:
+        pol = -1 if raw.startswith(("-", "~")) else 1
+        g = raw.lstrip("+-~").strip()
+        meta = RUNE_BY_GLYPH.get(g)
+        if not meta:
+            violations.append(f"UNKNOWN_RUNE:{raw}")
+            continue
+        if pol == -1 and meta["sym"] == "invariant":
+            violations.append(f"INVARIANT_INVERSION_BLOCKED:{meta['name']}({g})")
+            pol = 1
+        tokens.append({"glyph": g, "display": f"-{g}" if pol == -1 else g, "polarity": pol, "op": f"{'MERK:' if pol == -1 else ''}{meta['op']}"})
+    return tokens, violations
+def evaluate_hoshi_rune_gate(state: Dict[str, Any], payload_text: str = "") -> Dict[str, Any]:
+    """Deterministic CUC 32-Rune gate evaluator with Merkstave (-1) fault mapping."""
+    c = max(0.0, min(1.0, float(state.get("coherence_score", 0.789))))
+    k = max(0.0, min(1.0, float(state.get("constraint_score", 0.90))))
+    f = max(0.0, min(1.0, float(state.get("fource_score", 0.85))))
+    contam = max(0.0, min(1.0, float(state.get("contamination_risk", 0.0))))
+    ambig = max(0.0, min(1.0, float(state.get("ambiguity_score", 0.0))))
+
+    faults: List[str] = []
+    if contam > 0.15: faults.append("-ᛉ")   # Merkstave Algiz: silo/contamination breach
+    if ambig > 0.40: faults.append("-ᚨ")    # Merkstave Ansuz: semantic distortion
+    if k < 0.50: faults.append("-ᚾ")        # Merkstave Nauthiz: constraint deadlock
+
+    merk_pen = min(0.24, len(faults) * 0.08)
+    d_t = round(max(0.0, min(1.0, 0.25 * (1.0 - c) + 0.04 * k + 0.35 * contam + 0.15 * ambig + merk_pen)), 4)
 
     if d_t > DARKNESS_BREAKER_MAX or contam > 0.35:
-        sig = "ᛰ → ᚺ → ᛁ"
-        status = "HALT_BREAKER_TRIPPED"
-        halted = True
-    elif coherence <= 0.0 or fource <= 0.0:
-        sig = "ᛡ → ᚾ → ᛉ"
-        status = "COLLAPSED_SILO_GUARD"
-        halted = True
-    elif ambiguity > 0.40:
-        sig = "ᛈ → ᛒ → ᛢ"
-        status = "SANDBOX_UNCERTAIN"
-        halted = False
+        sig, status, halted = "ᛰ → ᚺ → ᛁ", "HALT_BREAKER_TRIPPED", True
+    elif c <= 0.0 or f <= 0.0:
+        sig, status, halted = "ᛡ → ᚾ → ᛉ", "COLLAPSED_SILO_GUARD", True
+    elif faults:
+        sig, status, halted = f"{faults[0]} → ᚾ → ᛉ", "MERKSTAVE_QUARANTINE", True
+    elif c >= HARMONIA_LOCK_MIN and k >= HARMONIA_LOCK_MIN:
+        sig, status, halted = "ᛡ → ᛥ → ᛪ", "HARMONIA_WITNESS_LOCKED", False
     else:
-        sig = "ᛢ → ᛥ → ᛪ"
-        status = "SEALED_ADMISSIBLE"
-        halted = False
+        sig, status, halted = "ᛢ → ᛥ → ᛪ", "SEALED_ADMISSIBLE", False
 
-    seal_input = f"HOSHI|SUB={state.get('active_subspace', 'REFLECTIVE')}|C={coherence:.4f}|D={d_t:.4f}|SIG={sig}|TXT={payload_text[:240]}"
-    sigillum = compute_sigillum_sha256(seal_input)
-
+    seal_in = f"HOSHI|SUB={state.get('active_subspace', 'REFLECTIVE')}|C={c:.4f}|D={d_t:.4f}|SIG={sig}|TXT={payload_text[:240]}"
     return {
-        "sig": sig,
-        "status": status,
-        "halted": halted,
-        "coherence": round(coherence, 4),
-        "darkness_dt": d_t,
-        "breaker_limit": DARKNESS_BREAKER_MAX,
-        "sigillum_sha256": sigillum,
+        "sig": sig, "status": status, "halted": halted, "merkstave_faults": faults,
+        "coherence": round(c, 4), "darkness_dt": d_t, "breaker_limit": DARKNESS_BREAKER_MAX,
+        "harmonia_locked": (c >= HARMONIA_LOCK_MIN and not halted),
+        "sigillum_sha256": compute_sigillum_sha256(seal_in),
     }
 
-
-def build_almanac_capsule(
-    seed: Dict[str, Any],
-    origin_node: str = "hoshi-local-node",
-    parent_sha256: str = "",
-) -> Dict[str, Any]:
-    """Packages a verified Farmer's Almanac seed into a tamper-evident federation capsule (Ingwaz ᛜ)."""
-    payload = {
-        "framework_id": str(seed.get("framework_id", "")).upper().strip(),
-        "name": str(seed.get("name", "")).strip(),
-        "bed": str(seed.get("bed", "CORE")).upper().strip(),
-        "almanac_shelfmark": str(seed.get("almanac_shelfmark", "")).strip(),
-        "status": str(seed.get("status", "seed")).lower().strip(),
-        "one_line_invariant": str(seed.get("one_line_invariant", "")).strip(),
-        "return_phrase": str(seed.get("return_phrase", "")).strip(),
-    }
-    canonical_str = "|".join(f"{k}={payload[k]}" for k in sorted(payload.keys()))
-    sigillum = compute_sigillum_sha256(canonical_str)
-    rune_sig = str(seed.get("rune_sig") or "ᛢ → ᛥ → ᛪ").strip()
-
-    return {
-        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
-        "origin_node": origin_node,
-        "exported_at": datetime.now(timezone.utc).isoformat(),
-        "rune_sig": rune_sig,
-        "parent_sigillum_sha256": parent_sha256 or None,
-        "payload": payload,
-        "sigillum_sha256": sigillum,
-    }
-
+def build_almanac_capsule(seed: Dict[str, Any], origin_node: str = "hoshi-local-node", parent_sha256: str = "") -> Dict[str, Any]:
+    payload = {k: str(seed.get(k, "CORE" if k == "bed" else "seed" if k == "status" else "")).strip()
+               for k in ("framework_id", "name", "bed", "almanac_shelfmark", "status", "one_line_invariant", "return_phrase")}
+    payload["framework_id"], payload["bed"], payload["status"] = payload["framework_id"].upper(), payload["bed"].upper(), payload["status"].lower()
+    canonical = "|".join(f"{k}={payload[k]}" for k in sorted(payload))
+    return {"schema": "LUMEN_ALMANAC_CAPSULE_V1", "origin_node": origin_node, "exported_at": datetime.now(timezone.utc).isoformat(),
+            "rune_sig": str(seed.get("rune_sig") or "ᛢ → ᛥ → ᛪ").strip(), "parent_sigillum_sha256": parent_sha256 or None,
+            "payload": payload, "sigillum_sha256": compute_sigillum_sha256(canonical)}
 
 def verify_almanac_capsule(capsule: Dict[str, Any]) -> Dict[str, Any]:
-    """Customs gate (Algiz ᛉ + Speculum ᛥ + Sigillum ᛪ) verifying incoming federation capsules."""
     if capsule.get("schema") != "LUMEN_ALMANAC_CAPSULE_V1" or not isinstance(capsule.get("payload"), dict):
         return {"admissible": False, "reason": "INVALID_CAPSULE_SCHEMA", "gate_sig": "ᚦ → ᚾ → ᛉ"}
-
-    payload = capsule["payload"]
-    required = ("framework_id", "name", "bed", "one_line_invariant")
-    if any(not str(payload.get(k, "")).strip() for k in required):
+    p = capsule["payload"]
+    if any(not str(p.get(k, "")).strip() for k in ("framework_id", "name", "bed", "one_line_invariant")):
         return {"admissible": False, "reason": "MISSING_REQUIRED_FIELDS", "gate_sig": "ᚦ → ᚾ → ᛉ"}
-
-    ordered_keys = sorted(
-        ["framework_id", "name", "bed", "almanac_shelfmark", "status", "one_line_invariant", "return_phrase"]
-    )
-    canonical_str = "|".join(f"{k}={str(payload.get(k, '')).strip()}" for k in ordered_keys)
-    recomputed_sha = compute_sigillum_sha256(canonical_str)
-    claimed_sha = str(capsule.get("sigillum_sha256", "")).strip()
-
-    if recomputed_sha != claimed_sha:
-        return {
-            "admissible": False,
-            "reason": "TAMPER_DETECTED_SHA256_MISMATCH",
-            "expected_sha256": recomputed_sha,
-            "claimed_sha256": claimed_sha,
-            "gate_sig": "ᛰ → ᚺ → ᛁ",
-        }
-
-    incoming_sig = str(capsule.get("rune_sig", "")).strip()
-    if "ᛰ" in incoming_sig or "ᛉ" in incoming_sig:
-        return {
-            "admissible": False,
-            "reason": "UPSTREAM_BREAKER_HALT_PRESENT",
-            "gate_sig": "ᛰ → ᚺ → ᛁ",
-        }
-
-    return {
-        "admissible": True,
-        "reason": "VERIFIED_SIGILLUM_MATCH",
-        "sigillum_sha256": recomputed_sha,
-        "gate_sig": "ᛡ → ᛥ → ᛪ",
-    }
+    keys = sorted(["framework_id", "name", "bed", "almanac_shelfmark", "status", "one_line_invariant", "return_phrase"])
+    expected = compute_sigillum_sha256("|".join(f"{k}={str(p.get(k, '')).strip()}" for k in keys))
+    claimed = str(capsule.get("sigillum_sha256", "")).strip()
+    if expected != claimed:
+        return {"admissible": False, "reason": "TAMPER_DETECTED_SHA256_MISMATCH", "expected_sha256": expected, "claimed_sha256": claimed, "gate_sig": "ᛰ → ᚺ → ᛁ"}
+    tokens, violations = parse_signed_stave(str(capsule.get("rune_sig", "")))
+    if violations or any(t["polarity"] == -1 or t["glyph"] in ("ᛰ", "ᛉ") for t in tokens):
+        return {"admissible": False, "reason": "MERKSTAVE_OR_BREAKER_HALT_PRESENT", "invariant_violations": violations, "gate_sig": "ᛰ → ᚺ → ᛁ"}
+    return {"admissible": True, "reason": "VERIFIED_SIGILLUM_MATCH", "sigillum_sha256": expected, "gate_sig": "ᛡ → ᛥ → ᛪ"}
