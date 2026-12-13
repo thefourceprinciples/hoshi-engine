@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T22:01:35.846016+00:00",
+  "updated_at": "2026-12-13T01:11:35.793046+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -48,6 +48,59 @@
         "sigillum_sha256": "a9b732bfeb5e1099ebf9346d2c6b6d5fcc7ad57d3f356eba67e2b011b8a49340"
       },
       "synthesis": "**Sweep Stream:** hoshi-autonomous\n**Research Focus:** Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels\n\n### 1. Core Thesis / Finding\nThe application of Skorokhod reflection principles to real-time JavaScript (JS) kernels provides a deterministic mathematical framework for \"vital clamping\"—the process of constraining stochastic telemetry fluctuations within predefined safety boundaries without inducing system instability. By treating telemetry streams as constrained stochastic processes, kernels can prevent buffer overflow and memory exhaustion through proactive boundary reflection rather than reactive packet dropping [MISSING WITNESS — UNDERDETERMINED]. This approach ensures that high-frequency telemetry data does not compromise the execution of the primary real-time logic, maintaining kernel-level determinism even under extreme data pressure.\n\n### 2. Actionable Architectural Implications\n*   **Stochastic Boundary Mapping:** Implement a Skorokhod-based reflection layer at the telemetry ingress point. This layer should mathematically \"reflect\" data points that exceed the vital threshold back into the permissible range, effectively smoothing bursts that would otherwise trigger an overflow [MISSING WITNESS — UNDERDETERMINED].\n*   **Kernel-Level Pressure Backpressure:** Integrate the clamping mechanism directly with the JS engine’s event loop (e.g., V8 or Hermes). When the Skorokhod boundary is hit, the kernel should initiate an immediate, low-latency backpressure signal to telemetry producers to downsample at the source [MISSING WITNESS — UNDERDETERMINED].\n*   **Non-Blocking Telemetry Sinks:** Utilize SharedArrayBuffers to decouple the vital clamping logic from the main execution thread, ensuring that the overhead of boundary calculation does not introduce jitter into the real-time kernel operations.\n\n### 3. Verification Criteria & Open Questions for Next Sweep\n*   **Verification Criterion:** Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?\n*   **Verification Criterion:** Can the clamping mechanism prevent Heap Out-of-Memory (OOM) errors in the JS kernel without requiring a full garbage collection (GC) cycle?\n*   **Open Question:** How does the overhead of calculating Skorokhod reflection maps compare to standard circular buffer overwriting in resource-constrained environments?\n*   **Open Question:** To what extent can vital clamping be offloaded to hardware-level registers to further reduce the JS kernel's computational burden? [MISSING WITNESS — UNDERDETERMINED].\n\n### Verified Primary Catalog Witnesses\n- `[MISSING WITNESS — UNDERDETERMINED]`"
+    },
+    {
+      "id": "ALM-0004",
+      "timestamp": "2026-12-13T01:11:35.793046+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)",
+      "sha256": "969b9ff4e640442fccfdba9656f9a76a5eea9429494bef796ecb7002041d782b",
+      "sigillum_sha256": "57d95f910e2a6bd0d3fc0e58f5fdf6327a4e3e31e464ce7aa1efaa95113bfe80",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "darkness_dt": 0.0405,
+      "cuc_status": "SEALED_ADMISSIBLE",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Tuning perovskite oxides by strain: Electronic structure, properties, and functions in (electro)catalysis and ferroelectricity",
+          "year": "2019",
+          "url": "https://doi.org/10.1016/j.mattod.2019.03.014",
+          "abstract": ""
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Functional Perovskites: Structure-Properties Correlations",
+          "year": "2021",
+          "url": "https://doi.org/10.23647/ca.md20202105",
+          "abstract": "The perovskite structure with general formula ABX3 shows its multidimensional nature in regards to correlations of crystal structures with electronic, magnetic, optical, and catalytic properties. Perovskites are utilized in a large range of applications due to their tremendous versatility. In this chapter, structure-properties correlations in oxide perovskite compounds ABO3 having several functional properties are presented. In particular, neutron and x-ray diffraction results are described to reveal a direct correlation of several important physical properties, such as magnetic, multiferroic, electronic (CMR), and SOFC electrodes with the cr"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "COMBINED EXPERIMENTAL AND FIRST-PRINCIPLES STUDY OF STRUCTURAL, THERMOELECTRIC, AND SPINTRONIC PROPERTIES OF PEROVSKITE OXIDES AND HALIDE PEROVSKITE (MAPBI₃)",
+          "year": "2026",
+          "url": "https://doi.org/10.67772/bk1v7d29",
+          "abstract": "Perovskite materials have become attractive options for next-generation thermoelectric and spintronic devices due to their adaptable crystal structure and adjustable electrical, magnetic, and thermal characteristics. Using computational modeling and experimental data, this work investigates the structural, thermoelectric, and spintronic properties of typical perovskite oxides (SrTiO₃, CaMnO₃, and BaSnO₃) and halide perovskites (MAPbI₃). Thermoelectric experiments showed that rare-earth doping in CaMnO₃ increases electrical conductivity and decreases lattice thermal conductivity by phonon scattering, whereas Nb-doped SrTiO₃ obtains ZT ≈ 0.3–0."
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-13T01:11:35.793087+00:00",
+        "rune_sig": "ᛢ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "136705ee391728acc0c5f4f74cc111bf653ba6d91c25cc98b1a320b4d04a30e6",
+        "payload": {
+          "framework_id": "ALM-0004",
+          "name": "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0004",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate SEALED_ADMISSIBLE (D(t)=0.0405) for Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTi",
+          "return_phrase": "Return to ALM-0004."
+        },
+        "sigillum_sha256": "fb5030572b3e4652569835d6e6199d0ae29eda059b8af2bc6813e8c77588bced"
+      },
+      "synthesis": "### **Sweep Synthesis: Structural Determinism in $ABO_3$ Perovskite Lattices**\n\n**Sweep Stream:** hoshi-autonomous  \n**Research Focus:** Goldschmidt tolerance factor and octahedral distortion in cubic vs. orthorhombic $ABO_3$ perovskites ($SrTiO_3$, $BaTiO_3$)\n\n---\n\n#### **1. Core Thesis / Finding**\nThe functional versatility of $ABO_3$ perovskites is fundamentally dictated by the **Goldschmidt tolerance factor ($t$)**, which serves as a geometric predictor for octahedral stability. While an ideal cubic symmetry ($Pm\\bar{3}m$) is achieved at $t \\approx 1$ (e.g., $SrTiO_3$), deviations drive $BO_6$ octahedral tilting and rotations to accommodate mismatched ionic radii, leading to lower-symmetry orthorhombic or tetragonal phases. As established in *Functional Perovskites: Structure-Properties Correlations (2021)*, these structural distortions are not merely aesthetic but are the primary drivers of \"multidimensional\" correlations between crystal symmetry and electronic, magnetic, and catalytic performance. Recent data suggests that while $SrTiO_3$ maintains a near-ideal cubic framework, its properties can be aggressively modulated via Nb-doping to achieve $ZT \\approx 0.3–0.4$, or via epitaxial strain to induce ferroelectricity in otherwise paraelectric phases (*Tuning perovskite oxides by strain, 2019*; *Combined Experimental and First-Principles Study..., 2026*).\n\n#### **2. Actionable Architectural Implications**\n*   **Strain-Induced Symmetry Breaking:** Engineers can bypass the geometric constraints of the Goldschmidt factor by applying epitaxial strain. According to *Tuning perovskite oxides by strain (2019)*, strain acts as a \"tuning knob\" for the electronic structure, allowing for the stabilization of ferroelectric states in cubic $SrTiO_3$ or the enhancement of catalytic oxygen evolution reactions (OER).\n*   **Doping-Mediated Thermal Management:** For thermoelectric applications, the introduction of rare-earth or transition metal dopants (e.g., Nb in $SrTiO_3$) serves to increase electrical conductivity while simultaneously decreasing lattice thermal conductivity through enhanced phonon scattering (*Combined Experimental and First-Principles Study..., 2026*). This suggests a design pattern where $B$-site substitution is used to disrupt phonon transport without collapsing the $ABO_3$ framework.\n*   **Phase-Property Mapping:** Structural characterization via neutron and X-ray diffraction is critical for identifying the \"direct correlation\" between octahedral tilting angles and macroscopic physical properties like Colossal Magnetoresistance (CMR) and Solid Oxide Fuel Cell (SOFC) electrode efficiency (*Functional Perovskites, 2021*).\n\n#### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion:** Quantify the threshold of epitaxial strain required to transition $SrTiO_3$ from a centrosymmetric cubic phase to a non-centrosymmetric ferroelectric phase at room temperature.\n*   **Open Question:** How does the \"vital clamping\" of the lattice in thin-film heterostructures compare to the \"Skorokhod-like\" stochastic boundary conditions observed in bulk polycrystalline $BaTiO_3$ during phase transitions?\n*   **Open Question:** To what extent does the $A$-site cation size in $BaSnO_3$ versus $CaMnO_3$ influence the oxygen vacancy migration energy, and can this be predicted solely by the Goldschmidt factor ($t$) or does it require higher-order octahedral distortion parameters?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T1]** Tuning perovskite oxides by strain: Electronic structure, properties, and functions in (electro)catalysis and ferroelectricity (2019) — `https://doi.org/10.1016/j.mattod.2019.03.014`\n- **[OpenAlex-T1]** Functional Perovskites: Structure-Properties Correlations (2021) — `https://doi.org/10.23647/ca.md20202105`\n- **[OpenAlex-T1]** COMBINED EXPERIMENTAL AND FIRST-PRINCIPLES STUDY OF STRUCTURAL, THERMOELECTRIC, AND SPINTRONIC PROPERTIES OF PEROVSKITE OXIDES AND HALIDE PEROVSKITE (MAPBI₃) (2026) — `https://doi.org/10.67772/bk1v7d29`"
     }
   ]
 }

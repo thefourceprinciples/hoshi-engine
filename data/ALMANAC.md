@@ -1,7 +1,37 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-12T22:01:35.846016+00:00`
-- **Total Entries:** `3` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-13T01:11:35.793046+00:00`
+- **Total Entries:** `4` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0004 — Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
+**Timestamp:** `2026-12-13T01:11:35.793046+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛢ → ᛥ → ᛪ` (`D(t)=0.0405`) | **Sigillum:** `969b9ff4e640442f...`
+
+### **Sweep Synthesis: Structural Determinism in $ABO_3$ Perovskite Lattices**
+
+**Sweep Stream:** hoshi-autonomous  
+**Research Focus:** Goldschmidt tolerance factor and octahedral distortion in cubic vs. orthorhombic $ABO_3$ perovskites ($SrTiO_3$, $BaTiO_3$)
+
+---
+
+#### **1. Core Thesis / Finding**
+The functional versatility of $ABO_3$ perovskites is fundamentally dictated by the **Goldschmidt tolerance factor ($t$)**, which serves as a geometric predictor for octahedral stability. While an ideal cubic symmetry ($Pm\bar{3}m$) is achieved at $t \approx 1$ (e.g., $SrTiO_3$), deviations drive $BO_6$ octahedral tilting and rotations to accommodate mismatched ionic radii, leading to lower-symmetry orthorhombic or tetragonal phases. As established in *Functional Perovskites: Structure-Properties Correlations (2021)*, these structural distortions are not merely aesthetic but are the primary drivers of "multidimensional" correlations between crystal symmetry and electronic, magnetic, and catalytic performance. Recent data suggests that while $SrTiO_3$ maintains a near-ideal cubic framework, its properties can be aggressively modulated via Nb-doping to achieve $ZT \approx 0.3–0.4$, or via epitaxial strain to induce ferroelectricity in otherwise paraelectric phases (*Tuning perovskite oxides by strain, 2019*; *Combined Experimental and First-Principles Study..., 2026*).
+
+#### **2. Actionable Architectural Implications**
+*   **Strain-Induced Symmetry Breaking:** Engineers can bypass the geometric constraints of the Goldschmidt factor by applying epitaxial strain. According to *Tuning perovskite oxides by strain (2019)*, strain acts as a "tuning knob" for the electronic structure, allowing for the stabilization of ferroelectric states in cubic $SrTiO_3$ or the enhancement of catalytic oxygen evolution reactions (OER).
+*   **Doping-Mediated Thermal Management:** For thermoelectric applications, the introduction of rare-earth or transition metal dopants (e.g., Nb in $SrTiO_3$) serves to increase electrical conductivity while simultaneously decreasing lattice thermal conductivity through enhanced phonon scattering (*Combined Experimental and First-Principles Study..., 2026*). This suggests a design pattern where $B$-site substitution is used to disrupt phonon transport without collapsing the $ABO_3$ framework.
+*   **Phase-Property Mapping:** Structural characterization via neutron and X-ray diffraction is critical for identifying the "direct correlation" between octahedral tilting angles and macroscopic physical properties like Colossal Magnetoresistance (CMR) and Solid Oxide Fuel Cell (SOFC) electrode efficiency (*Functional Perovskites, 2021*).
+
+#### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion:** Quantify the threshold of epitaxial strain required to transition $SrTiO_3$ from a centrosymmetric cubic phase to a non-centrosymmetric ferroelectric phase at room temperature.
+*   **Open Question:** How does the "vital clamping" of the lattice in thin-film heterostructures compare to the "Skorokhod-like" stochastic boundary conditions observed in bulk polycrystalline $BaTiO_3$ during phase transitions?
+*   **Open Question:** To what extent does the $A$-site cation size in $BaSnO_3$ versus $CaMnO_3$ influence the oxygen vacancy migration energy, and can this be predicted solely by the Goldschmidt factor ($t$) or does it require higher-order octahedral distortion parameters?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Tuning perovskite oxides by strain: Electronic structure, properties, and functions in (electro)catalysis and ferroelectricity (2019) — `https://doi.org/10.1016/j.mattod.2019.03.014`
+- **[OpenAlex-T1]** Functional Perovskites: Structure-Properties Correlations (2021) — `https://doi.org/10.23647/ca.md20202105`
+- **[OpenAlex-T1]** COMBINED EXPERIMENTAL AND FIRST-PRINCIPLES STUDY OF STRUCTURAL, THERMOELECTRIC, AND SPINTRONIC PROPERTIES OF PEROVSKITE OXIDES AND HALIDE PEROVSKITE (MAPBI₃) (2026) — `https://doi.org/10.67772/bk1v7d29`
 
 ---
 

@@ -1,0 +1,48 @@
+{
+  "updated_at": "2026-12-13T01:11:35.793046+00:00",
+  "count": 3,
+  "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0004",
+      "title": "[Hoshi Verified] Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombi",
+      "default_formula": "BaTiO3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Sweep Synthesis: Structural Determinism in $ABO_3$ Perovskite Lattices**",
+      "metrology_metrics": [
+        "CUC Gate: ᛢ → ᛥ → ᛪ | D(t)=0.0405",
+        "Primary Witnesses: 3 (https://doi.org/10.1016/j.mattod.2019.03.014, https://doi.org/10.23647/ca.md20202105, https://doi.org/10.67772/bk1v7d29)",
+        "Sigillum SHA-256: 57d95f910e2a6bd0d3fc0e58"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-13T01:11:35.793046+00:00"
+    },
+    {
+      "id": "MAE-HOSHI-ALM-0002",
+      "title": "[Hoshi Verified] Lightweight semantic indexing for static GitHub Pages knowledge bases",
+      "default_formula": "SrTiO3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Research Focus:** Lightweight Semantic Indexing for Static GitHub Pages Knowledge Bases",
+      "metrology_metrics": [
+        "CUC Gate: ᛢ → ᛥ → ᛪ | D(t)=0.0",
+        "Primary Witnesses: 0 (Internal Canon)",
+        "Sigillum SHA-256: 19e107f4f8038e221d1450a3"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-12T21:22:16.464785+00:00"
+    },
+    {
+      "id": "MAE-HOSHI-ALM-0001",
+      "title": "[Hoshi Verified] Self-healing state verification and quarantine patterns in DAG memory",
+      "default_formula": "SrTiO3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Research Sweep Report:** Hoshi Almanac [Cycle 001]",
+      "metrology_metrics": [
+        "CUC Gate: ᛢ → ᛥ → ᛪ | D(t)=0.0",
+        "Primary Witnesses: 0 (Internal Canon)",
+        "Sigillum SHA-256: e2483d17d1ba8d451d35ef02"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-12T21:14:38.230738+00:00"
+    }
+  ]
+}

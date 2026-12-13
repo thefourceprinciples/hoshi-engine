@@ -41,6 +41,20 @@
       "sha256": "19e107f4f8038e221d1450a320609871a7d70a519b81abf2f90e5d89c03a3a4f",
       "water_count": 1,
       "timestamp": "2026-12-12T21:22:16.464785+00:00"
+    },
+    {
+      "framework_id": "FR-204",
+      "origin_alm_id": "ALM-0004",
+      "name": "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskite",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-204",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: Structural Determinism in $ABO_3$ Perovskite Lattices**",
+      "return_phrase": "Return to FR-204 (ALM-0004).",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "sha256": "57d95f910e2a6bd0d3fc0e58f5fdf6327a4e3e31e464ce7aa1efaa95113bfe80",
+      "water_count": 1,
+      "timestamp": "2026-12-13T01:11:35.793046+00:00"
     }
   ]
 }
