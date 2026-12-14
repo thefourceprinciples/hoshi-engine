@@ -69,6 +69,20 @@
       "sha256": "5f5f406b23619e18e21104875daed2316320df162f3db79911dfe94f2eab39fb",
       "water_count": 1,
       "timestamp": "2026-12-13T13:30:26.993455+00:00"
+    },
+    {
+      "framework_id": "FR-206",
+      "origin_alm_id": "ALM-0006",
+      "name": "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-206",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: Hume-Rothery Phase Stability in FeCrNiCoCu HEAs**",
+      "return_phrase": "Return to FR-206 (ALM-0006).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "0640f7250eaa0fade506240bae7cb366c6c13f3e2012c7543cb83ed8aaea4889",
+      "water_count": 1,
+      "timestamp": "2026-12-14T06:27:54.922455+00:00"
     }
   ]
 }

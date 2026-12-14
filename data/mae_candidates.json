@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-13T13:30:26.993455+00:00",
-  "count": 3,
+  "updated_at": "2026-12-14T06:27:54.922455+00:00",
+  "count": 4,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0006",
+      "title": "[Hoshi Verified] Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in ",
+      "default_formula": "FeCrNiCoCu",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Sweep Synthesis: Hume-Rothery Phase Stability in FeCrNiCoCu HEAs**",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0476",
+        "Primary Witnesses: 4 (https://doi.org/10.1016/j.intermet.2019.04.001, https://doi.org/10.1007/s11837-015-1594-2, https://doi.org/10.1016/j.jnoncrysol.2003.11.065)",
+        "Sigillum SHA-256: 0640f7250eaa0fade506240b"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-14T06:27:54.922455+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0004",
       "title": "[Hoshi Verified] Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombi",

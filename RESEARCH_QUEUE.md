@@ -1,21 +1,21 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
-- `02` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `03` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
-- `04` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
-- `05` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
-- `06` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
-- `07` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
-- `08` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
-- `09` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
-- `10` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
-- `11` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
-- `12` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
-- `13` Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
-- `14` Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)
-- `15` Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization
+- `01` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
+- `02` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `03` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `04` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+- `05` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
+- `06` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
+- `07` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+- `08` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
+- `09` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
+- `10` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
+- `11` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
+- `12` Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
+- `13` Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)
+- `14` Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization
+- `15` Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
 - **[FORMING_FR] FR-201** (SPROUT) — Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-201` | `SHA256:9985e3be5b2c`
@@ -23,8 +23,10 @@
 - **[FORMING_FR] FR-203** (SPROUT) — Lightweight semantic indexing for static GitHub Pages knowledge bases | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-203` | `SHA256:19e107f4f803`
 - **[FORMING_FR] FR-204** (SPROUT) — Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskite | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-204` | `SHA256:57d95f910e2a`
 - **[FORMING_FR] FR-205** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-205` | `SHA256:5f5f406b2361`
+- **[FORMING_FR] FR-206** (SPROUT) — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-206` | `SHA256:0640f7250eaa`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0006: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0640f7250eaa
 [ALMANAC_SYNTHESIZED] ALM-0005: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:5f5f406b2361
 [ALMANAC_SYNTHESIZED] ALM-0004: Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3) | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:57d95f910e2a
 [ALMANAC_SYNTHESIZED] ALM-0003: Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels | HOSHI-AUTONOMOUS | 0_SOURCES | SHA256:9985e3be5b2c

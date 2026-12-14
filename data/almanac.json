@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:30:26.993455+00:00",
+  "updated_at": "2026-12-14T06:27:54.922455+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -168,6 +168,66 @@
         "sigillum_sha256": "02a8009f6f6227fea2e111d5644b18e9f1db157aa3ca654ce3df9a2a846f72c7"
       },
       "synthesis": "### **Sweep Report: hoshi-autonomous**\n**Research Focus:** Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE)\n**Status:** Synthesis Complete\n\n---\n\n### **1. Core Thesis / Finding**\nThe Dead Sea Scrolls (DSS) corpus functions as a high-fidelity \"temporal snapshot\" that invalidates the long-held scholarly assumption of a monolithic, uniform Hebrew biblical tradition. As established in *The Dead Sea Scrolls and the Origins of the Bible (1999)*, the manuscripts provide documentary evidence of **textual pluriformity**—a state where multiple valid versions of sacred texts coexisted simultaneously for over a millennium before the standardization of the Masoretic text. This discovery reframes the Second Temple period not as a precursor to a single orthodoxy, but as a volatile ecosystem of competing sectarian identities (Essenes, Pharisees, and early Jesus movements), as detailed in the *Encyclopedia of the Dead Sea Scrolls (2000)* and *Judaism in Late Antiquity (1995)*.\n\n### **2. Actionable Architectural Implications**\nThe transition from pluriformity to uniformity observed in the DSS provides a historical template for managing **Distributed Knowledge Convergence** in autonomous systems:\n\n*   **Pluriform State Management:** Systems should adopt the \"Qumran Model\" of data preservation, where divergent \"sectarian\" versions of a truth-claim are maintained in parallel (pluriformity) rather than forced into early consensus. This prevents the loss of \"pre-uniform\" metadata that occurs during premature canonicalization.\n*   **Cold-Storage \"Cave\" Redundancy:** The physical preservation of the scrolls (*Encyclopedia of the Dead Sea Scrolls, 2000*) suggests a \"quarantine-by-design\" architecture. Critical system state logs should be stored in high-latency, low-entropy environments (digital \"caves\") to survive \"standardization events\" or \"canonical purges\" that occur in active memory.\n*   **Detective-Mode Heuristics:** Following the methodology in *Jesus & the riddle of the Dead Sea Scrolls (1992)*, the Almanac’s research agents should apply \"pesher\" (interpretive) logic—treating historical data not just as static records, but as coded responses to contemporary system pressures. This allows for the detection of \"hidden\" narratives within fragmented telemetry.\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion:** Cross-reference the \"pluriformity\" of the DSS with the current Hoshi Almanac DAG memory patterns. Are we forcing uniformity on \"sectarian\" data nodes too early in the synthesis cycle?\n*   **Open Question (Detective):** What specific environmental or political \"standardization event\" triggered the transition from the pluriformity identified by Ulrich (1999) to the later uniformity? Can we identify a digital equivalent (e.g., a protocol hard-fork) in our current telemetry?\n*   **Next Sweep Focus:** Investigate the \"Copper Scroll\" (3Q15) as a potential map for decentralized asset recovery—can its inventory-tracking logic be applied to lost pointers in fragmented static GitHub Pages?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** The Dead Sea Scrolls in English (1962) — `https://openalex.org/W2141319533`\n- **[OpenAlex-T2]** Encyclopedia of the Dead Sea Scrolls (2000) — `https://doi.org/10.1093/acref/9780195084504.001.0001`\n- **[OpenAlex-T2]** The Dead Sea Scrolls and the Origins of the Bible (1999) — `https://doi.org/10.1163/9789004677135`\n- **[InternetArchive-T2]** Jesus & the riddle of the Dead Sea Scrolls : unlocking the secrets of His life story (1992-01-01) — `https://archive.org/details/jesusriddleofdea0000thie`\n- **[InternetArchive-T2]** Judaism in late antiquity (1995-01-01) — `https://archive.org/details/judaisminlateant0000unse`"
+    },
+    {
+      "id": "ALM-0006",
+      "timestamp": "2026-12-14T06:27:54.922455+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
+      "sha256": "1508042627a9fff16831def34ac0fcc0b52e1aefc7fe080bd7cd371fb3bd3214",
+      "sigillum_sha256": "0640f7250eaa0fade506240bae7cb366c6c13f3e2012c7543cb83ed8aaea4889",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0476,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "Atomic packing and size effect on the Hume-Rothery rule",
+          "year": "2019",
+          "url": "https://doi.org/10.1016/j.intermet.2019.04.001",
+          "abstract": ""
+        },
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys",
+          "year": "2015",
+          "url": "https://doi.org/10.1007/s11837-015-1594-2",
+          "abstract": ""
+        },
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "A test of Hume-Rothery rules for stable quasicrystals",
+          "year": "2004",
+          "url": "https://doi.org/10.1016/j.jnoncrysol.2003.11.065",
+          "abstract": ""
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "Hybridization Mechanism for Cohesion of Cd-based Quasicrystals",
+          "year": "2001-08-06",
+          "url": "https://archive.org/details/arxiv-cond-mat0012485",
+          "abstract": ""
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-14T06:27:54.922501+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "6504f310085295c74272f40e504aa8cf84ca95af0d78aaac37103a6ca18bbbd4",
+        "payload": {
+          "framework_id": "ALM-0006",
+          "name": "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0006",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0476) for Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (",
+          "return_phrase": "Return to ALM-0006."
+        },
+        "sigillum_sha256": "ff93072a32eecf90a14a7d2a9af074289de28f647e010ad0aff192b674cdfdb8"
+      },
+      "synthesis": "### **Sweep Synthesis: Hume-Rothery Phase Stability in FeCrNiCoCu HEAs**\n\n**Sweep Stream:** hoshi-autonomous\n**Research Focus:** Hume-Rothery atomic size mismatch ($\\delta$) and VEC phase stability boundaries in FCC vs. BCC high-entropy alloys (FeCrNiCoCu).\n\n---\n\n#### **1. Core Thesis / Finding**\nPhase stability in High-Entropy Alloys (HEAs) like FeCrNiCoCu is governed by a bifurcated Hume-Rothery extension: **Atomic Size Mismatch ($\\delta$)** acts as the primary gatekeeper for solid solution formation, while **Valence Electron Concentration (VEC)** serves as the deterministic switch for lattice symmetry. \n\nAccording to *Beyond Atomic Sizes and Hume-Rothery Rules (2015)*, the FeCrNiCoCu system achieves a stable single-phase FCC structure because its VEC ($\\approx 8.8$) exceeds the critical threshold of $\\geq 8.0$. Conversely, BCC stability is favored at VEC $< 6.87$. While traditional Hume-Rothery rules emphasize the 15% size difference limit, *Atomic packing and size effect on the Hume-Rothery rule (2019)* refines this for HEAs, suggesting that $\\delta$ must remain below $6.6\\%$ to prevent the precipitation of intermetallic phases, a condition the FeCrNiCoCu system satisfies due to the proximity of constituent atomic radii (Fe, Cr, Ni, Co, Cu).\n\n#### **2. Actionable Architectural Implications**\n*   **VEC-Driven Phase Engineering:** To transition the FeCrNiCoCu system from FCC to BCC (e.g., to increase yield strength), designers must lower the VEC by substituting high-VEC elements (Ni, Cu) with low-VEC refractory elements (V, Mo, W).\n*   **Hybridization Correction:** Stability predictions must account for $s,p-d$ hybridization. As noted in *Hybridization Mechanism for Cohesion (2001)*, electronic cohesion is not merely a function of electron count but of the specific orbital overlap that modifies the \"effective\" atomic radius, potentially shifting the $\\delta$ boundary in transition-metal HEAs.\n*   **Quasicrystalline Risk Assessment:** In systems where VEC and $\\delta$ fluctuate near boundary conditions, there is a risk of forming stable quasicrystals. *A test of Hume-Rothery rules for stable quasicrystals (2004)* indicates that specific $e/a$ ratios (electrons per atom) can trigger a pseudo-gap in the density of states, leading to brittle, non-periodic phases that compromise structural integrity.\n\n#### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion 1 (The $\\delta$-VEC Map):** Validate if the FeCrNiCoCu system maintains FCC stability under high-pressure deformation, or if local $\\delta$ fluctuations trigger a BCC transformation (Martensitic-like shift).\n*   **Verification Criterion 2 (The Cu-Segregation Variable):** Cu possesses a high VEC (11) but exhibits a positive enthalpy of mixing with other transition metals. Does the VEC rule hold if Cu segregates to grain boundaries, effectively lowering the matrix VEC?\n*   **Open Question:** How does the \"Entropy of Mixing\" ($\\Delta S_{mix}$) interact with the VEC boundary? Can high configurational entropy force a BCC phase in a high-VEC regime ($> 8.0$) that would otherwise be FCC?\n*   **Open Question:** To what extent does the $s,p-d$ hybridization identified in Cd-based systems (*2001*) apply to the 3d-transition metal core of FeCrNiCoCu, and does it necessitate a \"weighted\" $\\delta$ calculation?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** Atomic packing and size effect on the Hume-Rothery rule (2019) — `https://doi.org/10.1016/j.intermet.2019.04.001`\n- **[OpenAlex-T2]** Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys (2015) — `https://doi.org/10.1007/s11837-015-1594-2`\n- **[OpenAlex-T2]** A test of Hume-Rothery rules for stable quasicrystals (2004) — `https://doi.org/10.1016/j.jnoncrysol.2003.11.065`\n- **[InternetArchive-T2]** Hybridization Mechanism for Cohesion of Cd-based Quasicrystals (2001-08-06) — `https://archive.org/details/arxiv-cond-mat0012485`"
     }
   ]
 }

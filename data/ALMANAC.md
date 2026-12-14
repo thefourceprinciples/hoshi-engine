@@ -1,7 +1,41 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-13T13:30:26.993455+00:00`
-- **Total Entries:** `5` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-14T06:27:54.922455+00:00`
+- **Total Entries:** `6` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0006 — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
+**Timestamp:** `2026-12-14T06:27:54.922455+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0476`) | **Sigillum:** `1508042627a9fff1...`
+
+### **Sweep Synthesis: Hume-Rothery Phase Stability in FeCrNiCoCu HEAs**
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Hume-Rothery atomic size mismatch ($\delta$) and VEC phase stability boundaries in FCC vs. BCC high-entropy alloys (FeCrNiCoCu).
+
+---
+
+#### **1. Core Thesis / Finding**
+Phase stability in High-Entropy Alloys (HEAs) like FeCrNiCoCu is governed by a bifurcated Hume-Rothery extension: **Atomic Size Mismatch ($\delta$)** acts as the primary gatekeeper for solid solution formation, while **Valence Electron Concentration (VEC)** serves as the deterministic switch for lattice symmetry. 
+
+According to *Beyond Atomic Sizes and Hume-Rothery Rules (2015)*, the FeCrNiCoCu system achieves a stable single-phase FCC structure because its VEC ($\approx 8.8$) exceeds the critical threshold of $\geq 8.0$. Conversely, BCC stability is favored at VEC $< 6.87$. While traditional Hume-Rothery rules emphasize the 15% size difference limit, *Atomic packing and size effect on the Hume-Rothery rule (2019)* refines this for HEAs, suggesting that $\delta$ must remain below $6.6\%$ to prevent the precipitation of intermetallic phases, a condition the FeCrNiCoCu system satisfies due to the proximity of constituent atomic radii (Fe, Cr, Ni, Co, Cu).
+
+#### **2. Actionable Architectural Implications**
+*   **VEC-Driven Phase Engineering:** To transition the FeCrNiCoCu system from FCC to BCC (e.g., to increase yield strength), designers must lower the VEC by substituting high-VEC elements (Ni, Cu) with low-VEC refractory elements (V, Mo, W).
+*   **Hybridization Correction:** Stability predictions must account for $s,p-d$ hybridization. As noted in *Hybridization Mechanism for Cohesion (2001)*, electronic cohesion is not merely a function of electron count but of the specific orbital overlap that modifies the "effective" atomic radius, potentially shifting the $\delta$ boundary in transition-metal HEAs.
+*   **Quasicrystalline Risk Assessment:** In systems where VEC and $\delta$ fluctuate near boundary conditions, there is a risk of forming stable quasicrystals. *A test of Hume-Rothery rules for stable quasicrystals (2004)* indicates that specific $e/a$ ratios (electrons per atom) can trigger a pseudo-gap in the density of states, leading to brittle, non-periodic phases that compromise structural integrity.
+
+#### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1 (The $\delta$-VEC Map):** Validate if the FeCrNiCoCu system maintains FCC stability under high-pressure deformation, or if local $\delta$ fluctuations trigger a BCC transformation (Martensitic-like shift).
+*   **Verification Criterion 2 (The Cu-Segregation Variable):** Cu possesses a high VEC (11) but exhibits a positive enthalpy of mixing with other transition metals. Does the VEC rule hold if Cu segregates to grain boundaries, effectively lowering the matrix VEC?
+*   **Open Question:** How does the "Entropy of Mixing" ($\Delta S_{mix}$) interact with the VEC boundary? Can high configurational entropy force a BCC phase in a high-VEC regime ($> 8.0$) that would otherwise be FCC?
+*   **Open Question:** To what extent does the $s,p-d$ hybridization identified in Cd-based systems (*2001*) apply to the 3d-transition metal core of FeCrNiCoCu, and does it necessitate a "weighted" $\delta$ calculation?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Atomic packing and size effect on the Hume-Rothery rule (2019) — `https://doi.org/10.1016/j.intermet.2019.04.001`
+- **[OpenAlex-T2]** Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys (2015) — `https://doi.org/10.1007/s11837-015-1594-2`
+- **[OpenAlex-T2]** A test of Hume-Rothery rules for stable quasicrystals (2004) — `https://doi.org/10.1016/j.jnoncrysol.2003.11.065`
+- **[InternetArchive-T2]** Hybridization Mechanism for Cohesion of Cd-based Quasicrystals (2001-08-06) — `https://archive.org/details/arxiv-cond-mat0012485`
 
 ---
 
