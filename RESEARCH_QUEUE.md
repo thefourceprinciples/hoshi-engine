@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `02` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
-- `03` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `01` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `02` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `03` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
 - `04` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
 - `05` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
 - `06` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
@@ -24,8 +24,10 @@
 - **[FORMING_FR] FR-204** (SPROUT) — Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskite | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-204` | `SHA256:57d95f910e2a`
 - **[FORMING_FR] FR-205** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-205` | `SHA256:5f5f406b2361`
 - **[FORMING_FR] FR-206** (SPROUT) — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-206` | `SHA256:0640f7250eaa`
+- **[FORMING_FR] FR-207** (SPROUT) — How can we implement delta-indexing in a static environment to avoid full-graph re-serializatio | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-207` | `SHA256:af530a28cd4b`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0007: How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:af530a28cd4b
 [ALMANAC_SYNTHESIZED] ALM-0006: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0640f7250eaa
 [ALMANAC_SYNTHESIZED] ALM-0005: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:5f5f406b2361
 [ALMANAC_SYNTHESIZED] ALM-0004: Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3) | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:57d95f910e2a

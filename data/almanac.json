@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:27:54.922455+00:00",
+  "updated_at": "2026-12-15T05:10:30.891414+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -228,6 +228,73 @@
         "sigillum_sha256": "ff93072a32eecf90a14a7d2a9af074289de28f647e010ad0aff192b674cdfdb8"
       },
       "synthesis": "### **Sweep Synthesis: Hume-Rothery Phase Stability in FeCrNiCoCu HEAs**\n\n**Sweep Stream:** hoshi-autonomous\n**Research Focus:** Hume-Rothery atomic size mismatch ($\\delta$) and VEC phase stability boundaries in FCC vs. BCC high-entropy alloys (FeCrNiCoCu).\n\n---\n\n#### **1. Core Thesis / Finding**\nPhase stability in High-Entropy Alloys (HEAs) like FeCrNiCoCu is governed by a bifurcated Hume-Rothery extension: **Atomic Size Mismatch ($\\delta$)** acts as the primary gatekeeper for solid solution formation, while **Valence Electron Concentration (VEC)** serves as the deterministic switch for lattice symmetry. \n\nAccording to *Beyond Atomic Sizes and Hume-Rothery Rules (2015)*, the FeCrNiCoCu system achieves a stable single-phase FCC structure because its VEC ($\\approx 8.8$) exceeds the critical threshold of $\\geq 8.0$. Conversely, BCC stability is favored at VEC $< 6.87$. While traditional Hume-Rothery rules emphasize the 15% size difference limit, *Atomic packing and size effect on the Hume-Rothery rule (2019)* refines this for HEAs, suggesting that $\\delta$ must remain below $6.6\\%$ to prevent the precipitation of intermetallic phases, a condition the FeCrNiCoCu system satisfies due to the proximity of constituent atomic radii (Fe, Cr, Ni, Co, Cu).\n\n#### **2. Actionable Architectural Implications**\n*   **VEC-Driven Phase Engineering:** To transition the FeCrNiCoCu system from FCC to BCC (e.g., to increase yield strength), designers must lower the VEC by substituting high-VEC elements (Ni, Cu) with low-VEC refractory elements (V, Mo, W).\n*   **Hybridization Correction:** Stability predictions must account for $s,p-d$ hybridization. As noted in *Hybridization Mechanism for Cohesion (2001)*, electronic cohesion is not merely a function of electron count but of the specific orbital overlap that modifies the \"effective\" atomic radius, potentially shifting the $\\delta$ boundary in transition-metal HEAs.\n*   **Quasicrystalline Risk Assessment:** In systems where VEC and $\\delta$ fluctuate near boundary conditions, there is a risk of forming stable quasicrystals. *A test of Hume-Rothery rules for stable quasicrystals (2004)* indicates that specific $e/a$ ratios (electrons per atom) can trigger a pseudo-gap in the density of states, leading to brittle, non-periodic phases that compromise structural integrity.\n\n#### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion 1 (The $\\delta$-VEC Map):** Validate if the FeCrNiCoCu system maintains FCC stability under high-pressure deformation, or if local $\\delta$ fluctuations trigger a BCC transformation (Martensitic-like shift).\n*   **Verification Criterion 2 (The Cu-Segregation Variable):** Cu possesses a high VEC (11) but exhibits a positive enthalpy of mixing with other transition metals. Does the VEC rule hold if Cu segregates to grain boundaries, effectively lowering the matrix VEC?\n*   **Open Question:** How does the \"Entropy of Mixing\" ($\\Delta S_{mix}$) interact with the VEC boundary? Can high configurational entropy force a BCC phase in a high-VEC regime ($> 8.0$) that would otherwise be FCC?\n*   **Open Question:** To what extent does the $s,p-d$ hybridization identified in Cd-based systems (*2001*) apply to the 3d-transition metal core of FeCrNiCoCu, and does it necessitate a \"weighted\" $\\delta$ calculation?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** Atomic packing and size effect on the Hume-Rothery rule (2019) — `https://doi.org/10.1016/j.intermet.2019.04.001`\n- **[OpenAlex-T2]** Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys (2015) — `https://doi.org/10.1007/s11837-015-1594-2`\n- **[OpenAlex-T2]** A test of Hume-Rothery rules for stable quasicrystals (2004) — `https://doi.org/10.1016/j.jnoncrysol.2003.11.065`\n- **[InternetArchive-T2]** Hybridization Mechanism for Cohesion of Cd-based Quasicrystals (2001-08-06) — `https://archive.org/details/arxiv-cond-mat0012485`"
+    },
+    {
+      "id": "ALM-0007",
+      "timestamp": "2026-12-15T05:10:30.891414+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
+      "sha256": "927e8b136196ef790e050fc8f4d2b5d92c45f0afa8c0bf302fd55e3a821fcfcd",
+      "sigillum_sha256": "af530a28cd4b81b7917ad7a2c4e55cc50177b0656cdb4228879109d01c5d3366",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0409,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Chipmink: Efficient Delta Identification for Massive Object Graphs",
+          "year": "2025",
+          "url": "https://doi.org/10.14778/3785297.3785303",
+          "abstract": "Ranging from batch scripts to computational notebooks, modern data science tools rely on massive and evolving object graphs that represent structured data, models, plots, and more. Persisting these objects is critical, not only to enhance system robustness against unexpected failures but also to support continuous, non-linear data exploration via versioning. Existing object persistence mechanisms (e.g., Pickle, Dill) rely on complete snapshotting, often redundantly storing unchanged objects during execution and exploration, resulting in significant inefficiency in both time and storage. Unlike DBMSs, data science systems lack centralized buff"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Graph-of-Skills: Dependency-Aware Structural Retrieval for Massive Agent Skills",
+          "year": "2026",
+          "url": "https://doi.org/10.18653/2026.emnlp-main.2614",
+          "abstract": "As LLM agents act across personal applications, web browsers, and other interfaces, their reusable skill libraries can scale to thousands of skills. This scale introduces two challenges. First, loading the full library saturates the context window, driving up token costs, hallucination, and latency. Second, semantic retrieval surfaces topically relevant skills but can miss upstream and downstream prerequisite skills, creating a prerequisite gap that leaves the retrieved bundle insufficient for execution. We present Graph-of-Skills (GoS), an inference-time structural retrieval layer for large skill libraries. GoS constructs an executable skill"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Indaleko : the unified personal index",
+          "year": "2025",
+          "url": "https://doi.org/10.14288/1.0449905",
+          "abstract": "Personal information retrieval fails when systems ignore how human memory works. While existing platforms force keyword searches across isolated silos, humans naturally recall through episodic cues like when, where, and in what context information was encountered. This dissertation presents the Unified Personal Index (UPI), a memory-aligned architecture that bridges this fundamental gap. The Indaleko prototype demonstrates the UPI's feasibility on a 31-million file dataset spanning 160TB across eight storage platforms. By integrating temporal, spatial, and activity metadata into a unified graph database, Indaleko enables natural language quer"
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "CIA Reading Room cia-rdp86t00608r000300020004-4: WEEKLY SUMMARY",
+          "year": "1975-01-24",
+          "url": "https://archive.org/details/cia-readingroom-document-cia-rdp86t00608r000300020004-4",
+          "abstract": ""
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "EDA’s Disaster Economic Recovery and Resiliency Roles (IF12576, v2, January 22, 2024)",
+          "year": "2024-01-22",
+          "url": "https://archive.org/details/crs-if12576.2",
+          "abstract": ""
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-15T05:10:30.891457+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "1508042627a9fff16831def34ac0fcc0b52e1aefc7fe080bd7cd371fb3bd3214",
+        "payload": {
+          "framework_id": "ALM-0007",
+          "name": "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0007",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0409) for How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single",
+          "return_phrase": "Return to ALM-0007."
+        },
+        "sigillum_sha256": "5826287db6a0c98d8f0fd3fb64d602180f9f2a099b832002f622bf20158a100e"
+      },
+      "synthesis": "### **Sweep Report: Delta-Indexing for Static Graph Environments**\n**Stream:** hoshi-autonomous  \n**Research Focus:** Delta-indexing implementation to prevent full-graph re-serialization in static markdown environments.\n\n---\n\n### **1. Core Thesis / Finding**\nEfficient delta-indexing in static environments requires a transition from **monolithic snapshotting** to **fragmented, dependency-aware object graphs**. By adopting content-addressable storage and structural retrieval layers, systems can isolate changes to specific sub-graphs. The primary bottleneck in current static knowledge bases is not the indexing itself, but the \"redundant storage of unchanged objects\" during re-serialization (*Chipmink: Efficient Delta Identification for Massive Object Graphs, 2025*). To achieve $O(1)$ or $O(delta)$ update costs, the index must be decoupled into immutable fragments where the \"prerequisite gap\"—the relationship between a changed node and its upstream/downstream dependencies—is managed via an inference-time structural layer rather than a static global map (*Graph-of-Skills, 2026*).\n\n### **2. Actionable Architectural Implications**\n\n*   **Fragmented Serialization (The \"Chipmink\" Pattern):**\n    Abandon single-file `index.json` structures. Implement a \"delta identification\" mechanism that hashes individual markdown files and their metadata. Only serialize objects that have evolved since the last commit. This mirrors the transition from standard Python Pickle/Dill (full snapshots) to incremental persistence (*Chipmink, 2025*).\n\n*   **Dependency-Aware Structural Retrieval (GoS Layer):**\n    Instead of re-calculating the entire graph's connectivity on every change, implement a \"Graph-of-Skills\" (GoS) style retrieval layer. This layer treats markdown files as \"executable skills\" or nodes with explicit prerequisites. When a file changes, the system only re-validates the immediate \"upstream and downstream prerequisite skills\" to ensure the retrieved bundle remains executable/coherent without full-graph traversal (*Graph-of-Skills, 2026*).\n\n*   **Unified Metadata Integration (UPI Architecture):**\n    Adopt the Unified Personal Index (UPI) approach by integrating temporal and activity metadata into the index fragments. By treating the index as a \"memory-aligned architecture,\" the system can use temporal cues (e.g., \"files modified in the last 24 hours\") as a primary filter for delta-merging, reducing the computational overhead of scanning 100TB+ scale datasets (*Indaleko: the unified personal index, 2025*).\n\n*   **Resiliency via Redundancy (EDA/CIA Patterns):**\n    Incorporate \"Disaster Economic Recovery\" principles by maintaining a \"Weekly Summary\" or checkpoint of the graph state (*CIA Reading Room, 1975*; *EDA Disaster Recovery, 2024*). This allows the static environment to roll back to a known-good state if a delta-update fails, ensuring the knowledge base remains \"resilient\" despite the lack of a centralized database buffer.\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n\n*   **Verification Criteria:**\n    *   **Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\\Delta)$) or the total library size ($O(N)$)?\n    *   **Prerequisite Integrity:** Can the system retrieve a fully connected sub-graph (all links resolved) after a delta-update without a full-graph scan?\n    *   **Storage Overhead:** Does the fragmented approach significantly increase the \"token cost\" or metadata overhead compared to a monolithic index?\n\n*   **Open Questions for Next Sweep:**\n    *   How can we implement **Merkle-DAG verification** within a standard GitHub Actions runner to automate the \"Chipmink\" delta identification?\n    *   What are the limits of **HTTP/2 multiplexing** when loading thousands of small fragmented index files in a static browser environment?\n    *   Can **Skorokhod vital clamping** (from previous sweep) be applied to prevent \"telemetry overflow\" when the delta-index identifies an unusually large number of changes (e.g., a bulk rename)?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T1]** Chipmink: Efficient Delta Identification for Massive Object Graphs (2025) — `https://doi.org/10.14778/3785297.3785303`\n- **[OpenAlex-T1]** Graph-of-Skills: Dependency-Aware Structural Retrieval for Massive Agent Skills (2026) — `https://doi.org/10.18653/2026.emnlp-main.2614`\n- **[OpenAlex-T1]** Indaleko : the unified personal index (2025) — `https://doi.org/10.14288/1.0449905`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp86t00608r000300020004-4: WEEKLY SUMMARY (1975-01-24) — `https://archive.org/details/cia-readingroom-document-cia-rdp86t00608r000300020004-4`\n- **[InternetArchive-T2]** EDA’s Disaster Economic Recovery and Resiliency Roles (IF12576, v2, January 22, 2024) (2024-01-22) — `https://archive.org/details/crs-if12576.2`"
     }
   ]
 }

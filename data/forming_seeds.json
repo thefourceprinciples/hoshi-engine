@@ -83,6 +83,20 @@
       "sha256": "0640f7250eaa0fade506240bae7cb366c6c13f3e2012c7543cb83ed8aaea4889",
       "water_count": 1,
       "timestamp": "2026-12-14T06:27:54.922455+00:00"
+    },
+    {
+      "framework_id": "FR-207",
+      "origin_alm_id": "ALM-0007",
+      "name": "How can we implement delta-indexing in a static environment to avoid full-graph re-serializatio",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-207",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Report: Delta-Indexing for Static Graph Environments**",
+      "return_phrase": "Return to FR-207 (ALM-0007).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "af530a28cd4b81b7917ad7a2c4e55cc50177b0656cdb4228879109d01c5d3366",
+      "water_count": 1,
+      "timestamp": "2026-12-15T05:10:30.891414+00:00"
     }
   ]
 }
