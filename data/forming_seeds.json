@@ -97,6 +97,20 @@
       "sha256": "af530a28cd4b81b7917ad7a2c4e55cc50177b0656cdb4228879109d01c5d3366",
       "water_count": 1,
       "timestamp": "2026-12-15T05:10:30.891414+00:00"
+    },
+    {
+      "framework_id": "FR-208",
+      "origin_alm_id": "ALM-0008",
+      "name": "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary d",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-208",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: LLZO Phase Stability and Dendrite Mitigation**",
+      "return_phrase": "Return to FR-208 (ALM-0008).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "ff19c6329df443664f8ad66b351182743777ab83e4c5dfde30f4eb4b30e9cc06",
+      "water_count": 1,
+      "timestamp": "2026-12-16T03:44:56.267912+00:00"
     }
   ]
 }

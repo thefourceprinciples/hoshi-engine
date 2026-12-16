@@ -1,7 +1,41 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-15T05:10:30.891414+00:00`
-- **Total Entries:** `7` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-16T03:44:56.267912+00:00`
+- **Total Entries:** `8` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0008 — Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+**Timestamp:** `2026-12-16T03:44:56.267912+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0409`) | **Sigillum:** `42c4696cda983470...`
+
+### **Sweep Synthesis: LLZO Phase Stability and Dendrite Mitigation**
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Garnet-type $Li_7La_3Zr_2O_{12}$ (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary (GB) dendrite suppression
+
+---
+
+#### **1. Core Thesis / Finding**
+The efficacy of LLZO as a solid electrolyte is governed by a dual-constraint: the stabilization of the high-conductivity cubic phase via cation substitution and the mitigation of lithium dendrites, which are driven not merely by mechanical failure but by **internal electronic conductivity** and **grain-boundary (GB) morphology**. While the tetragonal-to-cubic transition is the prerequisite for ionic performance (*DTIC ADA567120, 2012*), dendrite formation is fundamentally linked to the electrolyte's ability to reduce $Li^+$ to $Li^0$ internally due to non-negligible electronic leakage (*High electronic conductivity as the origin of lithium dendrite formation... 2019*). Recent evidence suggests that dendrite suppression can be achieved through "glass-ceramic" architectures where amorphous phases fill intergranular voids, effectively decoupling high ionic transport from dendrite propagation paths (*Amorphous Phase Induced Lithium Dendrite Suppression... 2023*).
+
+#### **2. Actionable Architectural Implications**
+*   **Phase Stabilization via 24c-site Engineering:** To maintain the cubic symmetry required for high $Li^+$ mobility, architectural focus must remain on A-site (24c) cation substitution. This lowers the transition temperature, preventing the spontaneous reversion to the low-conductivity tetragonal phase during cell cooling (*DTIC ADA609099, 2012*).
+*   **Selective Grain Boundary Orientation:** Not all GBs are detrimental. The $\Sigma3(112)$ tilt GB configuration exhibits ionic conductivity comparable to the bulk (*Revealing Atomic-Scale Ionic Stability and Transport... 2021*). Manufacturing processes (e.g., field-assisted sintering) should target the proliferation of these specific low-energy boundaries to minimize intergranular resistance.
+*   **Amorphous Interphase Integration:** Moving away from purely crystalline sintered bodies toward glass-ceramic Ta-doped LLZO allows for the creation of an amorphous phase that acts as a physical and electronic barrier to dendrites at voids and cracks (*2023*).
+*   **Electronic Conductivity Thresholding:** Design parameters must prioritize lowering the bulk electronic conductivity below the threshold where internal Li plating occurs, rather than focusing solely on increasing mechanical hardness (*2019*).
+
+#### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion:** Measurement of the Critical Current Density (CCD) in glass-ceramic vs. purely crystalline LLZO to quantify the "void-filling" efficacy of the amorphous phase.
+*   **Verification Criterion:** Atomic-scale mapping of electronic conductivity specifically at $\Sigma3(112)$ tilt boundaries to ensure they do not act as local electronic sinks.
+*   **Open Question:** Does the introduction of amorphous phases significantly increase the interfacial resistance at the Li-metal/LLZO junction, and can this be mitigated via thin-film wetting layers (e.g., Au or Sn)?
+*   **Open Question:** How does the "Goldschmidt tolerance factor" logic (previously explored in $ABO_3$ perovskites) translate to the complex garnet structure of $Li_7La_3Zr_2O_{12}$ when predicting the stability of new dopants?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** High electronic conductivity as the origin of lithium dendrite formation within solid electrolytes (2019) — `https://doi.org/10.1038/s41560-018-0312-z`
+- **[OpenAlex-T1]** Revealing Atomic‐Scale Ionic Stability and Transport around Grain Boundaries of Garnet Li7La3Zr2O12 Solid Electrolyte (2021) — `https://doi.org/10.1002/aenm.202102151`
+- **[OpenAlex-T1]** Amorphous Phase Induced Lithium Dendrite Suppression in Glass-Ceramic Garnet-Type Solid Electrolytes (2023) — `https://doi.org/10.1021/acsami.3c01667`
+- **[InternetArchive-T2]** DTIC ADA567120: Origin Of The Structural Phase Transition In Li7La3Zr2O12 (2012-09-01) — `https://archive.org/details/DTIC_ADA567120`
+- **[InternetArchive-T2]** DTIC ADA609099: The Effect of 24c-site (A) Cation Substitution on the Tetragonal-Cubic Phase Transition in Li7-xLa3-xAxZr2O12 Garnet-Based Ceramic Electrolyte (2012-12-27) — `https://archive.org/details/DTIC_ADA609099`
 
 ---
 
