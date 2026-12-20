@@ -1,7 +1,45 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-20T14:34:02.334137+00:00`
-- **Total Entries:** `10` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-20T20:06:02.248208+00:00`
+- **Total Entries:** `11` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0011 — Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+**Timestamp:** `2026-12-20T20:06:02.248208+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0405`) | **Sigillum:** `eb4096e42db83df5...`
+
+### **Sweep Summary: Serialization Latency Scaling and Partitioned State Transitions**
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Serialization Latency ($O(\Delta)$ vs. $O(N)$)
+
+---
+
+### **1. Core Thesis / Finding**
+To achieve $O(\Delta)$ serialization latency—where update time scales only with the number of changed files rather than total library size—architectures must transition from **monolithic byte-stream serialization** to **disjoint sequence partitioning** and **epoch-based amortization**. Evidence suggests that $O(N)$ scaling is a byproduct of linear data abstractions; by treating the library as a parallelizable set of independent sub-sequences (Vesta, 1996) and batching state transitions into temporal windows (Obladi, 2018), the system can decouple commit latency from the total volume of stored data.
+
+### **2. Actionable Architectural Implications**
+
+*   **Disjoint Sequence Abstraction (Partitioning):**
+    Following the **Vesta parallel file system (1996)** model, the library should not be serialized as a single sequence of bytes. Instead, it should be partitioned into multiple disjoint sequences that can be accessed and written in parallel. This reduces the synchronization overhead and ensures that a change in one "sub-sequence" does not trigger a re-serialization of the entire graph, effectively isolating the cost to the modified partition.
+
+*   **Epoch-Based Amortization:**
+    As demonstrated by **Obladi: Oblivious Serializable Transactions in the Cloud (2018)**, executing updates within discrete "epochs" allows the system to delay commit decisions and amortize the bandwidth/serialization costs. This transforms the cost of individual file changes into a collective epoch update, which is critical for maintaining $O(\Delta)$ performance in environments requiring high consistency or privacy (oblivious access).
+
+*   **Sharded Storage Formats for Metadata Efficiency:**
+    To avoid the metadata bottlenecks inherent in traditional distributed filesystems, the architecture should adopt formats similar to **WebDataset (AIStore, 2019)**. By grouping files into shards and using standards-based storage formats, the system avoids the $O(N)$ "small file problem" during serialization, allowing the I/O layer to handle large-scale deep learning or knowledge-base workloads with linear efficiency relative to the data throughput, not the file count.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+
+*   **Verification Criterion 1 (Latency Scaling):** Conduct a "Delta-Stress Test": Increase the total library size ($N$) by 1000% while keeping the number of changed files ($\Delta$) constant. If serialization latency remains within a <5% variance, the system has successfully achieved $O(\Delta)$ scaling.
+*   **Verification Criterion 2 (Epoch Boundary Overhead):** Measure the "Epoch Tail Latency." Does the synchronization at the end of an Obladi-style epoch introduce a new $O(N)$ bottleneck when merging partitions?
+*   **Open Question:** How do we maintain $O(\Delta)$ serialization when a change in a single file triggers a cascade of semantic re-indexing across the entire DAG? (Cross-reference with *Lightweight semantic indexing* sweep).
+*   **Open Question:** Can the "Logical Partitioning" from Vesta be dynamically reconfigured in a static GitHub Pages environment without breaking the URI-to-content mapping?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Obladi: Oblivious Serializable Transactions in the Cloud (2018) — `https://doi.org/10.48550/arxiv.1809.10559`
+- **[OpenAlex-T1]** High Performance I/O For Large Scale Deep Learning (2019) — `https://doi.org/10.1109/bigdata47090.2019.9005703`
+- **[OpenAlex-T1]** The Vesta parallel file system (1996) — `https://doi.org/10.1145/233557.233558`
 
 ---
 

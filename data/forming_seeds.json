@@ -139,6 +139,20 @@
       "sha256": "4b7e2a9c1f8d3e6a0c5b9d2f4a7e1c8b3d6f0a2e5c9b1d4f7a8e3c6b0d2f5a9e",
       "water_count": 1,
       "timestamp": "2026-12-16T04:06:00.000000+00:00"
+    },
+    {
+      "framework_id": "FR-211",
+      "origin_alm_id": "ALM-0011",
+      "name": "Serialization Latency:** Does the update time scale linearly with the number of changed files (",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-211",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Summary: Serialization Latency Scaling and Partitioned State Transitions**",
+      "return_phrase": "Return to FR-211 (ALM-0011).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "237fcf4f8f7f6a610a3a6c8f3f09c4dcfe354e4caacf633a584a6a4b33c9f85e",
+      "water_count": 1,
+      "timestamp": "2026-12-20T20:06:02.248208+00:00"
     }
   ]
 }
