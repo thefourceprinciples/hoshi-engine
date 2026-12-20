@@ -153,6 +153,20 @@
       "sha256": "237fcf4f8f7f6a610a3a6c8f3f09c4dcfe354e4caacf633a584a6a4b33c9f85e",
       "water_count": 1,
       "timestamp": "2026-12-20T20:06:02.248208+00:00"
+    },
+    {
+      "framework_id": "FR-212",
+      "origin_alm_id": "ALM-0012",
+      "name": "Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-212",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: Interstitial Hydrogen Storage & Lattice Embrittlement**",
+      "return_phrase": "Return to FR-212 (ALM-0012).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "531a294fa32bb135c5a4c85bdb3376754812d778dd286ae333f0f5855e21821a",
+      "water_count": 1,
+      "timestamp": "2026-12-20T23:35:34.976539+00:00"
     }
   ]
 }

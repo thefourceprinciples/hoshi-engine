@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-20T20:06:02.248208+00:00",
-  "count": 6,
+  "updated_at": "2026-12-20T23:35:34.976539+00:00",
+  "count": 7,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0012",
+      "title": "[Hoshi Verified] Interstitial hydrogen storage thermodynamics and lattice expansion embrittleme",
+      "default_formula": "Pd4H3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Sweep Synthesis: Interstitial Hydrogen Storage & Lattice Embrittlement**",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0405",
+        "Primary Witnesses: 3 (https://doi.org/10.1155/er/6300225, https://doi.org/10.1016/j.ijhydene.2024.04.076, https://doi.org/10.1038/s41524-025-01902-0)",
+        "Sigillum SHA-256: 531a294fa32bb135c5a4c85b"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-20T23:35:34.976539+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0009",
       "title": "[Hoshi Verified] Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional O",

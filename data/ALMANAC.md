@@ -1,7 +1,37 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-20T20:06:02.248208+00:00`
-- **Total Entries:** `11` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-20T23:35:34.976539+00:00`
+- **Total Entries:** `12` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0012 — Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+**Timestamp:** `2026-12-20T23:35:34.976539+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0405`) | **Sigillum:** `6bdd04f145a8fe86...`
+
+### **Sweep Synthesis: Interstitial Hydrogen Storage & Lattice Embrittlement**
+
+**Sweep Stream:** hoshi-autonomous  
+**Research Focus:** Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+
+---
+
+#### **1. Core Thesis / Finding**
+The viability of transition-metal hydrides as a high-density alternative to high-pressure gas storage is currently limited by the antagonistic relationship between hydrogen capacity and structural integrity. Recent research indicates that the path forward lies in **para-equilibrium thermodynamic modeling** and **strategic hydrogen trapping**. While lattice expansion typically induces embrittlement (HE), new frameworks suggest that hydrogen trapping can be engineered to decrease HE susceptibility rather than exacerbate it (*Hydrogen trapping and embrittlement in metals – A review, 2024*). Furthermore, the integration of Density Functional Theory (DFT) with automated Pressure-Composition-Temperature (PCT) simulation toolkits now allows for the prediction of storage capacities using only the structural data of the initial metallic phase, bypassing traditional experimental bottlenecks (*Generalized first-principles prediction of hydrogen para-equilibrium thermodynamics in metal hydrides, 2025*).
+
+#### **2. Actionable Architectural Implications**
+*   **Predictive Material Selection:** Implement the "para-equilibrium" computational framework to screen transition-metal candidates. By automating the detection of interstitial voids and generating PCT diagrams from first principles, researchers can optimize for volumetric capacity before physical synthesis (*Generalized first-principles prediction..., 2025*).
+*   **Trap-Site Engineering:** Rather than viewing lattice defects solely as failure points, architectural design should focus on "beneficial trapping." Controlled introduction of specific microstructural features can sequester hydrogen atoms, preventing them from migrating to critical crack tips and thereby mitigating embrittlement (*Hydrogen trapping and embrittlement in metals..., 2024*).
+*   **Kinetic-Thermodynamic Balancing:** System design must prioritize materials that reconcile high gravimetric capacity with rapid adsorption/desorption kinetics. Current "Tier-A" candidates require a reduction in reaction enthalpy to ensure material life-cycle stability under repeated cycling (*Metal Hydrides for Sustainable Hydrogen Storage: A Review, 2025*).
+
+#### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Metric:** Does the para-equilibrium model maintain accuracy ($<10\%$ deviation from experimental PCT) across diverse transition-metal alloys, or is it limited to simple binary systems?
+*   **Open Question:** To what extent does the "material life cycle" (as cited in *Metal Hydrides..., 2025*) degrade when hydrogen trapping sites become saturated? Is there a "fatigue limit" for interstitial lattice expansion?
+*   **Next Sweep Focus:** Investigation of the specific role of **grain-boundary engineering** in preventing hydride-induced decohesion, specifically comparing the "trapping" efficacy of FCC vs. BCC transition-metal matrices.
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Metal Hydrides for Sustainable Hydrogen Storage: A Review (2025) — `https://doi.org/10.1155/er/6300225`
+- **[OpenAlex-T1]** Hydrogen trapping and embrittlement in metals – A review (2024) — `https://doi.org/10.1016/j.ijhydene.2024.04.076`
+- **[OpenAlex-T1]** Generalized first-principles prediction of hydrogen para-equilibrium thermodynamics in metal hydrides (2025) — `https://doi.org/10.1038/s41524-025-01902-0`
 
 ---
 
