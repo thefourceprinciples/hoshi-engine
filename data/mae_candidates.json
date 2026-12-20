@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-16T03:44:56.267912+00:00",
-  "count": 5,
+  "updated_at": "2026-12-20T14:34:02.334137+00:00",
+  "count": 6,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0009",
+      "title": "[Hoshi Verified] Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional O",
+      "default_formula": "C6B3N3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Canon Synthesis: Turnkey Metaphysical Geometry (`CIF-MG-001`)**",
+      "metrology_metrics": [
+        "CUC Gate: ᛢ → ᛥ → ᛪ | D(t)=0.0382",
+        "Primary Witnesses: 2 (canon/METAPHYSICAL_GEOMETRY.md, canon/MAE-GRAPHENE-001.md)",
+        "Sigillum SHA-256: 4b7e2a9c1f8d3e6a0c5b9d2f"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-16T04:06:00.000000+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0008",
       "title": "[Hoshi Verified] Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and",

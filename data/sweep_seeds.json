@@ -1,8 +1,8 @@
 {
   "queue": [
-    "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?",
     "Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\\Delta)$) or the total library size ($O(N)$)?",
     "Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides",
+    "Verification Criterion 1:** Can the STL monitor trigger a \"spark shed\" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?",
     "Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)",
     "Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal",
     "Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)",
@@ -28,7 +28,8 @@
     "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
     "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
     "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
-    "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression"
+    "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression",
+    "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?"
   ],
   "harvested_hashes": [
     "39e849e18199",

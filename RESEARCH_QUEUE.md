@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
-- `02` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
-- `03` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+- `01` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+- `02` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+- `03` Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
 - `04` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
 - `05` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
 - `06` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
@@ -26,8 +26,12 @@
 - **[FORMING_FR] FR-206** (SPROUT) — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-206` | `SHA256:0640f7250eaa`
 - **[FORMING_FR] FR-207** (SPROUT) — How can we implement delta-indexing in a static environment to avoid full-graph re-serializatio | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-207` | `SHA256:af530a28cd4b`
 - **[FORMING_FR] FR-208** (SPROUT) — Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary d | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-208` | `SHA256:ff19c6329df4`
+- **[FORMING_FR] FR-209** (SPROUT) — Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500 | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-209` | `SHA256:cbd62526572c`
+- **[FORMING_FR] FR-210** (SPROUT) — Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional Operator Map (CIF- | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-210` | `SHA256:4b7e2a9c1f8d`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0010: Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:cbd62526572c
+[ALMANAC_SYNTHESIZED] ALM-0009: Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional Operator Map (CIF-MG-001) | LUMEN-CANON | 2_SOURCES | SHA256:4b7e2a9c1f8d
 [ALMANAC_SYNTHESIZED] ALM-0008: Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:ff19c6329df4
 [ALMANAC_SYNTHESIZED] ALM-0007: How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:af530a28cd4b
 [ALMANAC_SYNTHESIZED] ALM-0006: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0640f7250eaa

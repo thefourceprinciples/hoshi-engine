@@ -111,6 +111,34 @@
       "sha256": "ff19c6329df443664f8ad66b351182743777ab83e4c5dfde30f4eb4b30e9cc06",
       "water_count": 1,
       "timestamp": "2026-12-16T03:44:56.267912+00:00"
+    },
+    {
+      "framework_id": "FR-209",
+      "origin_alm_id": "ALM-0010",
+      "name": "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-209",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Skorokhod Clamping & Telemetry Latency Under Burst Conditions**",
+      "return_phrase": "Return to FR-209 (ALM-0010).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "cbd62526572cb4e831b5f72894fcc3e0bfc91d89d87108cf5087eba28a1d81a7",
+      "water_count": 1,
+      "timestamp": "2026-12-20T14:34:02.334137+00:00"
+    },
+    {
+      "framework_id": "FR-210",
+      "origin_alm_id": "ALM-0009",
+      "name": "Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional Operator Map (CIF-",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-210",
+      "status": "sprout",
+      "one_line_invariant": "Canon Synthesis: Turnkey Metaphysical Geometry (`CIF-MG-001`)**",
+      "return_phrase": "Return to FR-210 (ALM-0009).",
+      "rune_sig": "ᛢ → ᛥ → ᛪ",
+      "sha256": "4b7e2a9c1f8d3e6a0c5b9d2f4a7e1c8b3d6f0a2e5c9b1d4f7a8e3c6b0d2f5a9e",
+      "water_count": 1,
+      "timestamp": "2026-12-16T04:06:00.000000+00:00"
     }
   ]
 }

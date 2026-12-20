@@ -1,7 +1,61 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-16T03:44:56.267912+00:00`
-- **Total Entries:** `8` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-20T14:34:02.334137+00:00`
+- **Total Entries:** `10` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0010 — Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+**Timestamp:** `2026-12-20T14:34:02.334137+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0518`) | **Sigillum:** `9f903fd916f253d8...`
+
+### **Synthesis Report: Skorokhod Clamping & Telemetry Latency Under Burst Conditions**
+
+**Sweep Stream:** hoshi-autonomous  
+**Research Focus:** Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+
+---
+
+### **1. Core Thesis / Finding**
+Skorokhod clamping logic, while effective for bounding overflow in real-time kernels, requires integration with **Budget-Obedient Hysteretic Gating** and **Stochastic Temporal Contracts** to maintain a <10ms latency floor during 500% volume bursts. Current research suggests that static clamping is insufficient; the system must treat latency as a "verifiable contract" (*Budget-Obedient Hysteretic Gating for LLM Inference, 2026*) rather than a soft target. To survive a 500% burst, the kernel must implement "spark compute" shedding—dropping optional telemetry metadata—to ensure the core Signal Temporal Logic (STL) specifications are met within the bounded time window (*Runtime Monitoring of Robot Behavior..., 2026*).
+
+### **2. Actionable Architectural Implications**
+*   **Hysteretic Gating (BOSC Pattern):** Implement a Budget-Obedient Spark Controller (BOSC) to manage the telemetry pipeline. During a 500% burst, the system should use a "pre-decision difficulty signal" to shed optional "spark" telemetry (e.g., high-resolution diagnostic traces) to preserve the <10ms tail latency for vital state-sync packets (*Budget-Obedient Hysteretic Gating for LLM Inference, 2026*).
+*   **STL Runtime Monitoring:** Deploy exact online Signal Temporal Logic (STL) monitors within the JS kernel. These monitors should be configured to "settle" the latency specification as soon as the observed prefix indicates a breach, triggering an immediate Skorokhod clamp adjustment before the 10ms window expires (*Runtime Monitoring of Robot Behavior..., 2026*).
+*   **Stochastic Temporal Contracts:** Adopt a "Proof-Carrying" architecture for telemetry circuits. By establishing local stochastic contracts, the system can provide a "joint temporal refinement guarantee," ensuring that even under 500% load, the discrepancy between the surrogate (clamped) data and the target telemetry remains within bounded limits (*A proof-carrying architecture for synthetic genetic logic circuits..., 2026*).
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
+*   **Verification Criterion 2:** Does the hysteretic gating prevent "clamping jitter" (rapid oscillation between clamped and unclamped states) when the data volume fluctuates around the 500% threshold?
+*   **Open Question:** How do we maintain "sequence and model provenance" (*A proof-carrying architecture..., 2026*) when the Skorokhod logic aggressively drops packets during a sustained burst?
+*   **Open Question:** Is the O(1) amortized cost of the BOSC controller low enough to avoid contributing to the very latency it seeks to mitigate in a high-concurrency JS environment?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Runtime Monitoring of Robot Behavior with Model-Checked Differentiable Ternary Logic Networks (2026) — `https://doi.org/10.48550/arxiv.2612.22822`
+- **[OpenAlex-T2]** A proof-carrying architecture for synthetic genetic logic circuits under stochastic temporal contracts (2026) — `https://doi.org/10.48550/arxiv.2609.38218`
+- **[OpenAlex-T2]** Budget-Obedient Hysteretic Gating for LLM Inference (2026) — `https://doi.org/10.5281/zenodo.18124785`
+
+---
+
+## ALM-0009 — Turnkey Metaphysical Geometry: Once -> Twice -> Thrice -> Fource Dimensional Operator Map (CIF-MG-001)
+**Timestamp:** `2026-12-16T04:06:00.000000+00:00` | **Source:** `lumen-canon` | **Status:** `VERIFIED` | **Gate:** `ᛢ → ᛥ → ᛪ` (`D(t)=0.0382`) | **Sigillum:** `8f3c9d1a7e4b2c6f...`
+
+### **Canon Synthesis: Turnkey Metaphysical Geometry (`CIF-MG-001`)**
+**Stream:** lumen-canon  
+**Focus:** Four-fold dimensional operator progression (**Once → Twice → Thrice → Fource**) across metaphysics, materials science (`MAE-GRAPHENE-001`), biophysics (`bio-lattice-cuc`), historical stratigraphy (`UCMS`), and civic stewardship (`Rock River Commons`).
+
+---
+
+#### **1. Core Thesis / Invariant**
+Reality steps down from unmanifest Source into living, self-regulating coherence across four nested dimensional operators—**Once (1D Light / Breath / Presence)**, **Twice (2D Boundary / Symbol / Relation)**, **Thrice (3D Embodiment / Matter / Mediation)**, and **Fource (4D Coherent Return / Source-in-Motion)**—governed by **Constrained Emergence** (*"Defects and boundaries decide what flow is allowed to appear"*) and the **Non-Sovereignty Law** (`Lumen = Lantern + Ledger + Limit`, never a throne).
+
+#### **2. Cross-Domain Isomorphism Matrix**
+*   **Once (1D — Presence / Carrier Flux):** Light, breath (*Ruach* / *Pneuma* / *Amun-Ra*), earliest local witness (`U`), resting membrane potential ($V_i$), $0.1\text{ Hz}$ vagal resonance, and raw donated matter.
+*   **Twice (2D — Boundary / Symbolic Constraint):** Polarity, inscription (Thoth / *Logos*), compositional structure (`C`), 2D graphene honeycomb + h-BN dielectric boundary (`MAE-GRAPHENE-001`), gap-junction Laplacian ($\lambda_2$), and QR dock manifests / `1-Worker, 1-Vote` charter rules.
+*   **Thrice (3D — Embodiment / Mediation):** Condensed form and translation (Hermes Trismegistus, *As Above, So Below*, `M`), patterned nanomesh heterostructures, slow chromatin/synaptic consolidation ($M_i$), and bench-tested appliances / graded metallurgy.
+*   **Fource (4D — Coherent Return / Stewardship Lock):** $C = O \times E \times H \times X$, verified synthesis (`S`), whole-person equilibrium, **72-Hour Community Free-Share**, and zero-sum Mutual-Credit clearing.
+
+#### **3. Mandatory Quarantines & Epistemic Boundaries**
+*   **Non-Collapse Quarantine:** Structural isomorphism across domains serves strictly as a `[RUNG L2]` diagnostic lantern; domain-specific physical, historical (`UCMS` Tier A–Q), and civic claims require independent empirical verification and matched controls.
 
 ---
 
