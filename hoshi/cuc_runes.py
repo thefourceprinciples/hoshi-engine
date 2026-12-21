@@ -107,7 +107,7 @@ def build_almanac_capsule(seed: Dict[str, Any], origin_node: str = "hoshi-local-
             "rune_sig": str(seed.get("rune_sig") or "ᛢ → ᛥ → ᛪ").strip(), "parent_sigillum_sha256": parent_sha256 or None,
             "payload": payload, "sigillum_sha256": compute_sigillum_sha256(canonical)}
 
-def verify_almanac_capsule(capsule: Dict[str, Any], trusted_public_keys: Optional[Dict[str, Any]] = None, *, require_signature: bool = True) -> Dict[str, Any]:
+def verify_almanac_capsule(capsule: Dict[str, Any], trusted_public_keys: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     if capsule.get("schema") != "LUMEN_ALMANAC_CAPSULE_V1" or not isinstance(capsule.get("payload"), dict):
         return {"admissible": False, "reason": "INVALID_CAPSULE_SCHEMA", "gate_sig": "ᚦ → ᚾ → ᛉ"}
     p = capsule["payload"]
@@ -121,7 +121,7 @@ def verify_almanac_capsule(capsule: Dict[str, Any], trusted_public_keys: Optiona
     tokens, violations = parse_signed_stave(str(capsule.get("rune_sig", "")))
     if violations or any(t["polarity"] == -1 or t["glyph"] in ("ᛰ", "ᛉ") for t in tokens):
         return {"admissible": False, "reason": "MERKSTAVE_OR_BREAKER_HALT_PRESENT", "invariant_violations": violations, "gate_sig": "ᛰ → ᚺ → ᛁ"}
-    authenticity = verify_capsule_signature(capsule, trusted_public_keys=trusted_public_keys or {}, required=require_signature)
+    authenticity = verify_capsule_signature(capsule, trusted_public_keys=trusted_public_keys or {})
     if not authenticity["verified"]:
         return {
             "admissible": False,
