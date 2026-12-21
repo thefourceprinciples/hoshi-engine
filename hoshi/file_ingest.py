@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import codecs
 import csv
 import hashlib
 import stat
@@ -16,6 +17,7 @@ MAX_COMPRESSION_RATIO = 1_000
 MAX_PREVIEW_CHARS = 100_000
 CHUNK_SIZE = 1024 * 1024
 SUPPORTED = {".zip", ".pdf", ".docx", ".txt", ".md", ".csv", ".json", ".xml"}
+STREAMED_FORMAT_LIMIT = 512 * 1024 * 1024
 
 
 class IngestError(ValueError):
@@ -42,72 +44,87 @@ def _append(preview: PreviewBuffer, value: Any) -> None:
         preview.length += len(piece)
 
 
-def _parse_text(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_text(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
     count = 0
-    decoder = __import__("codecs").getincrementaldecoder("utf-8")(errors="replace")
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
     with path.open("rb") as stream:
-        while True:
-            chunk = stream.read(CHUNK_SIZE)
-            if not chunk:
-                break
+        while chunk := stream.read(CHUNK_SIZE):
             count += len(chunk)
             _append(preview, decoder.decode(chunk))
     _append(preview, decoder.decode(b"", final=True))
-    return {"parser": "utf-8-stream", "bytes_read": count}
+    return {"parser": "utf-8-stream", "bytes_read": count, "status": "parsed"}
 
 
-def _parse_csv(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_csv(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
     rows = 0
-    with path.open("r", encoding="utf-8-sig", errors="replace", newline="") as stream:
-        for row in csv.reader(stream):
-            rows += 1
-            if rows > 2_000_000:
-                raise IngestError("CSV row limit exceeded (2,000,000).")
-            _append(preview, "\t".join(row) + "\n")
-    return {"parser": "csv", "rows": rows}
+    csv.field_size_limit(64 * 1024)
+    try:
+        with path.open("r", encoding="utf-8-sig", errors="replace", newline="") as stream:
+            for row in csv.reader(stream):
+                rows += 1
+                if rows > 2_000_000:
+                    raise IngestError("CSV row limit exceeded (2,000,000).")
+                if len(row) > 1_024:
+                    raise IngestError("CSV column limit exceeded (1,024).")
+                _append(preview, "\\t".join(row) + "\\n")
+    except IngestError:
+        raise
+    except csv.Error as exc:
+        raise IngestError("CSV is malformed or exceeds the field-size limit.") from exc
+    return {"parser": "csv", "rows": rows, "status": "parsed"}
 
 
-def _parse_json(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_json(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
+    if path.stat().st_size > STREAMED_FORMAT_LIMIT:
+        raise IngestError("JSON parsing is limited to 512 MiB per document.")
     try:
         import ijson
     except ImportError as exc:
         raise IngestError("JSON streaming support is not installed.") from exc
-    if path.stat().st_size > 512 * 1024 * 1024:\n        raise IngestError("JSON parsing is limited to 512 MiB per document.")\n    events = 0\n    with path.open("rb") as stream:
-        for prefix, event, value in ijson.parse(stream):
-            events += 1
-            if events > 5_000_000:
-                raise IngestError("JSON token limit exceeded (5,000,000).")
-            if event in {"string", "number", "boolean", "null"}:
-                _append(preview, f"{prefix}: {value}\n")
-    return {"parser": "ijson-stream", "tokens": events}
+    events = 0
+    try:
+        with path.open("rb") as stream:
+            for prefix, event, value in ijson.parse(stream):
+                events += 1
+                if events > 5_000_000:
+                    raise IngestError("JSON token limit exceeded (5,000,000).")
+                if event in {"string", "number", "boolean", "null"}:
+                    _append(preview, f"{prefix}: {value}\\n")
+    except IngestError:
+        raise
+    except Exception as exc:
+        raise IngestError("JSON is malformed or could not be parsed.") from exc
+    return {"parser": "ijson-stream", "tokens": events, "status": "parsed"}
 
 
-def _parse_xml(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_xml(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
+    if path.stat().st_size > STREAMED_FORMAT_LIMIT:
+        raise IngestError("XML parsing is limited to 512 MiB per document.")
     try:
         from defusedxml.ElementTree import iterparse
     except ImportError as exc:
         raise IngestError("Safe XML parsing support is not installed.") from exc
-    if path.stat().st_size > 512 * 1024 * 1024:\n        raise IngestError("XML parsing is limited to 512 MiB per document.")\n    elements = 0\n    try:
+    elements = 0
+    try:
         for _, element in iterparse(str(path), events=("end",)):
             elements += 1
             if elements > 5_000_000:
                 raise IngestError("XML element limit exceeded (5,000,000).")
             if element.text and element.text.strip():
-                _append(preview, element.text.strip() + "\n")
+                _append(preview, element.text.strip() + "\\n")
             element.clear()
     except IngestError:
         raise
     except Exception as exc:
         raise IngestError("XML is malformed or contains a prohibited construct.") from exc
-    return {"parser": "defusedxml-stream", "elements": elements}
+    return {"parser": "defusedxml-stream", "elements": elements, "status": "parsed"}
 
 
-def _parse_pdf(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_pdf(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
+    if path.stat().st_size > STREAMED_FORMAT_LIMIT:
+        raise IngestError("PDF parsing is limited to 512 MiB per document.")
     try:
         from pypdf import PdfReader
-    except ImportError as exc:
-        raise IngestError("PDF parsing support is not installed.") from exc
-    try:
         reader = PdfReader(str(path), strict=False)
         if reader.is_encrypted:
             raise IngestError("Encrypted PDFs are not accepted.")
@@ -116,64 +133,64 @@ def _parse_pdf(path: Path, preview: List[str]) -> Dict[str, Any]:
             pages += 1
             if pages > 100_000:
                 raise IngestError("PDF page limit exceeded (100,000).")
-            _append(preview, (page.extract_text() or "") + "\n")
-        return {"parser": "pypdf", "pages": pages}
+            _append(preview, (page.extract_text() or "") + "\\n")
+        return {"parser": "pypdf", "pages": pages, "status": "parsed"}
     except IngestError:
         raise
     except Exception as exc:
         raise IngestError("PDF could not be parsed.") from exc
 
 
-def _parse_docx(path: Path, preview: List[str]) -> Dict[str, Any]:
+def _parse_docx(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
+    if path.stat().st_size > STREAMED_FORMAT_LIMIT:
+        raise IngestError("DOCX parsing is limited to 512 MiB per document.")
     try:
         from docx import Document
-    except ImportError as exc:
-        raise IngestError("DOCX parsing support is not installed.") from exc
-    try:
         document = Document(str(path))
         paragraphs = 0
         for paragraph in document.paragraphs:
             paragraphs += 1
-            _append(preview, paragraph.text + "\n")
-        return {"parser": "python-docx", "paragraphs": paragraphs}
+            _append(preview, paragraph.text + "\\n")
+        tables = 0
+        for table in document.tables:
+            for row in table.rows:
+                tables += 1
+                _append(preview, "\\t".join(cell.text for cell in row.cells) + "\\n")
+        return {"parser": "python-docx", "paragraphs": paragraphs, "table_rows": tables, "status": "parsed"}
     except Exception as exc:
+        if isinstance(exc, IngestError):
+            raise
         raise IngestError("DOCX could not be parsed.") from exc
 
 
-def _parse_path(path: Path, filename: str, preview: List[str]) -> Dict[str, Any]:
+def _parse_path(path: Path, filename: str, preview: PreviewBuffer) -> Dict[str, Any]:
     suffix = Path(filename).suffix.lower()
     if suffix not in SUPPORTED:
         return {"parser": "unsupported", "status": "not_parsed"}
-    size = path.stat().st_size
-    if suffix in {".pdf", ".docx"} and size > 512 * 1024 * 1024:
-        raise IngestError("PDF and DOCX parsing is limited to 512 MiB per document.")
     if suffix in {".txt", ".md"}:
-        result = _parse_text(path, preview)
-    elif suffix == ".csv":
-        result = _parse_csv(path, preview)
-    elif suffix == ".json":
-        result = _parse_json(path, preview)
-    elif suffix == ".xml":
-        result = _parse_xml(path, preview)
-    elif suffix == ".pdf":
-        result = _parse_pdf(path, preview)
-    elif suffix == ".docx":
-        result = _parse_docx(path, preview)
-    else:
-        return {"parser": "zip-container", "status": "archive"}
-    result["status"] = "parsed"
-    return result
+        return _parse_text(path, preview)
+    if suffix == ".csv":
+        return _parse_csv(path, preview)
+    if suffix == ".json":
+        return _parse_json(path, preview)
+    if suffix == ".xml":
+        return _parse_xml(path, preview)
+    if suffix == ".pdf":
+        return _parse_pdf(path, preview)
+    if suffix == ".docx":
+        return _parse_docx(path, preview)
+    return {"parser": "zip-container", "status": "archive"}
 
 
 def _safe_member_path(root: Path, name: str) -> Path:
-    normalized = name.replace("\\", "/")
+    normalized = name.replace("\\\\", "/")
     candidate = PurePosixPath(normalized)
     if candidate.is_absolute() or not candidate.parts or any(part in {"", ".", ".."} for part in candidate.parts):
         raise IngestError("ZIP contains an unsafe path.")
     if ":" in candidate.parts[0]:
         raise IngestError("ZIP contains a drive-qualified path.")
     target = root.joinpath(*candidate.parts).resolve()
-    if root.resolve() not in target.parents and target != root.resolve():
+    if root.resolve() not in target.parents:
         raise IngestError("ZIP path escapes extraction directory.")
     return target
 
@@ -208,10 +225,7 @@ def _extract_zip(path: Path, workdir: Path) -> List[Path]:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 written = 0
                 with archive.open(info, "r") as source, target.open("xb") as destination:
-                    while True:
-                        chunk = source.read(CHUNK_SIZE)
-                        if not chunk:
-                            break
+                    while chunk := source.read(CHUNK_SIZE):
                         written += len(chunk)
                         if written > info.file_size or written > MAX_MEMBER_BYTES:
                             raise IngestError("ZIP member expanded beyond its declared size.")
@@ -227,12 +241,12 @@ def _extract_zip(path: Path, workdir: Path) -> List[Path]:
 
 
 def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX_UPLOAD_BYTES) -> Dict[str, Any]:
-    """Stream, hash, parse, and (for ZIP) safely extract one untrusted upload.
+    """Stream, hash, parse, and safely extract one untrusted upload.
 
-    The temporary source and extracted files are deleted before return. The
-    returned preview is bounded and is never an assertion of evidence quality.
+    Temporary source and extracted files are deleted before return. The
+    preview is bounded and does not assert evidence quality or authenticity.
     """
-    safe_name = Path(filename or "upload.bin").name.replace("\\", "_")
+    safe_name = Path(filename or "upload.bin").name.replace("\\\\", "_")
     suffix = Path(safe_name).suffix.lower()
     if suffix not in SUPPORTED:
         raise IngestError("Unsupported file type. Accepted: ZIP, PDF, DOCX, TXT, MD, CSV, JSON, XML.")
@@ -244,10 +258,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
         root = Path(temporary)
         upload = root / ("source" + suffix)
         with upload.open("xb") as destination:
-            while True:
-                chunk = source.read(CHUNK_SIZE)
-                if not chunk:
-                    break
+            while chunk := source.read(CHUNK_SIZE):
                 size += len(chunk)
                 if size > max_upload_bytes:
                     raise IngestError("Upload exceeds the 2 GiB file-size limit.")
@@ -260,15 +271,11 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
             extraction.mkdir()
             members = _extract_zip(upload, extraction)
             for member in members:
-                if preview.length >= MAX_PREVIEW_CHARS:\n                    break\n                relative = member.relative_to(extraction).as_posix()\n                before = preview.length
-                details = _parse_path(member, relative, preview)
-                file_results.append({
-                    "path": relative,
-                    "size_bytes": member.stat().st_size,
-                    **details,
-                })
-                if before >= MAX_PREVIEW_CHARS:
+                if preview.length >= MAX_PREVIEW_CHARS:
                     break
+                relative = member.relative_to(extraction).as_posix()
+                details = _parse_path(member, relative, preview)
+                file_results.append({"path": relative, "size_bytes": member.stat().st_size, **details})
             result_format = "zip"
         else:
             details = _parse_path(upload, safe_name, preview)
@@ -281,7 +288,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
         "size_bytes": size,
         "sha256": digest.hexdigest(),
         "files": file_results,
-        "preview": "".join(preview)[:MAX_PREVIEW_CHARS],
+        "preview": "".join(preview),
         "preview_truncated": preview.truncated,
         "trust_status": "UNTRUSTED_INPUT_PENDING_REVIEW",
         "persisted": False,
