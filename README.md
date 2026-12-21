@@ -78,7 +78,7 @@ AGPL-3.0 / MIT Dual-Track Open-Core Research Architecture — `thefourceprincipl
 
 Hoshi exposes `POST /api/files/parse` for raw-body uploads. Supply the original filename in the `X-Filename` header and send the file bytes as the request body (not a multipart form). The endpoint streams the upload, enforces a 2 GiB ceiling, computes SHA-256, and parses ZIP, PDF, DOCX, TXT, Markdown, CSV, JSON, and XML.
 
-ZIP extraction rejects traversal paths, symbolic links, encrypted entries, excessive entry counts, oversized members, and excessive expansion. Expanded archive data is capped at 4 GiB. PDF and DOCX parsing is capped at 512 MiB per document. The returned text preview is capped at 100,000 characters.
+ZIP extraction rejects traversal paths, symbolic links, encrypted entries, excessive entry counts, oversized members, and excessive expansion. Expanded archive data is capped at 4 GiB. PDF, DOCX, JSON, and XML parsing is capped at 512 MiB per document; individual ZIP members are capped at 1 GiB. The returned text preview is capped at 100,000 characters.
 
 Parsing is not evidence validation or archive promotion. Files and extracted content are temporary and are removed after parsing; responses identify inputs as `UNTRUSTED_INPUT_PENDING_REVIEW` and set `persisted: false`. Deployment infrastructure and available disk space must also permit uploads of this size.
 
