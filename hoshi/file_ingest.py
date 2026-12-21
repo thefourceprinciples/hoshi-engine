@@ -251,6 +251,7 @@ def _process_staged(upload: Path, safe_name: str, size: int, digest_hex: str) ->
             for member in members:
                 relative = member.relative_to(extraction).as_posix()
                 if preview.length >= MAX_PREVIEW_CHARS:
+                    preview.truncated = True
                     details = {"parser": "preview-limit", "status": "not_parsed"}
                 else:
                     details = _parse_path(member, relative, preview)
