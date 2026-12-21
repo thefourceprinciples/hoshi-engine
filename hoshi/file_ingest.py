@@ -2,15 +2,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
-import io
-import json
-import os
-import shutil
 import stat
 import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
-from typing import Any, BinaryIO, Dict, List, Optional
+from typing import Any, BinaryIO, Dict, List
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 4 * 1024 * 1024 * 1024
@@ -76,8 +72,7 @@ def _parse_json(path: Path, preview: List[str]) -> Dict[str, Any]:
         import ijson
     except ImportError as exc:
         raise IngestError("JSON streaming support is not installed.") from exc
-    events = 0
-    with path.open("rb") as stream:
+    if path.stat().st_size > 512 * 1024 * 1024:\n        raise IngestError("JSON parsing is limited to 512 MiB per document.")\n    events = 0\n    with path.open("rb") as stream:
         for prefix, event, value in ijson.parse(stream):
             events += 1
             if events > 5_000_000:
@@ -92,8 +87,7 @@ def _parse_xml(path: Path, preview: List[str]) -> Dict[str, Any]:
         from defusedxml.ElementTree import iterparse
     except ImportError as exc:
         raise IngestError("Safe XML parsing support is not installed.") from exc
-    elements = 0
-    try:
+    if path.stat().st_size > 512 * 1024 * 1024:\n        raise IngestError("XML parsing is limited to 512 MiB per document.")\n    elements = 0\n    try:
         for _, element in iterparse(str(path), events=("end",)):
             elements += 1
             if elements > 5_000_000:
@@ -266,8 +260,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
             extraction.mkdir()
             members = _extract_zip(upload, extraction)
             for member in members:
-                relative = member.relative_to(extraction).as_posix()
-                before = preview.length
+                if preview.length >= MAX_PREVIEW_CHARS:\n                    break\n                relative = member.relative_to(extraction).as_posix()\n                before = preview.length
                 details = _parse_path(member, relative, preview)
                 file_results.append({
                     "path": relative,
