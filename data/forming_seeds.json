@@ -167,6 +167,20 @@
       "sha256": "531a294fa32bb135c5a4c85bdb3376754812d778dd286ae333f0f5855e21821a",
       "water_count": 1,
       "timestamp": "2026-12-20T23:35:34.976539+00:00"
+    },
+    {
+      "framework_id": "FR-213",
+      "origin_alm_id": "ALM-0013",
+      "name": "Verification Criterion 1:** Can the STL monitor trigger a \"spark shed\" event within <2ms of a b",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-213",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: STL Monitor Latency and Spark Shed Integration**",
+      "return_phrase": "Return to FR-213 (ALM-0013).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "63771fe2be0b608ad4dfe0431e2da173a79d6763777799f79c56a95df37ea014",
+      "water_count": 1,
+      "timestamp": "2026-12-21T05:42:13.017024+00:00"
     }
   ]
 }

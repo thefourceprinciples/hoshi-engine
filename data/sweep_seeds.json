@@ -1,6 +1,5 @@
 {
   "queue": [
-    "Verification Criterion 1:** Can the STL monitor trigger a \"spark shed\" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?",
     "Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)",
     "Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal",
     "Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)",
@@ -29,7 +28,8 @@
     "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression",
     "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?",
     "Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\\Delta)$) or the total library size ($O(N)$)?",
-    "Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides"
+    "Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides",
+    "Verification Criterion 1:** Can the STL monitor trigger a \"spark shed\" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?"
   ],
   "harvested_hashes": [
     "39e849e18199",
