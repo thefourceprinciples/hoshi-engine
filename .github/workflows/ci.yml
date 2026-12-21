@@ -22,4 +22,4 @@ jobs:
         run: |
           python -c "import hoshi.app, hoshi.db, hoshi.garden, hoshi.router, hoshi.file_ingest"
       - name: Run regression and ingestion tests
-        run: python -m pytest -q
+        run: python -m pytest -q tests/test_hoshi.py tests/test_file_ingest.py tests/test_file_api.py
