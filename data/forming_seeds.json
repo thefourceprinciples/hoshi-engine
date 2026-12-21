@@ -181,6 +181,20 @@
       "sha256": "63771fe2be0b608ad4dfe0431e2da173a79d6763777799f79c56a95df37ea014",
       "water_count": 1,
       "timestamp": "2026-12-21T05:42:13.017024+00:00"
+    },
+    {
+      "framework_id": "FR-214",
+      "origin_alm_id": "ALM-0014",
+      "name": "Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-214",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)",
+      "return_phrase": "Return to FR-214 (ALM-0014).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "9d099a5b1d503a619fb2000c58c1fdff4de4104f1966e855d34f9c5dd7c9bb51",
+      "water_count": 1,
+      "timestamp": "2026-12-21T17:56:14.425044+00:00"
     }
   ]
 }

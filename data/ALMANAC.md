@@ -1,7 +1,36 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-21T05:42:13.017024+00:00`
-- **Total Entries:** `13` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-21T17:56:14.425044+00:00`
+- **Total Entries:** `14` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0014 — Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
+**Timestamp:** `2026-12-21T17:56:14.425044+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `ff2cf82639d65c77...`
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
+
+### 1. Core Thesis / Finding
+The Gospel of Mary (Magdalene) functions as a subversive **"protocol fork"** in early Christian architecture, prioritizing **charismatic visionary authority** over institutional apostolic succession. Unlike the Petrine model of external hierarchy, this text posits that the "Son of Man" exists within the individual, necessitating a decentralized, internal validation of truth—Gnosis—rather than external verification (Source: *The Gospel of Mary*, 2007). This "Mariology" acts as a liberation mechanism, challenging the "powers" (both cosmic and terrestrial) that attempt to bind the soul to material or institutional constraints (Source: *The Mariology of the Fourth Gospel*, 1980).
+
+### 2. Actionable Architectural Implications
+*   **Decentralized Identity (DID) & Visionary Telemetry:** The text’s emphasis on Mary’s private revelation suggests a "peer-to-peer" spiritual validation system. In Almanac terms, this mirrors a **Zero-Trust Architecture** where authority is derived from local state-verification (the "Son of Man within") rather than a centralized root certificate (Apostolic See).
+*   **Pruning and Canonical "Hard Forks":** The exclusion of the Gospel of Mary from the orthodox canon represents a historical **state-pruning event**. To maintain institutional stability, the "telemetry" of visionary experience was discarded in favor of a more manageable, linear historical narrative (Source: *Gnostic Gospels Mary & Philip*, 2008).
+*   **State-Transition of the Soul:** The "ascent of the soul" past the four powers (Darkness, Desire, Ignorance, and Death) provides a template for **multi-stage packet filtering**. Each "power" represents a gatekeeper or "clamping" mechanism that the data (soul) must bypass through the presentation of specific cryptographic keys (Gnosis).
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1:** Can the "ascent of the soul" narrative be mapped as a formal **State-Transition Diagram** to determine if the "gnostic keys" provided in the text are sufficient to bypass the "powers" (Source: *The Gospel of Mary*, 2007)?
+*   **Verification Criterion 2:** Does the linguistic delta between the Coptic fragments and the Greek P.Ryl. 463 fragments suggest a **lossy compression** of the original visionary telemetry during translation?
+*   **Open Question:** How does the "Son of Man within" concept interact with the Almanac’s recent focus on **Self-healing state verification**? Is the "internal witness" of the Gospel of Mary a theological precursor to **local-first software verification** in DAG-based memory systems?
+*   **Open Question:** To what extent did the "struggle for liberation" (Source: 1980) influence the physical preservation (or intentional destruction) of these manuscripts compared to the "Dead Sea Scrolls" harvest?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** 012. Gnostic Gospels Mary & Philip (2008) — `https://openalex.org/W2882972688`
+- **[OpenAlex-T2]** The Mariology of the Fourth Gospel Mary and the Struggles for Liberation (1980) — `https://doi.org/10.1177/014610798001000102`
+- **[OpenAlex-T2]** The Gospel of Mary (2007) — `https://doi.org/10.1093/acprof:oso/9780199212132.001.0001`
+- **[InternetArchive-T2]** The words of the Lord Jesus (1867-01-01) — `https://archive.org/details/wordsoflordjesus0000stie_l1l3`
+- **[InternetArchive-T2]** The word of God; homilies (1967-01-01) — `https://archive.org/details/wordofgod0000unse`
 
 ---
 
