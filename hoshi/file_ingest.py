@@ -26,12 +26,24 @@ class IngestError(ValueError):
     """A safe, user-correctable ingestion failure."""
 
 
-def _append(preview: List[str], value: Any) -> None:
-    remaining = MAX_PREVIEW_CHARS - sum(len(part) for part in preview)
-    if remaining > 0 and value is not None:
-        text = str(value)
-        if text:
-            preview.append(text[:remaining])
+class PreviewBuffer(list):
+    def __init__(self) -> None:
+        super().__init__()
+        self.length = 0
+        self.truncated = False
+
+
+def _append(preview: PreviewBuffer, value: Any) -> None:
+    if value is None:
+        return
+    text = str(value)
+    remaining = MAX_PREVIEW_CHARS - preview.length
+    if len(text) > remaining:
+        preview.truncated = True
+    if remaining > 0 and text:
+        piece = text[:remaining]
+        preview.append(piece)
+        preview.length += len(piece)
 
 
 def _parse_text(path: Path, preview: List[str]) -> Dict[str, Any]:
@@ -232,7 +244,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
         raise IngestError("Unsupported file type. Accepted: ZIP, PDF, DOCX, TXT, MD, CSV, JSON, XML.")
     digest = hashlib.sha256()
     size = 0
-    preview: List[str] = []
+    preview = PreviewBuffer()
     file_results: List[Dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="file-ingest-") as temporary:
         root = Path(temporary)
@@ -255,7 +267,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
             members = _extract_zip(upload, extraction)
             for member in members:
                 relative = member.relative_to(extraction).as_posix()
-                before = sum(len(part) for part in preview)
+                before = preview.length
                 details = _parse_path(member, relative, preview)
                 file_results.append({
                     "path": relative,
@@ -277,7 +289,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
         "sha256": digest.hexdigest(),
         "files": file_results,
         "preview": "".join(preview)[:MAX_PREVIEW_CHARS],
-        "preview_truncated": sum(len(part) for part in preview) > MAX_PREVIEW_CHARS,
+        "preview_truncated": preview.truncated,
         "trust_status": "UNTRUSTED_INPUT_PENDING_REVIEW",
         "persisted": False,
     }
