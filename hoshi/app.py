@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.exceptions import RequestEntityTooLarge
 
 from .cuc_runes import (
     CUC_32_RUNES,
@@ -15,6 +16,7 @@ from .cuc_runes import (
 from .db import fetch_latest_state, fetch_recent_memories, init_db
 from .garden import get_almanac_list, plant_seed, water_framework
 from .router import chronovisor_query, engine_step
+from .file_ingest import IngestError, MAX_UPLOAD_BYTES, process_file
 
 APP_NAME = "hoshi-identity-engine"
 LOCAL_IP = ".".join(["127", "0", "0", "1"])
@@ -33,6 +35,7 @@ HOSHI_DIR = Path(__file__).resolve().parent
 
 def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
     app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = {}
     if config:
         app.config.update(config)
@@ -55,6 +58,27 @@ def create_app(config: dict | None = None) -> Flask:
         if ui_path.exists():
             return send_from_directory(str(HOSHI_DIR), "index.html")
         return jsonify({"status": "ok", "service": APP_NAME, "port": 5001})
+
+    @app.route("/api/files/parse", methods=["POST", "OPTIONS"])
+    def api_file_parse():
+        if request.method == "OPTIONS":
+            return ("", 204)
+        filename = request.headers.get("X-Filename", "")
+        if not filename.strip():
+            return jsonify({"error": "X-Filename header is required."}), 400
+        try:
+            result = process_file(request.stream, filename)
+            return jsonify(result)
+        except IngestError as exc:
+            message = str(exc)
+            status = 413 if "2 GiB file-size limit" in message else 422
+            return jsonify({"error": message}), status
+        except RequestEntityTooLarge:
+            return jsonify({"error": "Upload exceeds the 2 GiB file-size limit."}), 413
+
+    @app.errorhandler(RequestEntityTooLarge)
+    def handle_upload_too_large(_error):
+        return jsonify({"error": "Upload exceeds the 2 GiB file-size limit."}), 413
 
     @app.route("/health", methods=["GET"])
     def health():
