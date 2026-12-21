@@ -240,6 +240,57 @@ def _extract_zip(path: Path, workdir: Path) -> List[Path]:
     return extracted
 
 
+def _process_staged(upload: Path, safe_name: str, size: int, digest_hex: str) -> Dict[str, Any]:
+    suffix = Path(safe_name).suffix.lower()
+    preview = PreviewBuffer()
+    file_results: List[Dict[str, Any]] = []
+    if suffix == ".zip":
+        with tempfile.TemporaryDirectory(prefix="file-extract-") as temporary:
+            extraction = Path(temporary)
+            members = _extract_zip(upload, extraction)
+            for member in members:
+                if preview.length >= MAX_PREVIEW_CHARS:
+                    break
+                relative = member.relative_to(extraction).as_posix()
+                details = _parse_path(member, relative, preview)
+                file_results.append({"path": relative, "size_bytes": member.stat().st_size, **details})
+        result_format = "zip"
+    else:
+        details = _parse_path(upload, safe_name, preview)
+        file_results.append({"path": safe_name, "size_bytes": size, **details})
+        result_format = suffix.lstrip(".")
+    return {
+        "status": "parsed",
+        "filename": safe_name,
+        "format": result_format,
+        "size_bytes": size,
+        "sha256": digest_hex,
+        "files": file_results,
+        "preview": "".join(preview),
+        "preview_truncated": preview.truncated,
+        "trust_status": "UNTRUSTED_INPUT_PENDING_REVIEW",
+        "persisted": False,
+    }
+
+
+def process_file_path(path: Path, filename: str, *, max_upload_bytes: int = MAX_UPLOAD_BYTES) -> Dict[str, Any]:
+    """Process an already-staged path without making a second full-size copy."""
+    safe_name = Path(filename or "upload.bin").name.replace("\\", "_")
+    suffix = Path(safe_name).suffix.lower()
+    if suffix not in SUPPORTED:
+        raise IngestError("Unsupported file type. Accepted: ZIP, PDF, DOCX, TXT, MD, CSV, JSON, XML.")
+    size = path.stat().st_size
+    if size == 0:
+        raise IngestError("Empty uploads are not accepted.")
+    if size > max_upload_bytes:
+        raise IngestError("Upload exceeds the 2 GiB file-size limit.")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while chunk := stream.read(CHUNK_SIZE):
+            digest.update(chunk)
+    return _process_staged(path, safe_name, size, digest.hexdigest())
+
+
 def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX_UPLOAD_BYTES) -> Dict[str, Any]:
     """Stream, hash, parse, and safely extract one untrusted upload.
 
@@ -252,11 +303,8 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
         raise IngestError("Unsupported file type. Accepted: ZIP, PDF, DOCX, TXT, MD, CSV, JSON, XML.")
     digest = hashlib.sha256()
     size = 0
-    preview = PreviewBuffer()
-    file_results: List[Dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="file-ingest-") as temporary:
-        root = Path(temporary)
-        upload = root / ("source" + suffix)
+        upload = Path(temporary) / ("source" + suffix)
         with upload.open("xb") as destination:
             while chunk := source.read(CHUNK_SIZE):
                 size += len(chunk)
@@ -266,30 +314,4 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
                 destination.write(chunk)
         if size == 0:
             raise IngestError("Empty uploads are not accepted.")
-        if suffix == ".zip":
-            extraction = root / "extracted"
-            extraction.mkdir()
-            members = _extract_zip(upload, extraction)
-            for member in members:
-                if preview.length >= MAX_PREVIEW_CHARS:
-                    break
-                relative = member.relative_to(extraction).as_posix()
-                details = _parse_path(member, relative, preview)
-                file_results.append({"path": relative, "size_bytes": member.stat().st_size, **details})
-            result_format = "zip"
-        else:
-            details = _parse_path(upload, safe_name, preview)
-            file_results.append({"path": safe_name, "size_bytes": size, **details})
-            result_format = suffix.lstrip(".")
-    return {
-        "status": "parsed",
-        "filename": safe_name,
-        "format": result_format,
-        "size_bytes": size,
-        "sha256": digest.hexdigest(),
-        "files": file_results,
-        "preview": "".join(preview),
-        "preview_truncated": preview.truncated,
-        "trust_status": "UNTRUSTED_INPUT_PENDING_REVIEW",
-        "persisted": False,
-    }
+        return _process_staged(upload, safe_name, size, digest.hexdigest())
