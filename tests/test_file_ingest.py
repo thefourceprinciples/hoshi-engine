@@ -86,3 +86,10 @@ def test_pdf_and_docx_formats_are_recognized():
     docx_result = process_file(docx_buffer, "sample.docx")
     assert docx_result["files"][0]["parser"] == "python-docx"
     assert "DOCX extraction test" in docx_result["preview"]
+
+
+
+def test_preview_is_bounded_and_reports_truncation():
+    result = process_file(io.BytesIO(b"x" * 100_001), "large-preview.txt")
+    assert len(result["preview"]) == 100_000
+    assert result["preview_truncated"] is True
