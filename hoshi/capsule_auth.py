@@ -54,10 +54,8 @@ def sign_almanac_capsule(capsule: Mapping[str, Any], *, key_id: str, private_key
     signed[AUTHENTICITY_FIELD]["signature"] = base64.b64encode(signer.sign(capsule_signing_bytes(signed))).decode("ascii")
     return signed
 
-def verify_capsule_signature(capsule: Mapping[str, Any], *, trusted_public_keys: Mapping[str, Any], required: bool = True) -> Dict[str, Any]:
+def verify_capsule_signature(capsule: Mapping[str, Any], *, trusted_public_keys: Mapping[str, Any]) -> Dict[str, Any]:
     metadata = capsule.get(AUTHENTICITY_FIELD)
-    if metadata is None and not required:
-        return {"verified": False, "reason": "SIGNATURE_NOT_PRESENT", "key_id": None}
     if not isinstance(metadata, Mapping):
         return {"verified": False, "reason": "SIGNATURE_REQUIRED", "key_id": None}
     key_id = metadata.get("key_id")
