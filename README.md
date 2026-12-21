@@ -81,3 +81,5 @@ Hoshi exposes `POST /api/files/parse` for raw-body uploads. Supply the original 
 ZIP extraction rejects traversal paths, symbolic links, encrypted entries, excessive entry counts, oversized members, and excessive expansion. Expanded archive data is capped at 4 GiB. PDF and DOCX parsing is capped at 512 MiB per document. The returned text preview is capped at 100,000 characters.
 
 Parsing is not evidence validation or archive promotion. Files and extracted content are temporary and are removed after parsing; responses identify inputs as `UNTRUSTED_INPUT_PENDING_REVIEW` and set `persisted: false`. Deployment infrastructure and available disk space must also permit uploads of this size.
+
+The endpoint accepts loopback clients by default. For non-loopback deployments, set `HOSHI_INGEST_TOKEN` and send `Authorization: Bearer <token>`; do not expose an unauthenticated 2 GiB upload route. Cross-origin clients must send the `X-Filename` header.
