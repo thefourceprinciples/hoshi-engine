@@ -57,3 +57,32 @@ def test_unsupported_and_empty_uploads_are_rejected():
         process_file(io.BytesIO(b"data"), "payload.exe")
     with pytest.raises(IngestError, match="Empty"):
         process_file(io.BytesIO(b""), "empty.txt")
+
+
+
+def test_xml_uses_hardened_streaming_parser():
+    result = process_file(io.BytesIO(b"<root><item>alpha</item></root>"), "records.xml")
+    assert result["files"][0]["parser"] == "defusedxml-stream"
+    assert "alpha" in result["preview"]
+
+
+def test_pdf_and_docx_formats_are_recognized():
+    from pypdf import PdfWriter
+    from docx import Document
+
+    pdf_buffer = io.BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(width=72, height=72)
+    writer.write(pdf_buffer)
+    pdf_buffer.seek(0)
+    pdf_result = process_file(pdf_buffer, "blank.pdf")
+    assert pdf_result["files"][0]["parser"] == "pypdf"
+
+    docx_buffer = io.BytesIO()
+    document = Document()
+    document.add_paragraph("DOCX extraction test")
+    document.save(docx_buffer)
+    docx_buffer.seek(0)
+    docx_result = process_file(docx_buffer, "sample.docx")
+    assert docx_result["files"][0]["parser"] == "python-docx"
+    assert "DOCX extraction test" in docx_result["preview"]
