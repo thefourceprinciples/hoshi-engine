@@ -140,7 +140,6 @@ def create_app(config: dict | None = None) -> Flask:
         verdict = verify_almanac_capsule(
             capsule,
             trusted_public_keys=app.config.get("HOSHI_TRUSTED_CAPSULE_KEYS", {}),
-            require_signature=True,
         )
         if not verdict["admissible"]:
             return jsonify({"status": "quarantined", "verification": verdict}), 422
