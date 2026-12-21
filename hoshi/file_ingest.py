@@ -249,10 +249,11 @@ def _process_staged(upload: Path, safe_name: str, size: int, digest_hex: str) ->
             extraction = Path(temporary)
             members = _extract_zip(upload, extraction)
             for member in members:
-                if preview.length >= MAX_PREVIEW_CHARS:
-                    break
                 relative = member.relative_to(extraction).as_posix()
-                details = _parse_path(member, relative, preview)
+                if preview.length >= MAX_PREVIEW_CHARS:
+                    details = {"parser": "preview-limit", "status": "not_parsed"}
+                else:
+                    details = _parse_path(member, relative, preview)
                 file_results.append({"path": relative, "size_bytes": member.stat().st_size, **details})
         result_format = "zip"
     else:
