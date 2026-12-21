@@ -66,7 +66,7 @@ def _parse_csv(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
                     raise IngestError("CSV row limit exceeded (2,000,000).")
                 if len(row) > 1_024:
                     raise IngestError("CSV column limit exceeded (1,024).")
-                _append(preview, "\\t".join(row) + "\\n")
+                _append(preview, "\t".join(row) + "\n")
     except IngestError:
         raise
     except csv.Error as exc:
@@ -89,7 +89,7 @@ def _parse_json(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
                 if events > 5_000_000:
                     raise IngestError("JSON token limit exceeded (5,000,000).")
                 if event in {"string", "number", "boolean", "null"}:
-                    _append(preview, f"{prefix}: {value}\\n")
+                    _append(preview, f"{prefix}: {value}\n")
     except IngestError:
         raise
     except Exception as exc:
@@ -111,7 +111,7 @@ def _parse_xml(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
             if elements > 5_000_000:
                 raise IngestError("XML element limit exceeded (5,000,000).")
             if element.text and element.text.strip():
-                _append(preview, element.text.strip() + "\\n")
+                _append(preview, element.text.strip() + "\n")
             element.clear()
     except IngestError:
         raise
@@ -133,7 +133,7 @@ def _parse_pdf(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
             pages += 1
             if pages > 100_000:
                 raise IngestError("PDF page limit exceeded (100,000).")
-            _append(preview, (page.extract_text() or "") + "\\n")
+            _append(preview, (page.extract_text() or "") + "\n")
         return {"parser": "pypdf", "pages": pages, "status": "parsed"}
     except IngestError:
         raise
@@ -150,12 +150,12 @@ def _parse_docx(path: Path, preview: PreviewBuffer) -> Dict[str, Any]:
         paragraphs = 0
         for paragraph in document.paragraphs:
             paragraphs += 1
-            _append(preview, paragraph.text + "\\n")
+            _append(preview, paragraph.text + "\n")
         tables = 0
         for table in document.tables:
             for row in table.rows:
                 tables += 1
-                _append(preview, "\\t".join(cell.text for cell in row.cells) + "\\n")
+                _append(preview, "\t".join(cell.text for cell in row.cells) + "\n")
         return {"parser": "python-docx", "paragraphs": paragraphs, "table_rows": tables, "status": "parsed"}
     except Exception as exc:
         if isinstance(exc, IngestError):
@@ -183,7 +183,7 @@ def _parse_path(path: Path, filename: str, preview: PreviewBuffer) -> Dict[str, 
 
 
 def _safe_member_path(root: Path, name: str) -> Path:
-    normalized = name.replace("\\\\", "/")
+    normalized = name.replace("\\", "/")
     candidate = PurePosixPath(normalized)
     if candidate.is_absolute() or not candidate.parts or any(part in {"", ".", ".."} for part in candidate.parts):
         raise IngestError("ZIP contains an unsafe path.")
@@ -246,7 +246,7 @@ def process_file(source: BinaryIO, filename: str, *, max_upload_bytes: int = MAX
     Temporary source and extracted files are deleted before return. The
     preview is bounded and does not assert evidence quality or authenticity.
     """
-    safe_name = Path(filename or "upload.bin").name.replace("\\\\", "_")
+    safe_name = Path(filename or "upload.bin").name.replace("\\", "_")
     suffix = Path(safe_name).suffix.lower()
     if suffix not in SUPPORTED:
         raise IngestError("Unsupported file type. Accepted: ZIP, PDF, DOCX, TXT, MD, CSV, JSON, XML.")
