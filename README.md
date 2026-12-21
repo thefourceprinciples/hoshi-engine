@@ -83,3 +83,5 @@ ZIP extraction rejects traversal paths, symbolic links, encrypted entries, exces
 Parsing is not evidence validation or archive promotion. Files and extracted content are temporary and are removed after parsing; responses identify inputs as `UNTRUSTED_INPUT_PENDING_REVIEW` and set `persisted: false`. Deployment infrastructure and available disk space must also permit uploads of this size.
 
 The endpoint accepts loopback clients by default. For non-loopback deployments, set `HOSHI_INGEST_TOKEN` and send `Authorization: Bearer <token>`; do not expose an unauthenticated 2 GiB upload route. Cross-origin clients must send the `X-Filename` header.
+
+Peak temporary disk use can approach the 2 GiB source plus the 4 GiB ZIP expansion allowance. Ensure the service has sufficient temporary storage. Nested ZIP archives are reported but are not recursively extracted; PDF text extraction does not perform OCR.
