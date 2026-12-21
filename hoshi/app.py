@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import hmac
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -63,6 +64,13 @@ def create_app(config: dict | None = None) -> Flask:
     def api_file_parse():
         if request.method == "OPTIONS":
             return ("", 204)
+        configured_token = os.environ.get("HOSHI_INGEST_TOKEN")
+        if configured_token:
+            supplied_token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+            if not hmac.compare_digest(supplied_token, configured_token):
+                return jsonify({"error": "Valid Hoshi ingest bearer token required."}), 401
+        elif request.remote_addr not in {"127.0.0.1", "::1"}:
+            return jsonify({"error": "File ingestion is local-only until HOSHI_INGEST_TOKEN is configured."}), 403
         filename = request.headers.get("X-Filename", "")
         if not filename.strip():
             return jsonify({"error": "X-Filename header is required."}), 400
