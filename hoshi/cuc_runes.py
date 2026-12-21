@@ -1,5 +1,6 @@
 from __future__ import annotations
 import hashlib
+from .capsule_auth import verify_capsule_signature
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -106,7 +107,7 @@ def build_almanac_capsule(seed: Dict[str, Any], origin_node: str = "hoshi-local-
             "rune_sig": str(seed.get("rune_sig") or "ᛢ → ᛥ → ᛪ").strip(), "parent_sigillum_sha256": parent_sha256 or None,
             "payload": payload, "sigillum_sha256": compute_sigillum_sha256(canonical)}
 
-def verify_almanac_capsule(capsule: Dict[str, Any]) -> Dict[str, Any]:
+def verify_almanac_capsule(capsule: Dict[str, Any], trusted_public_keys: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     if capsule.get("schema") != "LUMEN_ALMANAC_CAPSULE_V1" or not isinstance(capsule.get("payload"), dict):
         return {"admissible": False, "reason": "INVALID_CAPSULE_SCHEMA", "gate_sig": "ᚦ → ᚾ → ᛉ"}
     p = capsule["payload"]
@@ -120,4 +121,19 @@ def verify_almanac_capsule(capsule: Dict[str, Any]) -> Dict[str, Any]:
     tokens, violations = parse_signed_stave(str(capsule.get("rune_sig", "")))
     if violations or any(t["polarity"] == -1 or t["glyph"] in ("ᛰ", "ᛉ") for t in tokens):
         return {"admissible": False, "reason": "MERKSTAVE_OR_BREAKER_HALT_PRESENT", "invariant_violations": violations, "gate_sig": "ᛰ → ᚺ → ᛁ"}
-    return {"admissible": True, "reason": "VERIFIED_SIGILLUM_MATCH", "sigillum_sha256": expected, "gate_sig": "ᛡ → ᛥ → ᛪ"}
+    authenticity = verify_capsule_signature(capsule, trusted_public_keys=trusted_public_keys or {})
+    if not authenticity["verified"]:
+        return {
+            "admissible": False,
+            "reason": authenticity["reason"],
+            "authenticity": authenticity,
+            "sigillum_sha256": expected,
+            "gate_sig": "ᚦ → ᚾ → ᛉ",
+        }
+    return {
+        "admissible": True,
+        "reason": "VERIFIED_SIGILLUM_AND_AUTHENTICITY",
+        "sigillum_sha256": expected,
+        "authenticity": authenticity,
+        "gate_sig": "ᛡ → ᛥ → ᛪ",
+    }

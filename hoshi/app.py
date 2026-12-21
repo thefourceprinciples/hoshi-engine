@@ -31,8 +31,11 @@ TRUSTED_ORIGINS = {
 HOSHI_DIR = Path(__file__).resolve().parent
 
 
-def create_app() -> Flask:
+def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
+    app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = {}
+    if config:
+        app.config.update(config)
     init_db()
 
     @app.after_request
@@ -134,7 +137,10 @@ def create_app() -> Flask:
         if request.method == "OPTIONS":
             return ("", 204)
         capsule = request.get_json(silent=True) or {}
-        verdict = verify_almanac_capsule(capsule)
+        verdict = verify_almanac_capsule(
+            capsule,
+            trusted_public_keys=app.config.get("HOSHI_TRUSTED_CAPSULE_KEYS", {}),
+        )
         if not verdict["admissible"]:
             return jsonify({"status": "quarantined", "verification": verdict}), 422
 
