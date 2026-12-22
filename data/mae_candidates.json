@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-22T02:10:07.427491+00:00",
-  "count": 8,
+  "updated_at": "2026-12-22T11:39:29.736670+00:00",
+  "count": 9,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0016",
+      "title": "[Hoshi Verified] Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURC",
+      "default_formula": "FeCrNiCoCu",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Synthesis Report: Nag Hammadi Library (DETECTIVE, 3_SOURCES)",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0434",
+        "Primary Witnesses: 5 (https://doi.org/10.2307/1584333, https://doi.org/10.1163/157007271x00226, https://doi.org/10.1163/ej.9789004172401.i-262.57)",
+        "Sigillum SHA-256: 18660dc0ee4b060c745c5c41"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-22T11:39:29.736670+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0013",
       "title": "[Hoshi Verified] Verification Criterion 1:** Can the STL monitor trigger a \"spark shed\" event w",

@@ -1,7 +1,39 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-22T02:10:07.427491+00:00`
-- **Total Entries:** `15` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-22T11:39:29.736670+00:00`
+- **Total Entries:** `16` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0016 — Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+**Timestamp:** `2026-12-22T11:39:29.736670+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `6657c17cef342f71...`
+
+### Synthesis Report: Nag Hammadi Library (DETECTIVE, 3_SOURCES)
+**Sweep Stream:** hoshi-autonomous
+**Subject:** Tier-A Chronovisor Harvest Synthesis
+
+---
+
+#### 1. Core Thesis / Finding
+The Nag Hammadi Library (NHL) represents a fundamental phase-shift in the historiography of early Christian heterodoxy, transitioning the study of Gnosticism from **heresiological caricature** (external polemics) to **primary-source phenomenology** (internal ontology). As established in *The Nag Hammadi Library in English (1990)*, the 1978 publication of these Coptic codices effectively "launched modern Gnostic studies," providing the first comprehensive access to a non-monolithic philosophical ecosystem. The synthesis of these texts reveals that Gnosticism was not merely a Christian "heresy" but a sophisticated synthesis of Graeco-Roman Neoplatonism, Jewish apocrypha, and potentially Indian philosophical tenets (*Gregorius Paulos Mars, 1992*). The library functions as a "lost" data layer that necessitates a re-evaluation of the Graeco-Roman religious landscape (*V. Nag Hammadi Library, 2009*).
+
+#### 2. Actionable Architectural Implications
+*   **Adversarial Data Reconciliation (Heresiological Parity):** Future Almanac entries must implement a "Heresiologist vs. Primary" verification module. By comparing the NHL texts against the descriptions provided by early critics (*The Nag Hammadi Library and the Heresiologists, 1971*), the system can identify "semantic drift" or intentional distortion in historical data logging.
+*   **Cross-Cultural Semantic Indexing:** Given the links between Gnosticism, Neoplatonism, and Indian philosophy identified in the 1992 harvest, the Hoshi Almanac should expand its "Metaphysical Geometry" (CIF-MG-001) to include **Theurgic Operators**. This involves mapping Gnostic "Aeons" as high-dimensional data structures that mirror Neoplatonic "Hypostases."
+*   **Bibliographic Scaling for Static Knowledge Bases:** The 2009 bibliography update (*V. Nag Hammadi Library*) contains over 11,580 entries. To avoid the $O(N)$ serialization latency identified in recent Almanac topics, the library must utilize **delta-indexing** for its "Ancient Religions" module, ensuring that new archaeological harvests do not trigger full-graph re-serialization.
+
+#### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1 (Textual Integrity):** Can the Chronovisor harvest distinguish between the "original" 1978 translation layer and the "ten years of additional research" integrated into the 1990 edition? The system must flag discrepancies in Coptic-to-English semantic mapping.
+*   **Verification Criterion 2 (Bibliographic Completeness):** Does the current DAG memory account for the "Supplements II/1-II/8" mentioned in the 2009 bibliography? Any gap in these 3,063 specific entries constitutes a "telemetry overflow" in the historical record.
+*   **Open Question:** To what extent does the "Sethian" vs. "Valentinian" classification in the NHL map onto the FCC vs. BCC phase stability boundaries seen in high-entropy alloys? (i.e., Can we model theological stability using Hume-Rothery atomic size mismatch logic?)
+*   **Open Question:** Does the "theurgy" described in the 1992 source provide a viable framework for "Self-healing state verification" in non-linear memory environments?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** The Nag Hammadi Library in English (1990) — `https://doi.org/10.2307/1584333`
+- **[OpenAlex-T2]** The Nag Hammadi Library and the Heresiologists (1971) — `https://doi.org/10.1163/157007271x00226`
+- **[OpenAlex-T2]** V. Nag Hammadi Library (2009) — `https://doi.org/10.1163/ej.9789004172401.i-262.57`
+- **[InternetArchive-T2]** The Nag Hammadi Library - Gnostic Gospels And Texts (n.d.) — `https://archive.org/details/the-nag-hammadi-library-gnostic-gospels-and-texts`
+- **[InternetArchive-T2]** Gregorius Paulos Mars Neoplatonism Gnosticism Theurgy And Indian Philosophy Book II (1992-01-01) — `https://archive.org/details/gregorius-paulos-mars-neoplatonism-gnosticism-theurgy-and-indian-philosophy-book-ii`
 
 ---
 
