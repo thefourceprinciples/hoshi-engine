@@ -195,6 +195,20 @@
       "sha256": "9d099a5b1d503a619fb2000c58c1fdff4de4104f1966e855d34f9c5dd7c9bb51",
       "water_count": 1,
       "timestamp": "2026-12-21T17:56:14.425044+00:00"
+    },
+    {
+      "framework_id": "FR-215",
+      "origin_alm_id": "ALM-0015",
+      "name": "Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal ",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-215",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: Rockford/Rock River Brownfield Remediation & Infrastructure Renewal**",
+      "return_phrase": "Return to FR-215 (ALM-0015).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "4398247a7a42f2366ab7380d13fffda7c1a97901964a58c310fd2bc6f6ad4e04",
+      "water_count": 1,
+      "timestamp": "2026-12-22T02:10:07.427491+00:00"
     }
   ]
 }

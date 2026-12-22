@@ -1,7 +1,48 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-21T17:56:14.425044+00:00`
-- **Total Entries:** `14` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-22T02:10:07.427491+00:00`
+- **Total Entries:** `15` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0015 — Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
+**Timestamp:** `2026-12-22T02:10:07.427491+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0668`) | **Sigillum:** `3517600c4e913ed1...`
+
+### **Sweep Synthesis: Rockford/Rock River Brownfield Remediation & Infrastructure Renewal**
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
+
+---
+
+### **1. Core Thesis / Finding**
+The remediation of the Rock River corridor is hindered by a "remediation-utilization gap." While ecological monitoring and technical cleanup frameworks—established as early as the 1996 *Rock River Area Assessment*—provide a baseline for watershed health across 18 EPA-monitored zones, they fail to catalyze economic recovery in mid-size urban centers like Rockford. As identified in *Brownfield redevelopment in Rockford, Illinois (2011)*, the primary obstacle is not a lack of federal/state technical funding, but the inability to bridge the divide between environmental "cleanness" and social/economic "place-making." To succeed, municipal infrastructure renewal must shift from a purely technical "space" management approach to a "place-rooted" strategy that leverages historical social ties and local networks (*Jim Rockford or Tony Soprano, 2014*).
+
+### **2. Actionable Architectural Implications**
+
+*   **Integrated FRS-Socio-Economic Scoring:**
+    Develop a multi-tier scoring algorithm for EPA Facility Registry Service (FRS) parcels. Instead of binary "remediated/contaminated" statuses, implement a **Weighted Readiness Index (WRI)** that aggregates:
+    *   **Ecological Baseline (from 1996 CTAP data):** Proximity to "Resource Rich Areas" (RRAs) and impact on the 18 identified watersheds.
+    *   **Infrastructure Proximity:** Distance to existing municipal fiber, transit, and power grids.
+    *   **Social Capital Density:** A metric derived from the "place vs. space" distinction, prioritizing parcels with historical community significance to attract local rather than speculative investment.
+
+*   **Watershed-Scale Remediation Clusters:**
+    Move away from isolated parcel remediation. Use the 18 EPA 305b reporting watersheds as "remediation containers" where infrastructure renewal (sewer, road, and digital) is synchronized across multiple brownfield sites to achieve economies of scale in mid-size city contexts.
+
+*   **Semantic Gap Bridging:**
+    Deploy a "Technical-to-Social" translation layer in municipal GIS portals. This layer should map technical EPA remediation milestones to local economic opportunities (e.g., "Phase II Complete" translates to "Zoned for Light Industrial/Green Space with $X Tax Credit Eligibility").
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+
+*   **Verification Criterion 1:** Can the proposed WRI (Weighted Readiness Index) demonstrate a >20% correlation between high scores and successful private investment in Rockford’s industrial core over the last decade?
+*   **Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
+*   **Open Question:** How can the "rootedness" of Eastern-style suburban social networks (as discussed in the 2014 witness) be quantified to predict the success of community-led brownfield redevelopments in the Midwest?
+*   **Open Question:** What specific municipal infrastructure "spark events" (e.g., new transit stops, fiber hubs) have historically triggered the highest rate of brownfield parcel activation in the Rock River area?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Rock River area assessment (1996) — `https://doi.org/10.5962/bhl.title.46520`
+- **[OpenAlex-T2]** Brownfield redevelopment in Rockford, Illinois (2011) — `https://openalex.org/W1833481833`
+- **[OpenAlex-T2]** Jim Rockford or Tony Soprano (2014) — `https://doi.org/10.1525/phr.2014.83.1.1`
 
 ---
 

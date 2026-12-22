@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
-- `02` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
-- `03` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
+- `01` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+- `02` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
+- `03` Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
 - `04` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
 - `05` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
 - `06` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
@@ -32,8 +32,10 @@
 - **[FORMING_FR] FR-212** (SPROUT) — Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition- | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-212` | `SHA256:531a294fa32b`
 - **[FORMING_FR] FR-213** (SPROUT) — Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a b | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-213` | `SHA256:63771fe2be0b`
 - **[FORMING_FR] FR-214** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-214` | `SHA256:9d099a5b1d50`
+- **[FORMING_FR] FR-215** (SPROUT) — Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal  | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-215` | `SHA256:4398247a7a42`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0015: Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:4398247a7a42
 [ALMANAC_SYNTHESIZED] ALM-0014: Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:9d099a5b1d50
 [ALMANAC_SYNTHESIZED] ALM-0013: Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold? | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:63771fe2be0b
 [ALMANAC_SYNTHESIZED] ALM-0012: Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:531a294fa32b
@@ -45,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0006: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0640f7250eaa
 [ALMANAC_SYNTHESIZED] ALM-0005: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:5f5f406b2361
 [ALMANAC_SYNTHESIZED] ALM-0004: Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3) | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:57d95f910e2a
-[ALMANAC_SYNTHESIZED] ALM-0003: Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels | HOSHI-AUTONOMOUS | 0_SOURCES | SHA256:9985e3be5b2c
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f
