@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import os
+import hmac
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.exceptions import RequestEntityTooLarge
 
 from .cuc_runes import (
     CUC_32_RUNES,
@@ -15,6 +17,7 @@ from .cuc_runes import (
 from .db import fetch_latest_state, fetch_recent_memories, init_db
 from .garden import get_almanac_list, plant_seed, water_framework
 from .router import chronovisor_query, engine_step
+from .file_ingest import IngestError, MAX_UPLOAD_BYTES, process_file
 
 APP_NAME = "hoshi-identity-engine"
 LOCAL_IP = ".".join(["127", "0", "0", "1"])
@@ -33,6 +36,7 @@ HOSHI_DIR = Path(__file__).resolve().parent
 
 def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
     app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = {}
     if config:
         app.config.update(config)
@@ -45,7 +49,7 @@ def create_app(config: dict | None = None) -> Flask:
             response.headers["Access-Control-Allow-Origin"] = origin
             response.headers["Vary"] = "Origin"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Filename"
         response.headers["X-Frame-Options"] = "DENY"
         return response
 
@@ -55,6 +59,34 @@ def create_app(config: dict | None = None) -> Flask:
         if ui_path.exists():
             return send_from_directory(str(HOSHI_DIR), "index.html")
         return jsonify({"status": "ok", "service": APP_NAME, "port": 5001})
+
+    @app.route("/api/files/parse", methods=["POST", "OPTIONS"])
+    def api_file_parse():
+        if request.method == "OPTIONS":
+            return ("", 204)
+        configured_token = os.environ.get("HOSHI_INGEST_TOKEN")
+        if configured_token:
+            supplied_token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+            if not hmac.compare_digest(supplied_token, configured_token):
+                return jsonify({"error": "Valid Hoshi ingest bearer token required."}), 401
+        elif request.remote_addr not in {"127.0.0.1", "::1"}:
+            return jsonify({"error": "File ingestion is local-only until HOSHI_INGEST_TOKEN is configured."}), 403
+        filename = request.headers.get("X-Filename", "")
+        if not filename.strip():
+            return jsonify({"error": "X-Filename header is required."}), 400
+        try:
+            result = process_file(request.stream, filename)
+            return jsonify(result)
+        except IngestError as exc:
+            message = str(exc)
+            status = 413 if "2 GiB file-size limit" in message else 422
+            return jsonify({"error": message}), status
+        except RequestEntityTooLarge:
+            return jsonify({"error": "Upload exceeds the 2 GiB file-size limit."}), 413
+
+    @app.errorhandler(RequestEntityTooLarge)
+    def handle_upload_too_large(_error):
+        return jsonify({"error": "Upload exceeds the 2 GiB file-size limit."}), 413
 
     @app.route("/health", methods=["GET"])
     def health():
