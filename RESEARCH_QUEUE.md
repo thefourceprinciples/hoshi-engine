@@ -1,24 +1,23 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
-- `02` Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
-- `03` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
-- `04` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
-- `05` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
-- `06` Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
-- `07` Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)
-- `08` Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization
-- `09` Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)
-- `10` Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry
-- `11` Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction
-- `12` Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers
-- `13` Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
-- `14` Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
-- `15` Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
+- `01` Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
+- `02` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
+- `03` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
+- `04` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
+- `05` Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
+- `06` Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)
+- `07` Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization
+- `08` Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)
+- `09` Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry
+- `10` Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction
+- `11` Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers
+- `12` Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
+- `13` Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
+- `14` Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
+- `15` Self-healing state verification and quarantine patterns in DAG memory
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-202** (SPROUT) — Self-healing state verification and quarantine patterns in DAG memory | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-202` | `SHA256:e2483d17d1ba`
 - **[FORMING_FR] FR-203** (SPROUT) — Lightweight semantic indexing for static GitHub Pages knowledge bases | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-203` | `SHA256:19e107f4f803`
 - **[FORMING_FR] FR-204** (SPROUT) — Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskite | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-204` | `SHA256:57d95f910e2a`
 - **[FORMING_FR] FR-205** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-205` | `SHA256:5f5f406b2361`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-214** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-214` | `SHA256:9d099a5b1d50`
 - **[FORMING_FR] FR-215** (SPROUT) — Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal  | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-215` | `SHA256:4398247a7a42`
 - **[FORMING_FR] FR-216** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-216` | `SHA256:18660dc0ee4b`
+- **[FORMING_FR] FR-217** (SPROUT) — Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entrop | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-217` | `SHA256:cc6901bb66ac`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0017: Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:cc6901bb66ac
 [ALMANAC_SYNTHESIZED] ALM-0016: Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:18660dc0ee4b
 [ALMANAC_SYNTHESIZED] ALM-0015: Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:4398247a7a42
 [ALMANAC_SYNTHESIZED] ALM-0014: Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:9d099a5b1d50
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0008: Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:ff19c6329df4
 [ALMANAC_SYNTHESIZED] ALM-0007: How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:af530a28cd4b
 [ALMANAC_SYNTHESIZED] ALM-0006: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0640f7250eaa
-[ALMANAC_SYNTHESIZED] ALM-0005: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:5f5f406b2361
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f
