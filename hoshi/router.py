@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .cuc_runes import evaluate_hoshi_rune_gate
-from .db import DB_PATH, get_conn, json_dumps, latest_identity_state
+from .db import DB_PATH, get_conn, json_dumps, json_loads, latest_identity_state
 from .garden import handle_garden_command
 from .parser import ParsedSignal, clamp, parse_signal, sanitize_capsules, save_parsed_signal
 
