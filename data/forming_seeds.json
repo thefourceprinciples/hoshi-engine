@@ -265,6 +265,20 @@
       "sha256": "a65cdf04c3aebea0d767cd8fc062ebb57b422a14200c203af2da2bc2c87ce102",
       "water_count": 1,
       "timestamp": "2026-12-23T11:29:58.183126+00:00"
+    },
+    {
+      "framework_id": "FR-220",
+      "origin_alm_id": "ALM-0020",
+      "name": "Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-220",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Report: Photonic-Acoustic Metamaterial Harmonic Arrays**",
+      "return_phrase": "Return to FR-220 (ALM-0020).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "ceb61495a559b0de1665143eb985ea1dcb6aebc8a48274a63d89542446c904a6",
+      "water_count": 1,
+      "timestamp": "2026-12-23T19:00:31.128592+00:00"
     }
   ]
 }

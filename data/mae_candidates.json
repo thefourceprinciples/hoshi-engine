@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-23T11:29:58.183126+00:00",
-  "count": 9,
+  "updated_at": "2026-12-23T19:00:31.128592+00:00",
+  "count": 10,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0020",
+      "title": "[Hoshi Verified] Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmoni",
+      "default_formula": "C6B3N3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Sweep Report: Photonic-Acoustic Metamaterial Harmonic Arrays**",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0401",
+        "Primary Witnesses: 4 (https://doi.org/10.1088/0957-4484/27/30/305202, https://doi.org/10.1038/s41378-025-01058-3, https://doi.org/10.17613/esxmt-jf282)",
+        "Sigillum SHA-256: ceb61495a559b0de1665143e"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-23T19:00:31.128592+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0016",
       "title": "[Hoshi Verified] Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURC",

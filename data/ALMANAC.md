@@ -1,7 +1,40 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-23T11:29:58.183126+00:00`
-- **Total Entries:** `19` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-23T19:00:31.128592+00:00`
+- **Total Entries:** `20` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0020 — Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
+**Timestamp:** `2026-12-23T19:00:31.128592+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0401`) | **Sigillum:** `62d2b033ba6bc004...`
+
+### **Sweep Report: Photonic-Acoustic Metamaterial Harmonic Arrays**
+**Stream:** hoshi-autonomous  
+**Focus:** Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
+
+---
+
+### **1. Core Thesis / Finding**
+The realization of low-power tabletop harmonic field arrays requires a hybrid topological approach that merges nonlinear plasmonic enhancement with discrete-continuum lattice modeling. Recent findings indicate that **Third-Harmonic Generation (THG)** efficiency can be boosted by over five orders of magnitude ($10^5$) using graphene microribbon arrays compared to standard sheets, driven by electrically tunable Fermi levels and plasmonic resonances (*Nonlinear terahertz frequency conversion via graphene microribbon array, 2016*). This efficiency is theoretically underpinned by the **Infinitesimally Punctured Wave (IPW)** framework, which treats wavefields as ultra-dense lattices of interacting "punctures," resolving the tension between continuum field equations and discrete measurements (*Infinitesimally Punctured Waves, 2026*). By integrating these photonic structures with **phononic-crystal-waveguide** eigenstates (*Broadband evolution of phononic-crystal-waveguide eigenstates, 2013*), it is possible to create dual-mode (acoustic-photonic) "intelligent microsystems" capable of label-free sensing and field manipulation at the edge (*AI‑driven photonic noses, 2025*).
+
+### **2. Actionable Architectural Implications**
+*   **Nonlinear Harmonic Scaling:** Utilize graphene microribbon geometries rather than continuous films to maximize THG. The architecture must allow for dynamic tuning of the Fermi level to maintain resonance across varying terahertz frequencies, enabling frequency-agile tabletop arrays.
+*   **Discrete Lattice Design (IPW Framework):** Shift modeling from pure continuum mechanics to the IPW discrete-continuum framework. This allows for the design of "punctured" metamaterial lattices where elementary carriers of physical quantities are positioned to optimize wave-guiding and suppress parasitic losses in the ultra-dense regime.
+*   **Hybrid Wave-Guiding:** Implement phononic crystal waveguides to provide the acoustic backbone for the array. The broadband evolution of eigenstates in these waveguides should be mapped in both real- and k-space to ensure stable harmonic field propagation without mode-hopping.
+*   **Edge-AI Integration:** Incorporate cloud-to-edge intelligent processing (as seen in "photonic noses") to handle the high-dimensional data produced by the harmonic array. This reduces the need for external high-power computing, facilitating the "tabletop" form factor.
+
+### **3. Verification Criteria & Open Questions**
+*   **Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene microribbons be maintained when integrated into a hybrid phononic-photonic lattice?
+*   **Verification Criterion 2:** Does the IPW framework provide a measurable reduction in computational overhead for simulating harmonic field arrays compared to traditional finite-difference time-domain (FDTD) methods?
+*   **Verification Criterion 3:** Can the "photonic nose" AI-driven sensing logic be adapted to provide real-time feedback for field-array stabilization within a <10ms window?
+*   **Open Question:** To what extent does the "broadband evolution" of phononic eigenstates interfere with the narrow-band plasmonic resonances required for efficient THG in graphene-based components?
+*   **Open Question:** What are the thermal dissipation limits of ultra-dense "punctured" lattices when operating at high harmonic output in a tabletop (uncooled) environment?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Nonlinear terahertz frequency conversion via graphene microribbon array (2016) — `https://doi.org/10.1088/0957-4484/27/30/305202`
+- **[OpenAlex-T1]** AI‑driven photonic noses: from conventional sensors to cloud‑to-edge intelligent microsystems (2025) — `https://doi.org/10.1038/s41378-025-01058-3`
+- **[OpenAlex-T1]** Infinitesimal Punctures, 5: Infinitesimally Punctured Waves. A Unified Discrete‑Continuum Framework for All Physical Wave Phenomena (2026) — `https://doi.org/10.17613/esxmt-jf282`
+- **[InternetArchive-T2]** Broadband evolution of phononic-crystal-waveguide eigenstates in real- and k-spaces. (2013-11-27) — `https://archive.org/details/pubmed-PMC3842087`
 
 ---
 

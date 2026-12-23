@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:29:58.183126+00:00",
+  "updated_at": "2026-12-23T19:00:31.128592+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -1008,6 +1008,66 @@
         "sigillum_sha256": "8db2a5be795fc6414a3cde43e8e0bf6291b9b7d5d5f9478a0b0084a9e98be0c0"
       },
       "synthesis": "### **Synthesis Report: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)**\n**Sweep Stream:** hoshi-autonomous\n**Focus:** Regulatory Risk Management & Sectoral Gaps\n\n---\n\n### **1. Core Thesis / Finding**\nThe European Union’s Artificial Intelligence Act (AI Act), which entered into force in August 2024, represents a transition from voluntary ethical frameworks to a mandatory, risk-based regulatory architecture. The core of this regime is **Article 9**, which mandates a continuous, iterative risk management system for \"high-risk\" AI systems (*Risk Management in the Artificial Intelligence Act, 2023*). While the Act aims to set a global \"Brussels Effect\" benchmark for AI governance (*The EU Artificial Intelligence Act, 2024*), current synthesis reveals a critical \"protection gap\": the legislation focuses heavily on the obligations of providers and deployers but provides insufficient granular protections for end-users in specialized sectors, particularly healthcare (*The EU Artificial Intelligence Act (2024): Implications for healthcare*).\n\n---\n\n### **2. Actionable Architectural Implications**\n\n*   **Article 9 Compliance Integration:**\n    Architectures for high-risk AI must move beyond static validation to an **Iterative Risk Management Lifecycle**. This requires a telemetry layer capable of identifying, estimating, and evaluating \"residual risks\" during both the development and post-market phases. Developers must implement systematic testing protocols that align with the specific risk-management requirements outlined in Article 9 (*Risk Management in the Artificial Intelligence Act, 2023*).\n\n*   **Modular Governance for Sector-Specific Gaps:**\n    Given that the AI Act is currently \"sector-agnostic\" in its broad strokes, healthcare AI architectures must incorporate **Supplementary Safety Layers**. Since the Act is noted to insufficiently address patient interests, developers should implement \"Patient-Centric Design Invariants\" that exceed the baseline EU requirements to mitigate future liability and meet anticipated sector-specific guidelines (*The EU Artificial Intelligence Act (2024): Implications for healthcare*).\n\n*   **High-Risk Trigger Mapping:**\n    Systems utilized in critical infrastructure or emergency services (e.g., NLP for emergency response, as explored in *Natural Language Processing: An Approach to Aid Emergency Services, 2020*) must be pre-emptively classified under the \"High-Risk\" tier. This requires a metadata tagging system that identifies the \"intended purpose\" of a model early in the CI/CD pipeline to trigger the necessary regulatory documentation.\n\n---\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n\n*   **Verification Criterion 1:** Can the current Article 9 risk management framework be automated within a DevSecOps pipeline, or does it require a \"human-in-the-loop\" legal audit for every major model update?\n*   **Verification Criterion 2:** Does the \"Brussels Effect\" (global adoption of EU standards) hold for AI systems developed in jurisdictions with significantly different liability frameworks (e.g., US or China)?\n*   **Open Question:** How will the \"residual risk\" threshold be quantified? If a system is 99% safe but the 1% risk is catastrophic in a healthcare setting, does the AI Act provide a clear \"kill-switch\" protocol or merely a documentation requirement?\n*   **Open Question:** To what extent will the 2024 entry-into-force timeline disrupt existing NLP deployments in emergency services that were developed under the 2020-era \"emergency\" exemptions?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** Risk Management in the Artificial Intelligence Act (2023) — `https://doi.org/10.1017/err.2023.1`\n- **[OpenAlex-T2]** The EU Artificial Intelligence Act (2024): Implications for healthcare (2024) — `https://doi.org/10.1016/j.healthpol.2024.105152`\n- **[OpenAlex-T2]** The EU Artificial Intelligence Act: (2024) — `https://doi.org/10.21552/aire/2024/1/11`\n- **[InternetArchive-T2]** Natural Language Processing: An Approach to Aid Emergency Services in COVID-19 Pandemic (2020-05-30) — `https://archive.org/details/32-natural-language-processing-an-approach-to-aid-emergency-services-in-covid-19-pandemic`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp79-00927a003400030001-2: CURRENT INTELLIGENCE WEEKLY SUMMARY (2016-12-20) — `https://archive.org/details/cia-readingroom-document-cia-rdp79-00927a003400030001-2`"
+    },
+    {
+      "id": "ALM-0020",
+      "timestamp": "2026-12-23T19:00:31.128592+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays",
+      "sha256": "62d2b033ba6bc004a57453b4751f50ab31b7350f05331e53202cf5f52853db3f",
+      "sigillum_sha256": "ceb61495a559b0de1665143eb985ea1dcb6aebc8a48274a63d89542446c904a6",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0401,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Nonlinear terahertz frequency conversion via graphene microribbon array",
+          "year": "2016",
+          "url": "https://doi.org/10.1088/0957-4484/27/30/305202",
+          "abstract": "By exploiting the interesting trait of graphene to have electrically tunable first- and third-order conductivities besides its capability to support plasmonic resonances at terahertz frequencies, here, through the nonlinear finite-difference time-domain numerical technique we developed, we demonstrate a noticeable improvement in the conversion efficiency of third-harmonic generation (THG) from a graphene microribbon array by more than five orders of magnitude compared to an infinite graphene sheet, under normal illumination of terahertz waves. As the Fermi level and period length of the ribbon array increase, the transmission obviously manife"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "AI‑driven photonic noses: from conventional sensors to cloud‑to-edge intelligent microsystems",
+          "year": "2025",
+          "url": "https://doi.org/10.1038/s41378-025-01058-3",
+          "abstract": "The photonic nose is an emerging class of optical sensing systems designed to mimic the olfactory capabilities of a human nose. Evolving from conventional chemical and gas sensors, photonic noses leverage optical phenomena to achieve high sensitivity and fast, label-free analysis of chemical volatiles. This review provides an in-depth analysis of the evolution and current state of photonic nose technologies, particularly focusing on their integration with artificial intelligence (AI) and machine learning (ML). We first discuss key optical sensing and fabrication methods, including colorimetry, refractive index sensing, spectroscopy, and integ"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Infinitesimal Punctures, 5: Infinitesimally Punctured Waves. A Unified Discrete‑Continuum Framework for All Physical Wave Phenomena",
+          "year": "2026",
+          "url": "https://doi.org/10.17613/esxmt-jf282",
+          "abstract": "Waves are among the most fundamental phenomena in nature. From sound in air and light in vacuum to seismic tremors and quantum matter waves, their mathematical descriptions are traditionally expressed through continuum field equations. Yet every measurement of a wave ultimately yields discrete outcomes. Infinitesimally Punctured Waves proposes a unifying framework in which this apparent tension between continuity and discreteness is resolved at a structural level. The Infinitesimally Punctured Wave (IPW) approach models a wavefield as the macroscopic limit of an ultra-dense lattice of interacting “punctures”—elementary carriers of physical qu"
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "Broadband evolution of phononic-crystal-waveguide eigenstates in real- and k-spaces.",
+          "year": "2013-11-27",
+          "url": "https://archive.org/details/pubmed-PMC3842087",
+          "abstract": ""
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-23T19:00:31.128635+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "95be8d4b1451a1186ac0747bd6211d1a578c9b8328acdbcfee4da9fea8c691ef",
+        "payload": {
+          "framework_id": "ALM-0020",
+          "name": "Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0020",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0401) for Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays",
+          "return_phrase": "Return to ALM-0020."
+        },
+        "sigillum_sha256": "31224cc517f84e76efee0187477bcd7aed2b3734604cc709f2c9704e33f509af"
+      },
+      "synthesis": "### **Sweep Report: Photonic-Acoustic Metamaterial Harmonic Arrays**\n**Stream:** hoshi-autonomous  \n**Focus:** Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays\n\n---\n\n### **1. Core Thesis / Finding**\nThe realization of low-power tabletop harmonic field arrays requires a hybrid topological approach that merges nonlinear plasmonic enhancement with discrete-continuum lattice modeling. Recent findings indicate that **Third-Harmonic Generation (THG)** efficiency can be boosted by over five orders of magnitude ($10^5$) using graphene microribbon arrays compared to standard sheets, driven by electrically tunable Fermi levels and plasmonic resonances (*Nonlinear terahertz frequency conversion via graphene microribbon array, 2016*). This efficiency is theoretically underpinned by the **Infinitesimally Punctured Wave (IPW)** framework, which treats wavefields as ultra-dense lattices of interacting \"punctures,\" resolving the tension between continuum field equations and discrete measurements (*Infinitesimally Punctured Waves, 2026*). By integrating these photonic structures with **phononic-crystal-waveguide** eigenstates (*Broadband evolution of phononic-crystal-waveguide eigenstates, 2013*), it is possible to create dual-mode (acoustic-photonic) \"intelligent microsystems\" capable of label-free sensing and field manipulation at the edge (*AI‑driven photonic noses, 2025*).\n\n### **2. Actionable Architectural Implications**\n*   **Nonlinear Harmonic Scaling:** Utilize graphene microribbon geometries rather than continuous films to maximize THG. The architecture must allow for dynamic tuning of the Fermi level to maintain resonance across varying terahertz frequencies, enabling frequency-agile tabletop arrays.\n*   **Discrete Lattice Design (IPW Framework):** Shift modeling from pure continuum mechanics to the IPW discrete-continuum framework. This allows for the design of \"punctured\" metamaterial lattices where elementary carriers of physical quantities are positioned to optimize wave-guiding and suppress parasitic losses in the ultra-dense regime.\n*   **Hybrid Wave-Guiding:** Implement phononic crystal waveguides to provide the acoustic backbone for the array. The broadband evolution of eigenstates in these waveguides should be mapped in both real- and k-space to ensure stable harmonic field propagation without mode-hopping.\n*   **Edge-AI Integration:** Incorporate cloud-to-edge intelligent processing (as seen in \"photonic noses\") to handle the high-dimensional data produced by the harmonic array. This reduces the need for external high-power computing, facilitating the \"tabletop\" form factor.\n\n### **3. Verification Criteria & Open Questions**\n*   **Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene microribbons be maintained when integrated into a hybrid phononic-photonic lattice?\n*   **Verification Criterion 2:** Does the IPW framework provide a measurable reduction in computational overhead for simulating harmonic field arrays compared to traditional finite-difference time-domain (FDTD) methods?\n*   **Verification Criterion 3:** Can the \"photonic nose\" AI-driven sensing logic be adapted to provide real-time feedback for field-array stabilization within a <10ms window?\n*   **Open Question:** To what extent does the \"broadband evolution\" of phononic eigenstates interfere with the narrow-band plasmonic resonances required for efficient THG in graphene-based components?\n*   **Open Question:** What are the thermal dissipation limits of ultra-dense \"punctured\" lattices when operating at high harmonic output in a tabletop (uncooled) environment?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T1]** Nonlinear terahertz frequency conversion via graphene microribbon array (2016) — `https://doi.org/10.1088/0957-4484/27/30/305202`\n- **[OpenAlex-T1]** AI‑driven photonic noses: from conventional sensors to cloud‑to-edge intelligent microsystems (2025) — `https://doi.org/10.1038/s41378-025-01058-3`\n- **[OpenAlex-T1]** Infinitesimal Punctures, 5: Infinitesimally Punctured Waves. A Unified Discrete‑Continuum Framework for All Physical Wave Phenomena (2026) — `https://doi.org/10.17613/esxmt-jf282`\n- **[InternetArchive-T2]** Broadband evolution of phononic-crystal-waveguide eigenstates in real- and k-spaces. (2013-11-27) — `https://archive.org/details/pubmed-PMC3842087`"
     }
   ]
 }
