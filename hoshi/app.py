@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import hmac
+import json
 from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -14,6 +15,7 @@ from .cuc_runes import (
     evaluate_hoshi_rune_gate,
     verify_almanac_capsule,
 )
+from .capsule_auth import sign_almanac_capsule
 from .db import fetch_latest_state, fetch_recent_memories, init_db
 from .garden import get_almanac_list, plant_seed, water_framework
 from .router import chronovisor_query, engine_step
@@ -38,6 +40,20 @@ def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
     app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = {}
+    app.config["HOSHI_CAPSULE_SIGNING_KEY"] = None
+    app.config["HOSHI_CAPSULE_SIGNING_KEY_ID"] = None
+    # Environment values are deployment configuration, never capsule-supplied trust.
+    trusted_keys_json = os.environ.get("HOSHI_TRUSTED_CAPSULE_KEYS_JSON", "").strip()
+    if trusted_keys_json:
+        try:
+            parsed_keys = json.loads(trusted_keys_json)
+            if not isinstance(parsed_keys, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in parsed_keys.items()):
+                raise ValueError("trusted key registry must be a JSON object of key IDs to base64 public keys")
+            app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = parsed_keys
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise RuntimeError("Invalid HOSHI_TRUSTED_CAPSULE_KEYS_JSON configuration") from exc
+    app.config["HOSHI_CAPSULE_SIGNING_KEY"] = os.environ.get("HOSHI_CAPSULE_SIGNING_KEY")
+    app.config["HOSHI_CAPSULE_SIGNING_KEY_ID"] = os.environ.get("HOSHI_CAPSULE_SIGNING_KEY_ID")
     if config:
         app.config.update(config)
     init_db()
@@ -162,7 +178,20 @@ def create_app(config: dict | None = None) -> Flask:
         res = water_framework(fr_id, level=2)
         if not res:
             return jsonify({"error": f"{fr_id} not found"}), 404
-        return jsonify(build_almanac_capsule(res))
+        signing_key = app.config.get("HOSHI_CAPSULE_SIGNING_KEY")
+        signing_key_id = app.config.get("HOSHI_CAPSULE_SIGNING_KEY_ID")
+        if not signing_key or not signing_key_id:
+            return jsonify({
+                "error": "Authenticated capsule export is unavailable: signing key configuration is missing."
+            }), 503
+        try:
+            capsule = build_almanac_capsule(res)
+            return jsonify(sign_almanac_capsule(
+                capsule, key_id=signing_key_id, private_key=signing_key
+            ))
+        except (TypeError, ValueError) as exc:
+            app.logger.error("Capsule signing configuration is invalid: %s", exc)
+            return jsonify({"error": "Authenticated capsule export could not be completed."}), 503
 
     @app.route("/api/capsule/import", methods=["POST", "OPTIONS"])
     def api_capsule_import():
