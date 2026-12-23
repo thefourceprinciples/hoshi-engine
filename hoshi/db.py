@@ -380,7 +380,10 @@ def record_memory_review(
         previous_review = row["review_state"]
         previous_promotion = row["promotion_state"]
         reviewed_at = utc_now_iso()
-        promoted_at = reviewed_at if promotion_state == "active" and previous_promotion != "active" else row["promoted_at"]
+        if promotion_state == "active":
+            promoted_at = row["promoted_at"] if previous_promotion == "active" else reviewed_at
+        else:
+            promoted_at = None
         auth_status = source_authentication_status or row["source_authentication_status"]
 
         conn.execute(
