@@ -237,6 +237,20 @@
       "sha256": "cc6901bb66ac2bb6cb34f3c2251c9edbbf5a080ab80c1f926fa28c918006973b",
       "water_count": 1,
       "timestamp": "2026-12-22T19:20:52.463443+00:00"
+    },
+    {
+      "framework_id": "FR-218",
+      "origin_alm_id": "ALM-0018",
+      "name": "Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-218",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Verification Criterion 2 (Rock River Corridor)",
+      "return_phrase": "Return to FR-218 (ALM-0018).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "34b6f60883f0cb77ae823bfcfc84666413f9143992530b15526a14f15714d4cd",
+      "water_count": 1,
+      "timestamp": "2026-12-23T00:30:32.761992+00:00"
     }
   ]
 }
