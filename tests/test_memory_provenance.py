@@ -193,3 +193,45 @@ def test_existing_memory_rows_migrate_as_legacy_unreviewed_records(tmp_path):
     assert memory["knowledge_status"] == "unclassified"
     assert memory["review_state"] == "unreviewed"
     assert memory["promotion_state"] == "candidate"
+
+
+def test_demotion_clears_current_promotion_timestamp_but_keeps_event_history(tmp_path):
+    db_path = tmp_path / "demotion.sqlite"
+    init_db(db_path)
+    memory_id = insert_memory(
+        "A supported statement with evidence.",
+        "research",
+        "researcher",
+        0.7,
+        0.8,
+        0.1,
+        db_path=db_path,
+    )
+    active = record_memory_review(
+        memory_id,
+        actor="steward:test",
+        rationale="Evidence reviewed and accepted.",
+        verification_status="verified",
+        knowledge_status="supported",
+        review_state="approved",
+        promotion_state="active",
+        evidence_refs=["evidence:one"],
+        db_path=db_path,
+    )
+    assert active["promoted_at"] is not None
+
+    demoted = record_memory_review(
+        memory_id,
+        actor="steward:test",
+        rationale="New review supersedes the prior promotion.",
+        verification_status="in_review",
+        knowledge_status="disputed",
+        review_state="in_review",
+        promotion_state="candidate",
+        db_path=db_path,
+    )
+    assert demoted["promoted_at"] is None
+    events = recent_memory_review_events(memory_id, db_path=db_path)
+    assert len(events) == 2
+    assert events[0]["previous_promotion_state"] == "active"
+    assert events[0]["promotion_state"] == "candidate"
