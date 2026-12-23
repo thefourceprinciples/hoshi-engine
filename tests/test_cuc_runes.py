@@ -14,8 +14,8 @@ def test_rune_registry_has_32_unique_entries_and_expected_symmetry():
     assert len(CUC_32_RUNES) == 32
     assert len({r["glyph"] for r in CUC_32_RUNES}) == 32
     assert len({r["name"] for r in CUC_32_RUNES}) == 32
-    assert sum(r["sym"] == "signed_vector" for r in CUC_32_RUNES) == 18
-    assert sum(r["sym"] == "invariant" for r in CUC_32_RUNES) == 14
+    assert sum(r["sym"] == "signed_vector" for r in CUC_32_RUNES) == 19
+    assert sum(r["sym"] == "invariant" for r in CUC_32_RUNES) == 13
 
 
 def test_rune_gate_admits_low_risk_state_and_returns_current_api_fields():
@@ -28,7 +28,7 @@ def test_rune_gate_admits_low_risk_state_and_returns_current_api_fields():
         "ambiguity_score": 0.05,
     }, payload_text="CIF-000 verified")
     assert verdict["halted"] is False
-    assert verdict["sig"] == "ᛢ → ᛥ → ᛪ"
+    assert verdict["sig"] == "ᛡ → ᛥ → ᛪ"
     assert verdict["darkness_dt"] <= DARKNESS_BREAKER_MAX
     assert verdict["breaker_limit"] == DARKNESS_BREAKER_MAX
     assert verdict["harmonia_locked"] is True

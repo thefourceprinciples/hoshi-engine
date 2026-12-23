@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .cuc_runes import evaluate_hoshi_rune_gate
-from .db import DB_PATH, get_conn, json_dumps, latest_identity_state
+from .db import DB_PATH, get_conn, json_dumps, json_loads, latest_identity_state
 from .garden import handle_garden_command
 from .parser import ParsedSignal, clamp, parse_signal, sanitize_capsules, save_parsed_signal
 
@@ -87,25 +87,91 @@ def insert_memory(
     text: str, memory_kind: str, role_mode: str, anchor_strength: float,
     stability_weight: float, drift_risk: float, tags: Optional[List[str]] = None,
     dedupe_key: Optional[str] = None, db_path: Path = DB_PATH,
+    source_type: str = "conversation_input", source_ref: str = "",
+    source_authentication_status: str = "unknown",
+    evidence_refs: Optional[List[str]] = None,
+    provenance: Optional[Dict[str, Any]] = None,
 ) -> int:
+    """Insert a candidate memory and append its source provenance event.
+
+    Ingestion never marks a claim verified, established, reviewed, or active.
+    """
+    source_type = str(source_type or "unknown").strip()
+    source_ref = str(source_ref or "").strip()
+    if source_authentication_status not in {"unknown", "authenticated", "unauthenticated", "not_applicable"}:
+        raise ValueError("INVALID_SOURCE_AUTHENTICATION_STATUS")
+    refs = evidence_refs or []
+    if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in refs):
+        raise ValueError("INVALID_EVIDENCE_REFERENCES")
+    provenance_record = dict(provenance or {})
+    provenance_record.update({
+        "source_type": source_type,
+        "source_ref": source_ref,
+        "source_authentication_status": source_authentication_status,
+    })
+
     with closing(get_conn(db_path)) as conn, conn:
+        existing = None
         if dedupe_key:
             existing = conn.execute(
-                "SELECT id FROM memory_entries WHERE dedupe_key = ? ORDER BY id DESC LIMIT 1",
+                "SELECT id, evidence_refs_json, provenance_json FROM memory_entries WHERE dedupe_key = ? ORDER BY id DESC LIMIT 1",
                 (dedupe_key,),
             ).fetchone()
-            if existing:
-                return int(existing["id"])
-        cur = conn.execute(
+        if existing:
+            memory_id = int(existing["id"])
+            merged_refs = list(dict.fromkeys(
+                json_loads(existing["evidence_refs_json"], []) + [ref.strip() for ref in refs]
+            ))
+            current_provenance = json_loads(existing["provenance_json"], {})
+            if not isinstance(current_provenance, dict):
+                current_provenance = {"legacy_value": current_provenance}
+            ingestion_events = current_provenance.get("ingestion_events", [])
+            if not isinstance(ingestion_events, list):
+                ingestion_events = []
+            ingestion_events.append(provenance_record)
+            current_provenance["ingestion_events"] = ingestion_events
+            conn.execute(
+                "UPDATE memory_entries SET evidence_refs_json = ?, provenance_json = ? WHERE id = ?",
+                (json_dumps(merged_refs), json_dumps(current_provenance), memory_id),
+            )
+        else:
+            initial_provenance = {"ingestion_events": [provenance_record]}
+            cur = conn.execute(
+                """
+                INSERT INTO memory_entries (
+                    text, memory_kind, role_mode, anchor_strength,
+                    stability_weight, drift_risk, tags_json, dedupe_key,
+                    source_type, source_ref, source_authentication_status,
+                    evidence_refs_json, verification_status, knowledge_status,
+                    review_state, promotion_state, provenance_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unverified',
+                          'unclassified', 'unreviewed', 'candidate', ?)
+                """,
+                (
+                    text, memory_kind, role_mode, anchor_strength, stability_weight,
+                    drift_risk, json_dumps(tags or []), dedupe_key, source_type,
+                    source_ref, source_authentication_status, json_dumps(refs),
+                    json_dumps(initial_provenance),
+                ),
+            )
+            memory_id = int(cur.lastrowid)
+
+        conn.execute(
             """
-            INSERT INTO memory_entries (
-                text, memory_kind, role_mode, anchor_strength,
-                stability_weight, drift_risk, tags_json, dedupe_key
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO memory_provenance_events (
+                memory_id, event_type, source_type, source_ref,
+                source_authentication_status, evidence_refs_json,
+                provenance_json, actor, notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (text, memory_kind, role_mode, anchor_strength, stability_weight, drift_risk, json_dumps(tags or []), dedupe_key),
+            (
+                memory_id, "SOURCE_INGESTED", source_type, source_ref,
+                source_authentication_status, json_dumps(refs),
+                json_dumps(provenance_record), "ingestion_pipeline",
+                "Ingestion is not verification or promotion.",
+            ),
         )
-        return int(cur.lastrowid)
+        return memory_id
 
 
 def chronovisor_query(text: str, signal: ParsedSignal, db_path: Path = DB_PATH) -> Dict[str, Any]:
@@ -188,6 +254,10 @@ def ingest_manifest(text: str, db_path: Path = DB_PATH) -> Dict[str, Any]:
                 tags=re.findall(r"[A-Za-z0-9_\-]+", item.get("tags", "")),
                 dedupe_key=item.get("dedupe_key"),
                 db_path=db_path,
+                source_type=item.get("source_type", "manifest_input"),
+                source_ref=item.get("source_ref", ""),
+                evidence_refs=[ref.strip() for ref in item.get("evidence_refs", "").split(",") if ref.strip()],
+                provenance={"manifest_item_id": item.get("id", ""), "manifest_type": item.get("type", "reflection")},
             )
             inserted_ids.append(mid)
     for item in blocks["capsules"]:
@@ -279,6 +349,8 @@ def engine_step(text: str, db_path: Path = DB_PATH) -> Dict[str, Any]:
             tags=signal.capsule_candidates or [signal.intent_class, signal.role_pressure],
             dedupe_key=dkey,
             db_path=db_path,
+            source_type="conversation_input",
+            provenance={"intent_class": signal.intent_class, "role_pressure": signal.role_pressure},
         )
         structured_result["memory_id"] = mid
         notes.append(f"Archived signal as memory #{mid}.")
@@ -295,6 +367,8 @@ def engine_step(text: str, db_path: Path = DB_PATH) -> Dict[str, Any]:
             tags=["identity_touch", "governance"],
             dedupe_key=f"identity::{ckey}",
             db_path=db_path,
+            source_type="identity_conversation_input",
+            provenance={"intent_class": signal.intent_class, "role_pressure": signal.role_pressure},
         )
         structured_result["identity_memory_id"] = imid
         notes.append(f"Committed identity-relevant material as memory #{imid}.")
