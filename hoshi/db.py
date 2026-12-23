@@ -118,10 +118,85 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 drift_risk REAL DEFAULT 0.1,
                 tags_json TEXT DEFAULT '[]',
                 dedupe_key TEXT,
+                source_type TEXT DEFAULT 'legacy_import',
+                source_ref TEXT DEFAULT '',
+                source_authentication_status TEXT DEFAULT 'unknown',
+                evidence_refs_json TEXT DEFAULT '[]',
+                verification_status TEXT DEFAULT 'unverified',
+                knowledge_status TEXT DEFAULT 'unclassified',
+                review_state TEXT DEFAULT 'unreviewed',
+                promotion_state TEXT DEFAULT 'candidate',
+                provenance_json TEXT DEFAULT '{}',
+                reviewed_by TEXT,
+                reviewed_at TIMESTAMP,
+                promoted_at TIMESTAMP,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
             """
         )
+        # Backward-compatible migration for existing memory records. Legacy
+        # rows remain intact and are explicitly marked unreviewed/unclassified.
+        memory_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(memory_entries)").fetchall()
+        }
+        memory_migrations = {
+            "source_type": "TEXT DEFAULT 'legacy_import'",
+            "source_ref": "TEXT DEFAULT ''",
+            "source_authentication_status": "TEXT DEFAULT 'unknown'",
+            "evidence_refs_json": "TEXT DEFAULT '[]'",
+            "verification_status": "TEXT DEFAULT 'unverified'",
+            "knowledge_status": "TEXT DEFAULT 'unclassified'",
+            "review_state": "TEXT DEFAULT 'unreviewed'",
+            "promotion_state": "TEXT DEFAULT 'candidate'",
+            "provenance_json": "TEXT DEFAULT '{}'",
+            "reviewed_by": "TEXT",
+            "reviewed_at": "TIMESTAMP",
+            "promoted_at": "TIMESTAMP",
+        }
+        for column, declaration in memory_migrations.items():
+            if column not in memory_columns:
+                conn.execute(f"ALTER TABLE memory_entries ADD COLUMN {column} {declaration}")
+
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS memory_provenance_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                memory_id INTEGER NOT NULL,
+                event_type TEXT NOT NULL,
+                source_type TEXT NOT NULL,
+                source_ref TEXT DEFAULT '',
+                source_authentication_status TEXT DEFAULT 'unknown',
+                evidence_refs_json TEXT DEFAULT '[]',
+                provenance_json TEXT DEFAULT '{}',
+                actor TEXT DEFAULT 'ingestion_pipeline',
+                notes TEXT DEFAULT '',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY(memory_id) REFERENCES memory_entries(id)
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS memory_review_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                memory_id INTEGER NOT NULL,
+                previous_verification_status TEXT,
+                verification_status TEXT NOT NULL,
+                previous_knowledge_status TEXT,
+                knowledge_status TEXT NOT NULL,
+                previous_review_state TEXT,
+                review_state TEXT NOT NULL,
+                previous_promotion_state TEXT,
+                promotion_state TEXT NOT NULL,
+                actor TEXT NOT NULL,
+                rationale TEXT NOT NULL,
+                evidence_refs_json TEXT DEFAULT '[]',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY(memory_id) REFERENCES memory_entries(id)
+            )
+            """
+        )
+
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS interaction_logs (
@@ -212,6 +287,8 @@ def recent_memories(limit: int = 12, db_path: Path = DB_PATH) -> List[Dict[str, 
     for row in rows:
         item = dict(row)
         item["tags"] = json_loads(item.pop("tags_json", "[]"), [])
+        item["evidence_refs"] = json_loads(item.pop("evidence_refs_json", "[]"), [])
+        item["provenance"] = json_loads(item.pop("provenance_json", "{}"), {})
         out.append(item)
     return out
 
@@ -229,3 +306,164 @@ def recent_chronovisor_queries(limit: int = 8, db_path: Path = DB_PATH) -> List[
 fetch_latest_state = latest_identity_state
 fetch_recent_memories = recent_memories
 
+
+
+KNOWLEDGE_STATUSES = {
+    "unclassified", "unknown", "hypothesis", "provisional", "supported",
+    "established", "disputed", "refuted", "opinion",
+}
+VERIFICATION_STATUSES = {"unverified", "in_review", "verified", "rejected", "not_applicable"}
+REVIEW_STATES = {"unreviewed", "in_review", "reviewed", "approved", "rejected"}
+PROMOTION_STATES = {"candidate", "active", "superseded", "quarantined", "rejected"}
+SOURCE_AUTHENTICATION_STATES = {"unknown", "authenticated", "unauthenticated", "not_applicable"}
+
+
+def record_memory_review(
+    memory_id: int,
+    *,
+    actor: str,
+    rationale: str,
+    verification_status: str,
+    knowledge_status: str,
+    review_state: str,
+    promotion_state: str,
+    evidence_refs: Optional[List[str]] = None,
+    source_authentication_status: Optional[str] = None,
+    db_path: Path = DB_PATH,
+) -> Dict[str, Any]:
+    """Append an explicit human/system review decision; this function does not authenticate its caller.
+
+    Callers must enforce steward authorization before invoking this database primitive.
+    """
+    actor = str(actor or "").strip()
+    rationale = str(rationale or "").strip()
+    if not actor or not rationale:
+        raise ValueError("REVIEW_ACTOR_AND_RATIONALE_REQUIRED")
+
+    verification_status = str(verification_status).lower().strip()
+    knowledge_status = str(knowledge_status).lower().strip()
+    review_state = str(review_state).lower().strip()
+    promotion_state = str(promotion_state).lower().strip()
+    if verification_status not in VERIFICATION_STATUSES:
+        raise ValueError("INVALID_VERIFICATION_STATUS")
+    if knowledge_status not in KNOWLEDGE_STATUSES:
+        raise ValueError("INVALID_KNOWLEDGE_STATUS")
+    if review_state not in REVIEW_STATES:
+        raise ValueError("INVALID_REVIEW_STATE")
+    if promotion_state not in PROMOTION_STATES:
+        raise ValueError("INVALID_PROMOTION_STATE")
+    if source_authentication_status is not None:
+        source_authentication_status = str(source_authentication_status).lower().strip()
+        if source_authentication_status not in SOURCE_AUTHENTICATION_STATES:
+            raise ValueError("INVALID_SOURCE_AUTHENTICATION_STATUS")
+
+    refs = evidence_refs or []
+    if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in refs):
+        raise ValueError("INVALID_EVIDENCE_REFERENCES")
+
+    with closing(get_conn(db_path)) as conn, conn:
+        row = conn.execute("SELECT * FROM memory_entries WHERE id = ?", (memory_id,)).fetchone()
+        if not row:
+            raise KeyError(f"MEMORY_NOT_FOUND:{memory_id}")
+        existing_refs = json_loads(row["evidence_refs_json"], [])
+        merged_refs = list(dict.fromkeys(existing_refs + [ref.strip() for ref in refs]))
+        if verification_status == "verified" and not merged_refs:
+            raise ValueError("VERIFIED_MEMORY_REQUIRES_EVIDENCE_REFERENCE")
+        if promotion_state == "active":
+            if review_state != "approved" or verification_status != "verified":
+                raise ValueError("ACTIVE_MEMORY_REQUIRES_APPROVED_VERIFIED_REVIEW")
+            if knowledge_status not in {"supported", "established"} or not merged_refs:
+                raise ValueError("ACTIVE_MEMORY_REQUIRES_SUPPORTED_OR_ESTABLISHED_EVIDENCE")
+
+        previous_verification = row["verification_status"]
+        previous_knowledge = row["knowledge_status"]
+        previous_review = row["review_state"]
+        previous_promotion = row["promotion_state"]
+        reviewed_at = utc_now_iso()
+        promoted_at = reviewed_at if promotion_state == "active" and previous_promotion != "active" else row["promoted_at"]
+        auth_status = source_authentication_status or row["source_authentication_status"]
+
+        conn.execute(
+            """
+            UPDATE memory_entries
+            SET source_authentication_status = ?, evidence_refs_json = ?,
+                verification_status = ?, knowledge_status = ?, review_state = ?,
+                promotion_state = ?, reviewed_by = ?, reviewed_at = ?,
+                promoted_at = ?
+            WHERE id = ?
+            """,
+            (
+                auth_status, json_dumps(merged_refs), verification_status,
+                knowledge_status, review_state, promotion_state, actor,
+                reviewed_at, promoted_at, memory_id,
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO memory_review_events (
+                memory_id, previous_verification_status, verification_status,
+                previous_knowledge_status, knowledge_status, previous_review_state,
+                review_state, previous_promotion_state, promotion_state,
+                actor, rationale, evidence_refs_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                memory_id, previous_verification, verification_status,
+                previous_knowledge, knowledge_status, previous_review,
+                review_state, previous_promotion, promotion_state,
+                actor, rationale, json_dumps(refs),
+            ),
+        )
+        updated = conn.execute("SELECT * FROM memory_entries WHERE id = ?", (memory_id,)).fetchone()
+        result = dict(updated)
+        result["evidence_refs"] = json_loads(result.pop("evidence_refs_json", "[]"), [])
+        result["provenance"] = json_loads(result.pop("provenance_json", "{}"), {})
+        return result
+
+
+def recent_memory_provenance_events(
+    memory_id: Optional[int] = None, limit: int = 50, db_path: Path = DB_PATH
+) -> List[Dict[str, Any]]:
+    with closing(get_conn(db_path)) as conn:
+        if memory_id is None:
+            rows = conn.execute(
+                "SELECT * FROM memory_provenance_events ORDER BY id DESC LIMIT ?", (limit,)
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM memory_provenance_events WHERE memory_id = ? ORDER BY id DESC LIMIT ?",
+                (memory_id, limit),
+            ).fetchall()
+    out = []
+    for row in rows:
+        item = dict(row)
+        item["evidence_refs"] = json_loads(item.pop("evidence_refs_json", "[]"), [])
+        item["provenance"] = json_loads(item.pop("provenance_json", "{}"), {})
+        out.append(item)
+    return out
+
+
+def recent_memory_review_events(
+    memory_id: Optional[int] = None, limit: int = 50, db_path: Path = DB_PATH
+) -> List[Dict[str, Any]]:
+    with closing(get_conn(db_path)) as conn:
+        if memory_id is None:
+            rows = conn.execute(
+                "SELECT * FROM memory_review_events ORDER BY id DESC LIMIT ?", (limit,)
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM memory_review_events WHERE memory_id = ? ORDER BY id DESC LIMIT ?",
+                (memory_id, limit),
+            ).fetchall()
+    out = []
+    for row in rows:
+        item = dict(row)
+        item["evidence_refs"] = json_loads(item.pop("evidence_refs_json", "[]"), [])
+        out.append(item)
+    return out
+
+
+def utc_now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat()
