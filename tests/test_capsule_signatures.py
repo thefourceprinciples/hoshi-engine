@@ -94,3 +94,56 @@ def test_import_endpoint_quarantines_unsigned_capsules_by_default():
     assert response.status_code == 422
     assert response.get_json()["status"] == "quarantined"
     assert response.get_json()["verification"]["reason"] == "SIGNATURE_REQUIRED"
+
+
+def test_export_endpoint_signs_capsule_and_import_accepts_configured_trust(monkeypatch):
+    import hoshi.app as app_module
+
+    private_key, public_key = keypair()
+    seed = {
+        "framework_id": "FR-EXPORT-001",
+        "name": "Export round trip",
+        "bed": "CORE",
+        "almanac_shelfmark": "ALMANAC::EXPORT",
+        "status": "seed",
+        "one_line_invariant": "Exports must be authenticated.",
+        "return_phrase": "Return to evidence.",
+    }
+    monkeypatch.setattr(app_module, "water_framework", lambda *_args, **_kwargs: seed)
+    app = create_app({
+        "TESTING": True,
+        "HOSHI_CAPSULE_SIGNING_KEY": private_key,
+        "HOSHI_CAPSULE_SIGNING_KEY_ID": "export-authority",
+        "HOSHI_TRUSTED_CAPSULE_KEYS": {"export-authority": public_key},
+    })
+    client = app.test_client()
+
+    exported = client.get("/api/capsule/export/FR-EXPORT-001")
+    assert exported.status_code == 200
+    signed_capsule = exported.get_json()
+    assert signed_capsule["authenticity"]["key_id"] == "export-authority"
+
+    verdict = verify_almanac_capsule(
+        signed_capsule,
+        trusted_public_keys={"export-authority": public_key},
+    )
+    assert verdict["admissible"] is True
+
+
+def test_export_endpoint_fails_closed_without_signing_configuration(monkeypatch):
+    import hoshi.app as app_module
+
+    monkeypatch.setattr(
+        app_module,
+        "water_framework",
+        lambda *_args, **_kwargs: {
+            "framework_id": "FR-UNSIGNED-001",
+            "name": "Unsigned export",
+            "bed": "CORE",
+            "one_line_invariant": "No implicit signing.",
+        },
+    )
+    app = create_app({"TESTING": True})
+    response = app.test_client().get("/api/capsule/export/FR-UNSIGNED-001")
+    assert response.status_code == 503
+    assert "signing key configuration is missing" in response.get_json()["error"]
