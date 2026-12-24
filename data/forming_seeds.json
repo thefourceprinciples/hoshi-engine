@@ -293,6 +293,20 @@
       "sha256": "960156ef73b41d6d7d193140e77db8dd3bff5135073844ffc57ffa90f6a5100d",
       "water_count": 1,
       "timestamp": "2026-12-24T00:23:10.949709+00:00"
+    },
+    {
+      "framework_id": "FR-222",
+      "origin_alm_id": "ALM-0022",
+      "name": "Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary w",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-222",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Integrity-Aware Provenance & Cross-Corpus Forensic Mapping**",
+      "return_phrase": "Return to FR-222 (ALM-0022).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "3c7c83767cc9a1a8d65ef33f4bc74a5ae4347580e163041b153ff7d6c6a7d44a",
+      "water_count": 1,
+      "timestamp": "2026-12-24T11:29:52.197727+00:00"
     }
   ]
 }

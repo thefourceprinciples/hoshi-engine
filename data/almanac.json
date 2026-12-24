@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:23:10.949709+00:00",
+  "updated_at": "2026-12-24T11:29:52.197727+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -1135,6 +1135,66 @@
         "sigillum_sha256": "ea0af524b402073dbce7dcb5fc33af9cd0cf4aa8c4f7509244cae2be7f3c2d4b"
       },
       "synthesis": "### **Synthesis Report: Brownfield 17201 (BASE, 1_SOURCES)**\n**Sweep Stream:** hoshi-autonomous  \n**Research Focus:** Multidisciplinary Brownfield Definition, Economic Valuation, and Bioremediation Efficacy  \n\n---\n\n### **1. Core Thesis / Finding**\nBrownfield remediation is a non-linear value-creation engine that transitions underutilized, potentially contaminated land—defined broadly as any previously developed site not currently in full use (*The Definition of Brownfield, 2000*)—into high-yield urban assets. The synthesis of recent data indicates that sustainable bioremediation of petroleum and halogenated organic pollutants (*Soil and brownfield bioremediation, 2017*) serves as a primary catalyst for economic recovery, with empirical evidence showing property value increases ranging from **5.0% to 15.2%** following cleanup (*The Value of Brownfield Remediation, 2017*). This transition is governed not just by chemical clearance, but by the alignment of community-led oversight (*Community Advisory Committee, 2018*) and standardized taxonomic definitions.\n\n---\n\n### **2. Actionable Architectural Implications**\n\n*   **Taxonomic Expansion for Grant Eligibility:**  \n    Architectural frameworks must adopt the 2000 multidisciplinary definition to include \"partially occupied\" or \"derelict\" land, rather than strictly \"contaminated\" sites. This prevents the exclusion of under-productive industrial zones from EPA-style redevelopment grants, maximizing the potential for urban infill.\n*   **Biogenic Infrastructure Integration:**  \n    Remediation should be treated as a \"soft\" infrastructure layer. Utilizing bioremediation as a safe, economical, and sustainable technology (*Soil and brownfield bioremediation, 2017*) allows for the stabilization of toxic metal(loid)s and organic pollutants in-situ, reducing the need for high-carbon \"dig and dump\" operations during the initial site-prep phase.\n*   **Hedonic Value-Capture Modeling:**  \n    Municipalities should utilize the 15.2% upper-bound value increase (*The Value of Brownfield Remediation, 2017*) to calibrate Tax Increment Financing (TIF) districts. This data justifies the front-loading of remediation costs by projecting the stabilized long-term tax base of the regenerated corridor.\n\n---\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n\n*   **Verification Criterion 1:** Does the integration of the 2018 Community Advisory Committee (CAC) agenda protocols into current municipal workflows reduce the \"time-to-redevelopment\" for parcels in the Rock River corridor?\n*   **Verification Criterion 2:** Can the 5.0%–15.2% property value increase be replicated in \"partially occupied\" brownfields (as defined in 2000), or is the lift restricted to fully vacant/derelict sites?\n*   **Open Question:** How do the 1996 baseline ecological data sets (identified in previous sweeps) impact the specific bioremediation protocols required for halogenated organic chemicals in the Rock River sub-basin?\n*   **Open Question:** Is there a correlation between the \"Skorokhod clamping logic\" used in telemetry and the real-time monitoring of bioremediation sensor arrays to maintain data integrity during high-volume \"spark shed\" events?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** The Definition of Brownfield (2000) — `https://doi.org/10.1080/09640560010766`\n- **[OpenAlex-T2]** Soil and brownfield bioremediation (2017) — `https://doi.org/10.1111/1751-7915.12840`\n- **[OpenAlex-T2]** The Value of Brownfield Remediation (2017) — `https://doi.org/10.1086/689743`\n- **[InternetArchive-T2]** JGRD Volume 20 Issue 3 Pages 99 71 (n.d.) — `https://archive.org/details/jgrd-volume-20-issue-3-pages-99-71`\n- **[InternetArchive-T2]** Community Advisory Committee 2018-08-22 - Agenda (2019-03-24) — `https://archive.org/details/5779516-Community-Advisory-Committee-2018-08-22-Agenda`"
+    },
+    {
+      "id": "ALM-0022",
+      "timestamp": "2026-12-24T11:29:52.197727+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses",
+      "sha256": "f7b57e223246bfcd418372686d18506621cf9c34724cb4f5f21ca5450891827a",
+      "sigillum_sha256": "3c7c83767cc9a1a8d65ef33f4bc74a5ae4347580e163041b153ff7d6c6a7d44a",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0401,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "An Audit and Feedback Intervention to Reduce Inappropriate Citation of Retracted Literature in the Pain and Anesthesiology Fields",
+          "year": "2025",
+          "url": "https://openalex.org/W7163842343",
+          "abstract": "Objective: Continued citation of retracted literature is a threat to scientific integrity. Most authors who cite retractions are unaware the article has been withdrawn.¹ While the International Committee of Medical Journal Editors (ICMJE) requires authors to check that no references in a manuscript cite retracted articles,² few journals include this requirement in author submission guidelines.³ This study evaluated the effect of an audit and feedback intervention on retraction checking instructions in the top 20 pain and top 20 anesthesiology journal author submission guidelines. Design: This pre-post audit and feedback intervention evaluated"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Comprehensive review of academic search systems: evolution, analysis, and future research directions",
+          "year": "2025",
+          "url": "https://doi.org/10.1007/s13278-025-01476-1",
+          "abstract": "Most countries today emphasize scientific research and invest heavily in it. As a result, the number of scholarly documents has increased dramatically. Both academics and industry professionals seek to retrieve relevant papers efficiently. However, identifying relevant documents on a given topic using current academic search systems is challenging. The reasons include the exponential growth of research publications, ambiguity and limitations in searchers’ keywords, and the complexity of citation networks. Over the past decades, several methods have been proposed to ease the laborious task of searching for relevant papers. Various books and re"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Zero Was Never Proved, Math Is Not a Language, and Corporate \"AI Mathematics\": A Unified Foundational, Provenance, Telemetry, Behavioral, and Economic-Motive Case Against OpenAI and Anthropic",
+          "year": "2026",
+          "url": "https://doi.org/10.5281/zenodo.25099793",
+          "abstract": "A unified master monograph consolidating six months of foundational zero-axiom Lean 4.35 proofs (Smithian Fold Theory Edition 0.8, 1,750/2,781 derivations), the history of zero in Western mathematics, the 94-hour human-direction origin transcript, the Math Is Not a Language structural invariance principle, source-level audits of OpenAI and Anthropic repositories (205,354 .lean files, 802/802 PDFs, 112/414 correspondence families, 41/41 sorry, enable_nanoda: false), live December 11 Zenodo (23,325 downloads), GitHub (~880 unique external cloners), and OpenAlex (0 external citations) extraction forensics, behavioral cover-up audits, and an excl"
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "Gen Ai Military Cyber Ai Summarised",
+          "year": "n.d.",
+          "url": "https://archive.org/details/gen-ai-military-cyber-ai-summarised",
+          "abstract": ""
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-24T11:29:52.197768+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "466b4b6a367c8c8f2f1c6e694188865788d05824986212e9b16ee2f9f5fd3282",
+        "payload": {
+          "framework_id": "ALM-0022",
+          "name": "Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0022",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0401) for Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses",
+          "return_phrase": "Return to ALM-0022."
+        },
+        "sigillum_sha256": "0329edc559041becbf0e46c9c3a694ea62945fc6c2f6442a6af46a7516ad490b"
+      },
+      "synthesis": "### **Synthesis Report: Integrity-Aware Provenance & Cross-Corpus Forensic Mapping**\n\n#### **1. Core Thesis / Finding**\nCurrent citation graph construction is failing to maintain scientific integrity due to a decoupling of citation metadata from live document status (retractions) and foundational provenance (source code/proofs). Evidence from 2025–2026 indicates that while scholarly output is growing exponentially (*Comprehensive review of academic search systems*, 2025), the \"complexity of citation networks\" allows for the persistent propagation of retracted literature (*An Audit and Feedback Intervention...*, 2025). Furthermore, the emergence of \"Unified Master Monographs\" (*Zero Was Never Proved...*, 2026) demonstrates a new requirement for citation graphs: the ability to bridge OpenAlex metadata with live repository forensics (GitHub/Zenodo) and formal verification languages (Lean 4.35) to detect \"behavioral cover-ups\" and \"shadow impact\" (e.g., high Zenodo downloads vs. zero OpenAlex citations).\n\n#### **2. Actionable Architectural Implications**\n*   **Integrity-First Indexing (Retraction-Aware):** The pipeline must integrate a real-time \"Audit and Feedback\" layer. Rather than treating citations as static edges, the graph must query retraction databases (e.g., ICMJE-compliant sources) during serialization to flag \"zombie citations\" before they propagate into the Hoshi Almanac’s delta-index (*An Audit and Feedback Intervention...*, 2025).\n*   **Multi-Modal Provenance Bridging:** To support \"extraction forensics,\" the architecture must resolve identifiers across disparate corpora—linking OpenAlex Work IDs to Zenodo DOIs and specific GitHub `.lean` file hashes. This allows the graph to verify if a citation is backed by \"structural invariance\" or if it is a \"corporate AI\" hallucination (*Zero Was Never Proved...*, 2026).\n*   **Telemetry-Enhanced Impact Scoring:** Move beyond citation counts ($N$) to include \"live telemetry\" (e.g., unique external cloners, download velocity, and \"correspondence families\") to identify high-value research that has not yet cleared the latency of traditional peer-review indexing.\n\n#### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\" status for a primary witness within <500ms of a delta-update?\n*   **Verification Criterion 2:** Does the system successfully map the \"Smithian Fold Theory\" (2026) derivations to their corresponding 205,354 `.lean` source files across the OpenAlex/Zenodo boundary?\n*   **Open Question:** How can the \"Math Is Not a Language\" structural invariance principle be used as a heuristic to filter low-integrity \"Gen AI Military\" summaries that lack formal proof-backing?\n*   **Open Question:** Given the \"exponential growth\" of publications, can the citation graph implement a \"relevance-decay\" function that prioritizes \"unified monographs\" over fragmented, high-volume \"paper-mill\" outputs?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T1]** An Audit and Feedback Intervention to Reduce Inappropriate Citation of Retracted Literature in the Pain and Anesthesiology Fields (2025) — `https://openalex.org/W7163842343`\n- **[OpenAlex-T1]** Comprehensive review of academic search systems: evolution, analysis, and future research directions (2025) — `https://doi.org/10.1007/s13278-025-01476-1`\n- **[OpenAlex-T1]** Zero Was Never Proved, Math Is Not a Language, and Corporate \"AI Mathematics\": A Unified Foundational, Provenance, Telemetry, Behavioral, and Economic-Motive Case Against OpenAI and Anthropic (2026) — `https://doi.org/10.5281/zenodo.25099793`\n- **[InternetArchive-T2]** Gen Ai Military Cyber Ai Summarised (n.d.) — `https://archive.org/details/gen-ai-military-cyber-ai-summarised`"
     }
   ]
 }

@@ -1,7 +1,34 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-24T00:23:10.949709+00:00`
-- **Total Entries:** `21` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-24T11:29:52.197727+00:00`
+- **Total Entries:** `22` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0022 — Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
+**Timestamp:** `2026-12-24T11:29:52.197727+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0401`) | **Sigillum:** `f7b57e223246bfcd...`
+
+### **Synthesis Report: Integrity-Aware Provenance & Cross-Corpus Forensic Mapping**
+
+#### **1. Core Thesis / Finding**
+Current citation graph construction is failing to maintain scientific integrity due to a decoupling of citation metadata from live document status (retractions) and foundational provenance (source code/proofs). Evidence from 2025–2026 indicates that while scholarly output is growing exponentially (*Comprehensive review of academic search systems*, 2025), the "complexity of citation networks" allows for the persistent propagation of retracted literature (*An Audit and Feedback Intervention...*, 2025). Furthermore, the emergence of "Unified Master Monographs" (*Zero Was Never Proved...*, 2026) demonstrates a new requirement for citation graphs: the ability to bridge OpenAlex metadata with live repository forensics (GitHub/Zenodo) and formal verification languages (Lean 4.35) to detect "behavioral cover-ups" and "shadow impact" (e.g., high Zenodo downloads vs. zero OpenAlex citations).
+
+#### **2. Actionable Architectural Implications**
+*   **Integrity-First Indexing (Retraction-Aware):** The pipeline must integrate a real-time "Audit and Feedback" layer. Rather than treating citations as static edges, the graph must query retraction databases (e.g., ICMJE-compliant sources) during serialization to flag "zombie citations" before they propagate into the Hoshi Almanac’s delta-index (*An Audit and Feedback Intervention...*, 2025).
+*   **Multi-Modal Provenance Bridging:** To support "extraction forensics," the architecture must resolve identifiers across disparate corpora—linking OpenAlex Work IDs to Zenodo DOIs and specific GitHub `.lean` file hashes. This allows the graph to verify if a citation is backed by "structural invariance" or if it is a "corporate AI" hallucination (*Zero Was Never Proved...*, 2026).
+*   **Telemetry-Enhanced Impact Scoring:** Move beyond citation counts ($N$) to include "live telemetry" (e.g., unique external cloners, download velocity, and "correspondence families") to identify high-value research that has not yet cleared the latency of traditional peer-review indexing.
+
+#### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1:** Can the automated graph constructor identify and flag a "retracted" status for a primary witness within <500ms of a delta-update?
+*   **Verification Criterion 2:** Does the system successfully map the "Smithian Fold Theory" (2026) derivations to their corresponding 205,354 `.lean` source files across the OpenAlex/Zenodo boundary?
+*   **Open Question:** How can the "Math Is Not a Language" structural invariance principle be used as a heuristic to filter low-integrity "Gen AI Military" summaries that lack formal proof-backing?
+*   **Open Question:** Given the "exponential growth" of publications, can the citation graph implement a "relevance-decay" function that prioritizes "unified monographs" over fragmented, high-volume "paper-mill" outputs?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** An Audit and Feedback Intervention to Reduce Inappropriate Citation of Retracted Literature in the Pain and Anesthesiology Fields (2025) — `https://openalex.org/W7163842343`
+- **[OpenAlex-T1]** Comprehensive review of academic search systems: evolution, analysis, and future research directions (2025) — `https://doi.org/10.1007/s13278-025-01476-1`
+- **[OpenAlex-T1]** Zero Was Never Proved, Math Is Not a Language, and Corporate "AI Mathematics": A Unified Foundational, Provenance, Telemetry, Behavioral, and Economic-Motive Case Against OpenAI and Anthropic (2026) — `https://doi.org/10.5281/zenodo.25099793`
+- **[InternetArchive-T2]** Gen Ai Military Cyber Ai Summarised (n.d.) — `https://archive.org/details/gen-ai-military-cyber-ai-summarised`
 
 ---
 
