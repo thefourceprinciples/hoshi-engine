@@ -307,6 +307,20 @@
       "sha256": "3c7c83767cc9a1a8d65ef33f4bc74a5ae4347580e163041b153ff7d6c6a7d44a",
       "water_count": 1,
       "timestamp": "2026-12-24T11:29:52.197727+00:00"
+    },
+    {
+      "framework_id": "FR-223",
+      "origin_alm_id": "ALM-0023",
+      "name": "Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene micr",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-223",
+      "status": "sprout",
+      "one_line_invariant": "The maintenance of $10^5$ Third-Harmonic Generation (THG) efficiency enhancement in graphene microribbons integrated into hybrid phononic-photonic lattices depends on the transitio",
+      "return_phrase": "Return to FR-223 (ALM-0023).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "c26d5c4676e8b0c5ec156687f9178b28b5daa2562cba0c5b6eadbebdba85bac7",
+      "water_count": 1,
+      "timestamp": "2026-12-24T18:46:09.369941+00:00"
     }
   ]
 }

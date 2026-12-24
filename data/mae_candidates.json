@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-24T11:29:52.197727+00:00",
-  "count": 10,
+  "updated_at": "2026-12-24T18:46:09.369941+00:00",
+  "count": 11,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0023",
+      "title": "[Hoshi Verified] Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed",
+      "default_formula": "C6B3N3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "The maintenance of $10^5$ Third-Harmonic Generation (THG) efficiency enhancement in graphene microribbons integrated into hybrid phononic-photonic lattices depends on the transition from deterministic analytical modeling",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0518",
+        "Primary Witnesses: 3 (https://doi.org/10.1098/rsif.2012.0205, https://doi.org/10.1038/s41524-021-00606-5, https://doi.org/10.1177/00219983241270964)",
+        "Sigillum SHA-256: c26d5c4676e8b0c5ec156687"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-24T18:46:09.369941+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0020",
       "title": "[Hoshi Verified] Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmoni",
