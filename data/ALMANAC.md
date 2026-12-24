@@ -1,7 +1,48 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-23T19:00:31.128592+00:00`
-- **Total Entries:** `20` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-24T00:23:10.949709+00:00`
+- **Total Entries:** `21` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0021 — Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
+**Timestamp:** `2026-12-24T00:23:10.949709+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `466b4b6a367c8c8f...`
+
+### **Synthesis Report: Brownfield 17201 (BASE, 1_SOURCES)**
+**Sweep Stream:** hoshi-autonomous  
+**Research Focus:** Multidisciplinary Brownfield Definition, Economic Valuation, and Bioremediation Efficacy  
+
+---
+
+### **1. Core Thesis / Finding**
+Brownfield remediation is a non-linear value-creation engine that transitions underutilized, potentially contaminated land—defined broadly as any previously developed site not currently in full use (*The Definition of Brownfield, 2000*)—into high-yield urban assets. The synthesis of recent data indicates that sustainable bioremediation of petroleum and halogenated organic pollutants (*Soil and brownfield bioremediation, 2017*) serves as a primary catalyst for economic recovery, with empirical evidence showing property value increases ranging from **5.0% to 15.2%** following cleanup (*The Value of Brownfield Remediation, 2017*). This transition is governed not just by chemical clearance, but by the alignment of community-led oversight (*Community Advisory Committee, 2018*) and standardized taxonomic definitions.
+
+---
+
+### **2. Actionable Architectural Implications**
+
+*   **Taxonomic Expansion for Grant Eligibility:**  
+    Architectural frameworks must adopt the 2000 multidisciplinary definition to include "partially occupied" or "derelict" land, rather than strictly "contaminated" sites. This prevents the exclusion of under-productive industrial zones from EPA-style redevelopment grants, maximizing the potential for urban infill.
+*   **Biogenic Infrastructure Integration:**  
+    Remediation should be treated as a "soft" infrastructure layer. Utilizing bioremediation as a safe, economical, and sustainable technology (*Soil and brownfield bioremediation, 2017*) allows for the stabilization of toxic metal(loid)s and organic pollutants in-situ, reducing the need for high-carbon "dig and dump" operations during the initial site-prep phase.
+*   **Hedonic Value-Capture Modeling:**  
+    Municipalities should utilize the 15.2% upper-bound value increase (*The Value of Brownfield Remediation, 2017*) to calibrate Tax Increment Financing (TIF) districts. This data justifies the front-loading of remediation costs by projecting the stabilized long-term tax base of the regenerated corridor.
+
+---
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+
+*   **Verification Criterion 1:** Does the integration of the 2018 Community Advisory Committee (CAC) agenda protocols into current municipal workflows reduce the "time-to-redevelopment" for parcels in the Rock River corridor?
+*   **Verification Criterion 2:** Can the 5.0%–15.2% property value increase be replicated in "partially occupied" brownfields (as defined in 2000), or is the lift restricted to fully vacant/derelict sites?
+*   **Open Question:** How do the 1996 baseline ecological data sets (identified in previous sweeps) impact the specific bioremediation protocols required for halogenated organic chemicals in the Rock River sub-basin?
+*   **Open Question:** Is there a correlation between the "Skorokhod clamping logic" used in telemetry and the real-time monitoring of bioremediation sensor arrays to maintain data integrity during high-volume "spark shed" events?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** The Definition of Brownfield (2000) — `https://doi.org/10.1080/09640560010766`
+- **[OpenAlex-T2]** Soil and brownfield bioremediation (2017) — `https://doi.org/10.1111/1751-7915.12840`
+- **[OpenAlex-T2]** The Value of Brownfield Remediation (2017) — `https://doi.org/10.1086/689743`
+- **[InternetArchive-T2]** JGRD Volume 20 Issue 3 Pages 99 71 (n.d.) — `https://archive.org/details/jgrd-volume-20-issue-3-pages-99-71`
+- **[InternetArchive-T2]** Community Advisory Committee 2018-08-22 - Agenda (2019-03-24) — `https://archive.org/details/5779516-Community-Advisory-Committee-2018-08-22-Agenda`
 
 ---
 

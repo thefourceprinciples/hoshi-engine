@@ -279,6 +279,20 @@
       "sha256": "ceb61495a559b0de1665143eb985ea1dcb6aebc8a48274a63d89542446c904a6",
       "water_count": 1,
       "timestamp": "2026-12-23T19:00:31.128592+00:00"
+    },
+    {
+      "framework_id": "FR-221",
+      "origin_alm_id": "ALM-0021",
+      "name": "Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-221",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Brownfield 17201 (BASE, 1_SOURCES)**",
+      "return_phrase": "Return to FR-221 (ALM-0021).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "960156ef73b41d6d7d193140e77db8dd3bff5135073844ffc57ffa90f6a5100d",
+      "water_count": 1,
+      "timestamp": "2026-12-24T00:23:10.949709+00:00"
     }
   ]
 }
