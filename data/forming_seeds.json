@@ -349,6 +349,20 @@
       "sha256": "27bb7935305a8e439bdb47466b8a5f5910bc69c02158eab46d996fc88270f9b5",
       "water_count": 1,
       "timestamp": "2026-12-25T11:33:21.838552+00:00"
+    },
+    {
+      "framework_id": "FR-226",
+      "origin_alm_id": "ALM-0026",
+      "name": "Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-226",
+      "status": "sprout",
+      "one_line_invariant": "The evolution of acoustic levitation has transitioned from foundational energy-density models (NASA, 1975/1982) to dynamic, \"Robust Indirect Adaptive Control\" systems (OpenAlex, 20",
+      "return_phrase": "Return to FR-226 (ALM-0026).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "3d6d502fa90e94e9f47fc95293c901308e9c94b22d9ebc3bd98c5d51663ca0c1",
+      "water_count": 1,
+      "timestamp": "2026-12-25T18:44:23.836851+00:00"
     }
   ]
 }
