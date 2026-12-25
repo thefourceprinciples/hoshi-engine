@@ -335,6 +335,20 @@
       "sha256": "6637c5088ef6f8429690fd18cb0e41472ed407e182b107f2d4081d000cab78fa",
       "water_count": 1,
       "timestamp": "2026-12-25T00:16:29.018406+00:00"
+    },
+    {
+      "framework_id": "FR-225",
+      "origin_alm_id": "ALM-0025",
+      "name": "Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\"",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-225",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Real-Time Retraction Propagation in Distributed Citation Graphs**",
+      "return_phrase": "Return to FR-225 (ALM-0025).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "27bb7935305a8e439bdb47466b8a5f5910bc69c02158eab46d996fc88270f9b5",
+      "water_count": 1,
+      "timestamp": "2026-12-25T11:33:21.838552+00:00"
     }
   ]
 }

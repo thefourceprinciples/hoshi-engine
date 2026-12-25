@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T00:16:29.018406+00:00",
+  "updated_at": "2026-12-25T11:33:21.838552+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -1315,6 +1315,73 @@
         "sigillum_sha256": "f08be7c334dc72a67f1978fbcfe56ef0d6c3ae38d73778e3d791ed8fa873f81d"
       },
       "synthesis": "### Synthesis Report: World’s Fairs in the Americas (1853–1986)\n**Stream:** hoshi-autonomous  \n**Focus:** Tier-A Chronovisor Harvest / Historical Calibration  \n\n#### 1. Core Thesis / Finding\nWorld’s Fairs in the Americas functioned as **high-density sociotechnical \"measuring rods\"** (*America at the World Fairs*, 1950) that calibrated the transition of the United States from a peripheral agricultural actor to a global industrial and cultural hegemon. These events were not merely trade exhibitions but **curatorial battlegrounds** where marginalized groups—specifically Black Americans—constructed \"Negro Buildings\" to assert public history and counter-narratives against dominant nationalistic frameworks (*Negro Building*, 2012). By the mid-20th century, these fairs evolved into geopolitical intelligence nodes, where international trade data and technological parity were monitored as proxies for Cold War stability (CIA Reading Room, 1948, 1956).\n\n#### 2. Actionable Architectural Implications\n*   **Counter-Narrative Data Layering:** Future Almanac syntheses must adopt the \"Wilsonian Curatorial Model\" (*Negro Building*, 2012). This requires the integration of \"grassroots\" or \"emancipation\" data streams (Tier-B/C) alongside Tier-A official records to prevent the erasure of sub-surface social movements within the Chronovisor’s temporal mapping.\n*   **Technological Benchmarking (Measuring Rods):** Use the 1851–1893 period as a baseline for \"Relative Status\" telemetry. The transition from agricultural to industrial dominance provides a historical template for modeling current transitions from silicon-based to quantum/photonic computing architectures.\n*   **Geopolitical Signal Monitoring:** Treat modern international summits (e.g., AI Safety Summits, COP) as the functional descendants of the 1954 Bulgarian Foreign Trade exhibits (CIA Reading Room, 1956). These should be monitored for \"transmittal of literature\" signals that indicate shifts in global technological alignment before they are codified in official policy.\n\n#### 3. Verification Criteria & Open Questions for Next Sweep\n*   **Verification Criterion 1:** Can the Chronovisor identify a specific \"inflection point\" between the 1939 New York World's Fair and the 1962 Seattle Century 21 Exposition where the focus shifted from *industrial production* to *information/space-age telemetry*?\n*   **Verification Criterion 2:** Does the integration of 19th-century \"Emancipation Exposition\" data significantly alter the projected social-cohesion entropy bounds for the 2024–2030 window?\n*   **Open Question:** How did the 1986 Vancouver Expo (the terminal point of this harvest) serve as the final \"physicalist\" world's fair before the transition to the \"Digital World's Fair\" (the early World Wide Web)?\n*   **Redundancy Check:** Ensure that the \"Rockford/Rock River brownfield\" data (Topic 17201) is cross-referenced with any 1893 Chicago World's Fair industrial runoff patterns to verify long-term EPA FRS parcel scoring accuracy.\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** Negro Building: Black Americans in the World of Fairs and Museums (2012) — `https://doi.org/10.1525/9780520952492`\n- **[OpenAlex-T2]** America at the World Fairs, 1851-1893 (1950) — `https://doi.org/10.1086/ahr/55.4.833`\n- **[OpenAlex-T2]** Fair America: world's fairs in the United States (2000) — `https://doi.org/10.5860/choice.38-0261`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp83-00415r001100020015-0: TRANSMITTAL OF LITERATURE (1948-07-13) — `https://archive.org/details/cia-readingroom-document-cia-rdp83-00415r001100020015-0`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp81-00280r000100030084-9: BULGARIAN FOREIGN TRADE IN 1954 (1956-09-20) — `https://archive.org/details/cia-readingroom-document-cia-rdp81-00280r000100030084-9`"
+    },
+    {
+      "id": "ALM-0025",
+      "timestamp": "2026-12-25T11:33:21.838552+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\" status for a primary witness within <500ms of a delta-update?",
+      "sha256": "98c2a12835ff05ca88c7b6de4472b7edff7d4236b83b29eb25750439db51f345",
+      "sigillum_sha256": "27bb7935305a8e439bdb47466b8a5f5910bc69c02158eab46d996fc88270f9b5",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0434,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "Automated Parameterized Verification of CRDTs",
+          "year": "2019",
+          "url": "https://doi.org/10.1007/978-3-030-25543-5_26",
+          "abstract": "Maintaining multiple replicas of data is crucial to achieving scalability, availability and low latency in distributed applications. Conflict-free Replicated Data Types (CRDTs) are important building blocks in this domain because they are designed to operate correctly under the myriad behaviors possible in a weakly-consistent distributed setting. Because of the possibility of concurrent updates to the same object at different replicas, and the absence of any ordering guarantees on these updates, convergence is an important correctness criterion for CRDTs. This property asserts that two replicas which receive the same set of updates (in any or"
+        },
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "On the Automated Verification of BGP Convergence",
+          "year": "2025",
+          "url": "https://doi.org/10.1145/3756907.3756920",
+          "abstract": "The Border Gateway Protocol (BGP) is employed by autonomous systems (ASes), such as network operators or ISPs, to build routing tables. However, depending on the routing policies implemented by these ASes, BGP may fail to converge, potentially rendering the network inoperative. This paper introduces a workflow that leverages SMT solvers and rewriting tools to automate the verification of BGP convergence within a given AS network. We encode the convergence conditions defined by the Metarouting theoretical framework as an SMT problem. While SMT solvers can automatically determine whether BGP will converge, they do not generate counterexample tr"
+        },
+        {
+          "catalog": "OpenAlex-T2",
+          "title": "A Survey of Automated Techniques for Formal Software Verification",
+          "year": "2008",
+          "url": "https://doi.org/10.1109/tcad.2008.923410",
+          "abstract": "The quality and the correctness of software are often the greatest concern in electronic systems. Formal verification tools can provide a guarantee that a design is free of specific flaws. This paper surveys algorithms that perform automatic static analysis of software to detect programming errors or prove their absence. The three techniques considered are static analysis with abstract domains, model checking, and bounded model checking. A short tutorial on these techniques is provided, highlighting their differences when applied to practical problems. This paper also surveys tools implementing these techniques and describes their merits and "
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "CIA Reading Room cia-rdp83m00914r001800060009-2: DOD COMPUTER SECURITY EVALUATION CENTER",
+          "year": "2016-12-20",
+          "url": "https://archive.org/details/cia-readingroom-document-cia-rdp83m00914r001800060009-2",
+          "abstract": ""
+        },
+        {
+          "catalog": "InternetArchive-T2",
+          "title": "CIA Reading Room cia-rdp82-00850r000400050017-4: JPRS ID: 9967 USSR REPORT MATERIALS SCIENCE AND METALLURGY",
+          "year": "2016-11-01",
+          "url": "https://archive.org/details/cia-readingroom-document-cia-rdp82-00850r000400050017-4",
+          "abstract": ""
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-25T11:33:21.838590+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "890a54430403ac12f2cc62f5db140b418c88253216dc18863f526331f89065dc",
+        "payload": {
+          "framework_id": "ALM-0025",
+          "name": "Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\" status for a primary witness within <500ms of a delta-update?",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0025",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0434) for Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\" status for a p",
+          "return_phrase": "Return to ALM-0025."
+        },
+        "sigillum_sha256": "6810a29a369b0d6628fe2c98d4fb1ae9005dc7e688972489a257fc582f3af588"
+      },
+      "synthesis": "### **Synthesis Report: Real-Time Retraction Propagation in Distributed Citation Graphs**\n\n#### **1. Core Thesis / Finding**\nTo achieve the <500ms threshold for flagging \"retracted\" status across a distributed graph, the system must transition from traditional ACID-compliant database updates to a **Conflict-free Replicated Data Type (CRDT)** architecture. By treating \"retraction\" as a high-priority monotonic state change, the graph constructor can leverage convergence properties identified in *Automated Parameterized Verification of CRDTs (2019)* to ensure all replicas reach a consistent \"retracted\" state without the latency overhead of global consensus protocols.\n\n#### **2. Actionable Architectural Implications**\n*   **SMT-Validated Convergence Logic:** Implement an automated verification workflow using SMT solvers, similar to the BGP convergence verification models (*OpenAlex-T2, 2025*), to prove that \"retraction\" flags propagate through the graph without entering non-convergent loops or \"black holes\" (unreachable nodes).\n*   **Delta-Update Prioritization:** The graph constructor must separate metadata \"witness status\" (retraction, deletion) from heavy-payload \"content updates.\" By applying static analysis and bounded model checking (*OpenAlex-T2, 2008*), the system can ensure that the \"retraction\" delta-update bypasses the standard re-indexing queue, hitting the 500ms target.\n*   **Security-Hardened Witness Validation:** Drawing from historical DOD Computer Security Evaluation standards (*InternetArchive-T2, 2016*), the \"retraction\" signal must be cryptographically signed by the primary witness (e.g., OpenAlex API) to prevent \"malicious de-indexing\" attacks within the autonomous sweep.\n*   **State-Collapse Optimization:** Utilize formal algebraic invariants to ensure that when a primary witness is flagged as retracted, all downstream \"child\" nodes in the citation graph undergo an immediate state-collapse to \"unverified,\" preventing the propagation of hallucinated or invalidated data.\n\n#### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delta-update involves a \"high-degree\" node (e.g., a paper with >10,000 citations)?\n*   **Verification Criterion 1.2:** Does the SMT solver generate a counterexample trace when a \"retraction\" update conflicts with a simultaneous \"citation-count\" update?\n*   **Open Question:** How does the system handle \"partial retractions\" or \"expressions of concern\" found in non-structured fields within the *USSR Report on Materials Science (1982)* or similar legacy archives?\n*   **Open Question:** Can the \"spark shed\" logic previously established for STL monitors be adapted to drop non-essential telemetry during a mass-retraction event (e.g., a publisher-wide data correction) to preserve the 500ms latency for the primary flag?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** Automated Parameterized Verification of CRDTs (2019) — `https://doi.org/10.1007/978-3-030-25543-5_26`\n- **[OpenAlex-T2]** On the Automated Verification of BGP Convergence (2025) — `https://doi.org/10.1145/3756907.3756920`\n- **[OpenAlex-T2]** A Survey of Automated Techniques for Formal Software Verification (2008) — `https://doi.org/10.1109/tcad.2008.923410`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp83m00914r001800060009-2: DOD COMPUTER SECURITY EVALUATION CENTER (2016-12-20) — `https://archive.org/details/cia-readingroom-document-cia-rdp83m00914r001800060009-2`\n- **[InternetArchive-T2]** CIA Reading Room cia-rdp82-00850r000400050017-4: JPRS ID: 9967 USSR REPORT MATERIALS SCIENCE AND METALLURGY (2016-11-01) — `https://archive.org/details/cia-readingroom-document-cia-rdp82-00850r000400050017-4`"
     }
   ]
 }

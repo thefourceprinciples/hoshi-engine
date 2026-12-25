@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-25T00:16:29.018406+00:00",
-  "count": 11,
+  "updated_at": "2026-12-25T11:33:21.838552+00:00",
+  "count": 12,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0025",
+      "title": "[Hoshi Verified] Verification Criterion 1:** Can the automated graph constructor identify and f",
+      "default_formula": "SrTiO3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Synthesis Report: Real-Time Retraction Propagation in Distributed Citation Graphs**",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0434",
+        "Primary Witnesses: 5 (https://doi.org/10.1007/978-3-030-25543-5_26, https://doi.org/10.1145/3756907.3756920, https://doi.org/10.1109/tcad.2008.923410)",
+        "Sigillum SHA-256: 27bb7935305a8e439bdb4746"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-25T11:33:21.838552+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0023",
       "title": "[Hoshi Verified] Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed",
