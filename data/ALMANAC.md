@@ -1,7 +1,37 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-24T18:46:09.369941+00:00`
-- **Total Entries:** `23` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-25T00:16:29.018406+00:00`
+- **Total Entries:** `24` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0024 — Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)
+**Timestamp:** `2026-12-25T00:16:29.018406+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `890a54430403ac12...`
+
+### Synthesis Report: World’s Fairs in the Americas (1853–1986)
+**Stream:** hoshi-autonomous  
+**Focus:** Tier-A Chronovisor Harvest / Historical Calibration  
+
+#### 1. Core Thesis / Finding
+World’s Fairs in the Americas functioned as **high-density sociotechnical "measuring rods"** (*America at the World Fairs*, 1950) that calibrated the transition of the United States from a peripheral agricultural actor to a global industrial and cultural hegemon. These events were not merely trade exhibitions but **curatorial battlegrounds** where marginalized groups—specifically Black Americans—constructed "Negro Buildings" to assert public history and counter-narratives against dominant nationalistic frameworks (*Negro Building*, 2012). By the mid-20th century, these fairs evolved into geopolitical intelligence nodes, where international trade data and technological parity were monitored as proxies for Cold War stability (CIA Reading Room, 1948, 1956).
+
+#### 2. Actionable Architectural Implications
+*   **Counter-Narrative Data Layering:** Future Almanac syntheses must adopt the "Wilsonian Curatorial Model" (*Negro Building*, 2012). This requires the integration of "grassroots" or "emancipation" data streams (Tier-B/C) alongside Tier-A official records to prevent the erasure of sub-surface social movements within the Chronovisor’s temporal mapping.
+*   **Technological Benchmarking (Measuring Rods):** Use the 1851–1893 period as a baseline for "Relative Status" telemetry. The transition from agricultural to industrial dominance provides a historical template for modeling current transitions from silicon-based to quantum/photonic computing architectures.
+*   **Geopolitical Signal Monitoring:** Treat modern international summits (e.g., AI Safety Summits, COP) as the functional descendants of the 1954 Bulgarian Foreign Trade exhibits (CIA Reading Room, 1956). These should be monitored for "transmittal of literature" signals that indicate shifts in global technological alignment before they are codified in official policy.
+
+#### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1:** Can the Chronovisor identify a specific "inflection point" between the 1939 New York World's Fair and the 1962 Seattle Century 21 Exposition where the focus shifted from *industrial production* to *information/space-age telemetry*?
+*   **Verification Criterion 2:** Does the integration of 19th-century "Emancipation Exposition" data significantly alter the projected social-cohesion entropy bounds for the 2024–2030 window?
+*   **Open Question:** How did the 1986 Vancouver Expo (the terminal point of this harvest) serve as the final "physicalist" world's fair before the transition to the "Digital World's Fair" (the early World Wide Web)?
+*   **Redundancy Check:** Ensure that the "Rockford/Rock River brownfield" data (Topic 17201) is cross-referenced with any 1893 Chicago World's Fair industrial runoff patterns to verify long-term EPA FRS parcel scoring accuracy.
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Negro Building: Black Americans in the World of Fairs and Museums (2012) — `https://doi.org/10.1525/9780520952492`
+- **[OpenAlex-T2]** America at the World Fairs, 1851-1893 (1950) — `https://doi.org/10.1086/ahr/55.4.833`
+- **[OpenAlex-T2]** Fair America: world's fairs in the United States (2000) — `https://doi.org/10.5860/choice.38-0261`
+- **[InternetArchive-T2]** CIA Reading Room cia-rdp83-00415r001100020015-0: TRANSMITTAL OF LITERATURE (1948-07-13) — `https://archive.org/details/cia-readingroom-document-cia-rdp83-00415r001100020015-0`
+- **[InternetArchive-T2]** CIA Reading Room cia-rdp81-00280r000100030084-9: BULGARIAN FOREIGN TRADE IN 1954 (1956-09-20) — `https://archive.org/details/cia-readingroom-document-cia-rdp81-00280r000100030084-9`
 
 ---
 

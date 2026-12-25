@@ -321,6 +321,20 @@
       "sha256": "c26d5c4676e8b0c5ec156687f9178b28b5daa2562cba0c5b6eadbebdba85bac7",
       "water_count": 1,
       "timestamp": "2026-12-24T18:46:09.369941+00:00"
+    },
+    {
+      "framework_id": "FR-224",
+      "origin_alm_id": "ALM-0024",
+      "name": "Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-224",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: World’s Fairs in the Americas (1853–1986)",
+      "return_phrase": "Return to FR-224 (ALM-0024).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "6637c5088ef6f8429690fd18cb0e41472ed407e182b107f2d4081d000cab78fa",
+      "water_count": 1,
+      "timestamp": "2026-12-25T00:16:29.018406+00:00"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "queue": [
-    "Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)",
     "Verification Criterion 1:** Can the automated graph constructor identify and flag a \"retracted\" status for a primary witness within <500ms of a delta-update?",
     "Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization",
     "Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)",
@@ -32,7 +31,8 @@
     "Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays",
     "Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)",
     "Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses",
-    "Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene microribbons be maintained when integrated into a hybrid phononic-photonic lattice?"
+    "Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene microribbons be maintained when integrated into a hybrid phononic-photonic lattice?",
+    "Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES)"
   ],
   "harvested_hashes": [
     "39e849e18199",
