@@ -377,6 +377,20 @@
       "sha256": "041200026c718f3d760dd360ff5959595f9b7212af209195a30b67dcbe0682ed",
       "water_count": 1,
       "timestamp": "2026-12-26T00:00:30.034246+00:00"
+    },
+    {
+      "framework_id": "FR-228",
+      "origin_alm_id": "ALM-0028",
+      "name": "Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delt",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-228",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Edge-Graph Latency for High-Degree Nodes",
+      "return_phrase": "Return to FR-228 (ALM-0028).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "321721fa31ecc53dd5c98fb58d149f77a39104f31c0fdcf8cfc05e9b7e58b91f",
+      "water_count": 1,
+      "timestamp": "2026-12-26T05:54:47.259300+00:00"
     }
   ]
 }
