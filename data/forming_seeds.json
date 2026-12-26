@@ -419,6 +419,20 @@
       "sha256": "0b65018002e6d72139ed1946492ac4c4d4efddd8d39feb47d016f2385faa4c19",
       "water_count": 1,
       "timestamp": "2026-12-26T20:08:52.553643+00:00"
+    },
+    {
+      "framework_id": "FR-231",
+      "origin_alm_id": "ALM-0031",
+      "name": "Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a \"false-positive\" r",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-231",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Verification Criterion 1.1.2 (AI Edge-Flagging False-Positive Rates vs. 1981 Manual Benchmarks)",
+      "return_phrase": "Return to FR-231 (ALM-0031).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "671a7fb5ebfa453a4de2a016a4c525e062cb442c58e8da5d709ccd4039b812c9",
+      "water_count": 1,
+      "timestamp": "2026-12-26T23:41:17.066488+00:00"
     }
   ]
 }

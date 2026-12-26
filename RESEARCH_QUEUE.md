@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" rate in status propagation compared to the 1981-era manual record-keeping benchmarks?
-- `02` Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers
-- `03` Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
+- `01` Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers
+- `02` Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
+- `03` Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?
 - `04` Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
 - `05` Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
 - `06` Self-healing state verification and quarantine patterns in DAG memory
@@ -18,7 +18,6 @@
 - `15` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-216** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-216` | `SHA256:18660dc0ee4b`
 - **[FORMING_FR] FR-217** (SPROUT) — Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entrop | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-217` | `SHA256:cc6901bb66ac`
 - **[FORMING_FR] FR-218** (SPROUT) — Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-218` | `SHA256:34b6f60883f0`
 - **[FORMING_FR] FR-219** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-219` | `SHA256:a65cdf04c3ae`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-228** (SPROUT) — Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delt | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-228` | `SHA256:321721fa31ec`
 - **[FORMING_FR] FR-229** (SPROUT) — Subspace coherence filtering: separating ambient EMF and metallic interference from directional | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-229` | `SHA256:6d12b8f2ab02`
 - **[FORMING_FR] FR-230** (SPROUT) — Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-230` | `SHA256:0b65018002e6`
+- **[FORMING_FR] FR-231** (SPROUT) — Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" r | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-231` | `SHA256:671a7fb5ebfa`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0031: Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" rate in status propagation compared to the 1981-era manual record-keeping benchmarks? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:671a7fb5ebfa
 [ALMANAC_SYNTHESIZED] ALM-0030: Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0b65018002e6
 [ALMANAC_SYNTHESIZED] ALM-0029: Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:6d12b8f2ab02
 [ALMANAC_SYNTHESIZED] ALM-0028: Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delta-update involves a "high-degree" node (e.g., a paper with >10,000 citations)? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:321721fa31ec
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0022: Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:3c7c83767cc9
 [ALMANAC_SYNTHESIZED] ALM-0021: Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:960156ef73b4
 [ALMANAC_SYNTHESIZED] ALM-0020: Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:ceb61495a559
-[ALMANAC_SYNTHESIZED] ALM-0019: Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:a65cdf04c3ae
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f

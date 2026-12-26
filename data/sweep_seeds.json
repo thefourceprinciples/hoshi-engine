@@ -1,8 +1,8 @@
 {
   "queue": [
-    "Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a \"false-positive\" rate in status propagation compared to the 1981-era manual record-keeping benchmarks?",
     "Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers",
     "Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors",
+    "Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?",
     "Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers",
     "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
     "Self-healing state verification and quarantine patterns in DAG memory",
@@ -34,7 +34,8 @@
     "Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)",
     "Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delta-update involves a \"high-degree\" node (e.g., a paper with >10,000 citations)?",
     "Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry",
-    "Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction"
+    "Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction",
+    "Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a \"false-positive\" rate in status propagation compared to the 1981-era manual record-keeping benchmarks?"
   ],
   "harvested_hashes": [
     "39e849e18199",
