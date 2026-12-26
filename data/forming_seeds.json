@@ -363,6 +363,20 @@
       "sha256": "3d6d502fa90e94e9f47fc95293c901308e9c94b22d9ebc3bd98c5d51663ca0c1",
       "water_count": 1,
       "timestamp": "2026-12-25T18:44:23.836851+00:00"
+    },
+    {
+      "framework_id": "FR-227",
+      "origin_alm_id": "ALM-0027",
+      "name": "Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-227",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Mani the Prophet (DETECTIVE, 2_SOURCES)**",
+      "return_phrase": "Return to FR-227 (ALM-0027).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "041200026c718f3d760dd360ff5959595f9b7212af209195a30b67dcbe0682ed",
+      "water_count": 1,
+      "timestamp": "2026-12-26T00:00:30.034246+00:00"
     }
   ]
 }

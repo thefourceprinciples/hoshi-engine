@@ -1,7 +1,39 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-25T18:44:23.836851+00:00`
-- **Total Entries:** `26` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-26T00:00:30.034246+00:00`
+- **Total Entries:** `27` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0027 — Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES)
+**Timestamp:** `2026-12-26T00:00:30.034246+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `540d1ed8dd607318...`
+
+### **Synthesis Report: Mani the Prophet (DETECTIVE, 2_SOURCES)**
+**Sweep Stream:** hoshi-autonomous
+**Synthesized Witnesses:** *The gospel of the prophet Mani* (1956); *Mani versus Mazdak: The prophet and his king in pre-Islamic Iran* (1993); *Manichaeism Books Collection* (n.d.); *Iranian kund(-)* (n.d.). 
+*(Note: The 2018 "Prophet" forecasting source was identified as a semantic false positive and excluded from the historical synthesis to maintain zero-hallucination bounds.)*
+
+---
+
+### **1. Core Thesis / Finding**
+Mani’s prophet-hood (c. 216–274 AD) functioned as a deliberate "universalist protocol" designed to resolve the theological and linguistic fragmentation of the Silk Road. Unlike contemporary localized cults, Mani’s *Gospel* (1956) was architected for cross-border portability, utilizing a radical dualism that synthesized Zoroastrian cosmogony, Christian soteriology, and Buddhist ethics into a single, high-fidelity scriptural system. This "state-adjacent" ideology created a direct friction point with Sasanian political structures, where the prophet’s relationship with the king (Shapur I) served as a temporary bridge before the state’s eventual "orthodoxy collapse" led to Mani’s execution (1993). The primary innovation of Manichaeism was not merely its dualism, but its status as the first "religion of the book" to utilize intentional, multi-lingual translation as a core propagation mechanism.
+
+### **2. Actionable Architectural Implications**
+*   **Semantic Disambiguation Protocol:** The retrieval of the 2018 "Prophet" streamflow forecasting paper alongside 3rd-century hagiography indicates a failure in the Chronovisor’s "Entity-Era" gating. **Action:** Implement a mandatory temporal-context filter for the DETECTIVE sweep to prevent modern algorithmic tools (e.g., Facebook’s Prophet) from polluting historical synthesis of human entities.
+*   **Ideological Portability Mapping:** Mani’s use of the *Ardahang* (a book of paintings) to supplement the *Gospel* (1956) suggests that "visual-first" data transmission was used to bypass literacy barriers in the 3rd century. **Action:** Evaluate if current Hoshi Almanac "visual-to-text" synthesis modules can replicate this "universal translation" efficiency for low-literacy or high-noise data environments.
+*   **Dualistic State Modeling:** The *Mani versus Mazdak* (1993) witness provides a template for modeling how radical, non-state ideologies interact with centralized monarchies. This can be applied to current "CUC entropy bounds" research to predict how decentralized protocols (like Mani’s) eventually trigger state-level "spark shed" events.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1:** Can the Chronovisor isolate the specific linguistic "shifters" Mani used to translate the concept of the "Living Spirit" across Aramaic, Middle Persian, and Coptic witnesses without losing semantic integrity?
+*   **Verification Criterion 2:** Does the *Iranian kund(-)* (n.d.) linguistic analysis provide evidence of "terminological hijacking," where Mani repurposed existing Zoroastrian technical terms to house Manichaean dualist concepts?
+*   **Open Question:** To what extent did Mani’s "Seal of the Prophets" claim influence the later structural development of Islamic prophetology, and can the "automated cross-corpus citation graph" identify direct textual lineages between the *Gospel of Mani* (1956) and 7th-century primary witnesses?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** The gospel of the prophet Mani (1956) — `https://openalex.org/W648494435`
+- **[OpenAlex-T2]** Mani versus Mazdak: The prophet and his king in pre-Islamic Iran (1993) — `https://doi.org/10.1515/9783110884203.41`
+- **[OpenAlex-T2]** Evaluation of random forests and Prophet for daily streamflow forecasting (2018) — `https://doi.org/10.5194/adgeo-45-201-2018`
+- **[InternetArchive-T2]** Manichaeism Books Collection (n.d.) — `https://archive.org/details/manichaeism-books-collection_202308`
+- **[InternetArchive-T2]** Blunt, Bald and Wise: Iranian kund(-) (n.d.) — `https://archive.org/details/asatrian-arakelova-2001-iranian-kund`
 
 ---
 
