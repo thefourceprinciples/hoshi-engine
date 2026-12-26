@@ -1,7 +1,32 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-26T05:54:47.259300+00:00`
-- **Total Entries:** `28` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-26T14:55:13.776178+00:00`
+- **Total Entries:** `29` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0029 — Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry
+**Timestamp:** `2026-12-26T14:55:13.776178+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0518`) | **Sigillum:** `ac33f331a18d3db7...`
+
+### 1. Core Thesis / Finding
+Subspace coherence filtering for directional telemetry requires a multi-layered approach that integrates **Adaptive Subspace Detectors (ASDs)** to manage unknown noise covariance with **Robust Subspace Learning (RSL)** to isolate non-Gaussian interference (e.g., metallic outliers). The synthesis of these methods suggests that signal integrity is fundamentally limited by **monogamy relations of coherence**, where the total coherence shared between a signal subspace and its interference-laden environment is subject to a strict trade-off bound. Effective separation is achieved not merely by subtraction, but by projecting telemetry onto a low-dimensional manifold that satisfies these quantum-inspired density matrix constraints.
+
+### 2. Actionable Architectural Implications
+*   **Dynamic Covariance Adaptation:** Implement detectors based on the **Generalized Likelihood Ratio Test (GLRT)**, specifically the **Adaptive Cosine Estimator (ACE)**, to maintain telemetry lock in environments where the EMF noise covariance is unknown or non-stationary (*Adaptive subspace detectors, 2001*).
+*   **Sparse Interference Mitigation:** Deploy **Robust PCA (RPCA)** or **Robust Subspace Tracking** to treat metallic interference as sparse, high-magnitude outliers. This allows the system to recover the "clean" low-dimensional telemetry subspace even when the data is corrupted by significant metallic reflections (*Robust Subspace Learning, 2018*).
+*   **Coherence Trade-off Constraints:** Integrate a "coherence budget" module into the filtering logic. By applying the **monogamy relations of quantum coherence**, the system can calculate the maximum theoretical signal-to-noise coherence; if the interference subspace consumes too much coherence, the system must trigger a state-collapse or re-calibration to prevent "hallucinated" telemetry (*Monogamy relations of quantum coherence between multiple subspaces, 2019*).
+*   **Dimensionality Reduction:** Utilize Singular Value Decomposition (SVD) within the RSL framework to compress high-dimensional sensor arrays into a stable, lower-dimensional representation, reducing the computational overhead of real-time EMF filtering.
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1:** Can the integration of GLRT-based ASDs maintain a <1% false-alarm rate in environments where metallic interference (outliers) exceeds 30% of the total signal power?
+*   **Verification Criterion 2:** Does the application of monogamy-based coherence bounds significantly reduce "ghosting" artifacts in directional telemetry compared to standard linear filtering?
+*   **Open Question:** How do the trade-off relations for coherence scale when the "interference" is not just ambient EMF, but active, multi-path reflections from complex geometric metallic structures?
+*   **Open Question:** Can the "Robust Subspace Recovery" algorithms be optimized for the ESP32-S3 transducer arrays previously identified in the Almanac, or do they require dedicated FPGA acceleration for real-time subspace tracking?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Adaptive subspace detectors (2001) — `https://doi.org/10.1109/78.890324`
+- **[OpenAlex-T2]** Robust Subspace Learning: Robust PCA, Robust Subspace Tracking, and Robust Subspace Recovery (2018) — `https://doi.org/10.1109/msp.2018.2826566`
+- **[OpenAlex-T2]** Monogamy relations of quantum coherence between multiple subspaces (2019) — `https://doi.org/10.48550/arxiv.1911.10026`
 
 ---
 

@@ -391,6 +391,20 @@
       "sha256": "321721fa31ecc53dd5c98fb58d149f77a39104f31c0fdcf8cfc05e9b7e58b91f",
       "water_count": 1,
       "timestamp": "2026-12-26T05:54:47.259300+00:00"
+    },
+    {
+      "framework_id": "FR-229",
+      "origin_alm_id": "ALM-0029",
+      "name": "Subspace coherence filtering: separating ambient EMF and metallic interference from directional",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-229",
+      "status": "sprout",
+      "one_line_invariant": "Subspace coherence filtering for directional telemetry requires a multi-layered approach that integrates **Adaptive Subspace Detectors (ASDs)** to manage unknown noise covariance w",
+      "return_phrase": "Return to FR-229 (ALM-0029).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "6d12b8f2ab0253e6ab18d4ec3a834accdc0fafbdd41ca815f209422cda858b68",
+      "water_count": 1,
+      "timestamp": "2026-12-26T14:55:13.776178+00:00"
     }
   ]
 }
