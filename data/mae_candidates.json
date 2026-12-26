@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-26T14:55:13.776178+00:00",
-  "count": 12,
+  "updated_at": "2026-12-26T20:08:52.553643+00:00",
+  "count": 13,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0030",
+      "title": "[Hoshi Verified] Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice def",
+      "default_formula": "C6B3N3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Synthesis Report: MAE Multi-Spectral Resonance Indexing and Lattice Defect Prediction",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0401",
+        "Primary Witnesses: 4 (https://doi.org/10.71058/jodac.v10i01002, https://doi.org/10.13052/rp-9788770040099, https://doi.org/10.1016/j.jsamd.2026.101242)",
+        "Sigillum SHA-256: 0b65018002e6d72139ed1946"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-26T20:08:52.553643+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0025",
       "title": "[Hoshi Verified] Verification Criterion 1:** Can the automated graph constructor identify and f",

@@ -405,6 +405,20 @@
       "sha256": "6d12b8f2ab0253e6ab18d4ec3a834accdc0fafbdd41ca815f209422cda858b68",
       "water_count": 1,
       "timestamp": "2026-12-26T14:55:13.776178+00:00"
+    },
+    {
+      "framework_id": "FR-230",
+      "origin_alm_id": "ALM-0030",
+      "name": "Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-230",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: MAE Multi-Spectral Resonance Indexing and Lattice Defect Prediction",
+      "return_phrase": "Return to FR-230 (ALM-0030).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "0b65018002e6d72139ed1946492ac4c4d4efddd8d39feb47d016f2385faa4c19",
+      "water_count": 1,
+      "timestamp": "2026-12-26T20:08:52.553643+00:00"
     }
   ]
 }
