@@ -95,3 +95,69 @@ def test_flask_api_health_and_strict_cors():
     bad_resp = client.get("/health", headers={"Origin": "https://example.com"})
     assert bad_resp.status_code == 200
     assert bad_resp.headers.get("Access-Control-Allow-Origin") is None
+
+
+
+def test_hoshi_write_api_rejects_untrusted_and_null_origins(monkeypatch):
+    import hoshi.app as hoshi_app
+
+    monkeypatch.setattr(hoshi_app, "engine_step", lambda text: {"accepted": text})
+    app = create_app({"TESTING": True, "HOSHI_API_TOKEN": "test-secret"})
+    client = app.test_client()
+
+    for origin in ("https://attacker.example", "null"):
+        response = client.post(
+            "/api/command",
+            json={"text": "Plant FR-TEST"},
+            headers={"Origin": origin},
+        )
+        assert response.status_code == 403
+
+
+def test_lumen_origin_requires_configured_hoshi_bearer_token(monkeypatch):
+    import hoshi.app as hoshi_app
+
+    monkeypatch.setattr(hoshi_app, "engine_step", lambda text: {"accepted": text})
+    app = create_app({"TESTING": True})
+    client = app.test_client()
+    origin = "https://thefourceprinciples.github.io"
+
+    missing_configuration = client.post(
+        "/api/command", json={"text": "Plant FR-TEST"}, headers={"Origin": origin}
+    )
+    assert missing_configuration.status_code == 503
+
+    configured = create_app({"TESTING": True, "HOSHI_API_TOKEN": "test-secret"})
+    configured_client = configured.test_client()
+    missing_token = configured_client.post(
+        "/api/command", json={"text": "Plant FR-TEST"}, headers={"Origin": origin}
+    )
+    assert missing_token.status_code == 401
+
+    wrong_token = configured_client.post(
+        "/api/command",
+        json={"text": "Plant FR-TEST"},
+        headers={"Origin": origin, "Authorization": "Bearer wrong"},
+    )
+    assert wrong_token.status_code == 401
+
+    accepted = configured_client.post(
+        "/api/command",
+        json={"text": "Plant FR-TEST"},
+        headers={"Origin": origin, "Authorization": "Bearer test-secret"},
+    )
+    assert accepted.status_code == 200
+    assert accepted.get_json() == {"accepted": "Plant FR-TEST"}
+
+
+def test_local_hoshi_ui_write_remains_available_without_cross_origin_token(monkeypatch):
+    import hoshi.app as hoshi_app
+
+    monkeypatch.setattr(hoshi_app, "engine_step", lambda text: {"accepted": text})
+    app = create_app({"TESTING": True})
+    response = app.test_client().post(
+        "/api/command",
+        json={"text": "Plant FR-LOCAL"},
+        headers={"Origin": "http://127.0.0.1:5001"},
+    )
+    assert response.status_code == 200
