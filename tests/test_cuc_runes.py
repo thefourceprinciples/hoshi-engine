@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from hoshi.cuc_runes import (
     CUC_32_RUNES,
     DARKNESS_BREAKER_MAX,
@@ -60,3 +62,33 @@ def test_invariant_rune_cannot_be_inverted():
 def test_sigillum_is_deterministic():
     assert compute_sigillum_sha256("hoshi|evidence") == compute_sigillum_sha256("hoshi|evidence")
     assert len(compute_sigillum_sha256("hoshi|evidence")) == 64
+
+
+@pytest.mark.parametrize("field", [
+    "coherence_score",
+    "constraint_score",
+    "fource_score",
+    "contamination_risk",
+    "ambiguity_score",
+])
+@pytest.mark.parametrize("invalid", [float("nan"), float("inf"), float("-inf")])
+def test_rune_gate_fails_closed_on_nonfinite_numeric_inputs(field, invalid):
+    verdict = evaluate_hoshi_rune_gate({field: invalid}, payload_text="invalid numeric test")
+
+    assert verdict["halted"] is True
+    assert verdict["status"] == "INVALID_NUMERIC_INPUT"
+    assert verdict["sig"] == "ᛰ → ᚺ → ᛁ"
+    assert verdict["numeric_input_valid"] is False
+    assert verdict["invalid_numeric_fields"] == [field]
+    assert verdict["coherence"] is None
+    assert verdict["darkness_dt"] == 1.0
+    assert verdict["harmonia_locked"] is False
+
+
+def test_rune_gate_fails_closed_on_unparseable_numeric_input():
+    verdict = evaluate_hoshi_rune_gate({"coherence_score": "not-a-number"})
+
+    assert verdict["halted"] is True
+    assert verdict["status"] == "INVALID_NUMERIC_INPUT"
+    assert verdict["invalid_numeric_fields"] == ["coherence_score"]
+
