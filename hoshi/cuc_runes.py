@@ -64,12 +64,50 @@ def parse_signed_stave(stave: str) -> Tuple[List[Dict[str, Any]], List[str]]:
         tokens.append({"glyph": g, "display": f"-{g}" if pol == -1 else g, "polarity": pol, "op": f"{'MERK:' if pol == -1 else ''}{meta['op']}"})
     return tokens, violations
 def evaluate_hoshi_rune_gate(state: Dict[str, Any], payload_text: str = "") -> Dict[str, Any]:
-    """Deterministic CUC 32-Rune gate evaluator with Merkstave (-1) fault mapping."""
-    c = max(0.0, min(1.0, float(state.get("coherence_score", 0.789))))
-    k = max(0.0, min(1.0, float(state.get("constraint_score", 0.90))))
-    f = max(0.0, min(1.0, float(state.get("fource_score", 0.85))))
-    contam = max(0.0, min(1.0, float(state.get("contamination_risk", 0.0))))
-    ambig = max(0.0, min(1.0, float(state.get("ambiguity_score", 0.0))))
+    """Evaluate CUC inputs; reject non-finite values before any clamping."""
+    defaults = {
+        "coherence_score": 0.789,
+        "constraint_score": 0.90,
+        "fource_score": 0.85,
+        "contamination_risk": 0.0,
+        "ambiguity_score": 0.0,
+    }
+    parsed: Dict[str, float] = {}
+    invalid_fields: List[str] = []
+    for key, default in defaults.items():
+        try:
+            value = float(state.get(key, default))
+        except (TypeError, ValueError, OverflowError):
+            invalid_fields.append(key)
+            continue
+        if not math.isfinite(value):
+            invalid_fields.append(key)
+            continue
+        parsed[key] = max(0.0, min(1.0, value))
+
+    if invalid_fields:
+        sig = "ᛰ → ᚺ → ᛁ"
+        invalid_detail = ",".join(sorted(invalid_fields))
+        seal_in = f"HOSHI|INVALID_NUMERIC_INPUT|FIELDS={invalid_detail}|TXT={payload_text[:240]}"
+        return {
+            "sig": sig,
+            "status": "INVALID_NUMERIC_INPUT",
+            "halted": True,
+            "merkstave_faults": ["-ᛉ"],
+            "coherence": None,
+            "darkness_dt": 1.0,
+            "breaker_limit": DARKNESS_BREAKER_MAX,
+            "harmonia_locked": False,
+            "numeric_input_valid": False,
+            "invalid_numeric_fields": sorted(invalid_fields),
+            "sigillum_sha256": compute_sigillum_sha256(seal_in),
+        }
+
+    c = parsed["coherence_score"]
+    k = parsed["constraint_score"]
+    f = parsed["fource_score"]
+    contam = parsed["contamination_risk"]
+    ambig = parsed["ambiguity_score"]
 
     faults: List[str] = []
     if contam > 0.15: faults.append("-ᛉ")   # Merkstave Algiz: silo/contamination breach
@@ -95,6 +133,7 @@ def evaluate_hoshi_rune_gate(state: Dict[str, Any], payload_text: str = "") -> D
         "sig": sig, "status": status, "halted": halted, "merkstave_faults": faults,
         "coherence": round(c, 4), "darkness_dt": d_t, "breaker_limit": DARKNESS_BREAKER_MAX,
         "harmonia_locked": (c >= HARMONIA_LOCK_MIN and not halted),
+        "numeric_input_valid": True, "invalid_numeric_fields": [],
         "sigillum_sha256": compute_sigillum_sha256(seal_in),
     }
 
