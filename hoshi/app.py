@@ -30,7 +30,6 @@ TRUSTED_ORIGINS = {
     "http://localhost:5001",
     "http://localhost:8000",
     PAGES_ORIGIN,
-    "null",
 }
 
 HOSHI_DIR = Path(__file__).resolve().parent
@@ -42,6 +41,7 @@ def create_app(config: dict | None = None) -> Flask:
     app.config["HOSHI_TRUSTED_CAPSULE_KEYS"] = {}
     app.config["HOSHI_CAPSULE_SIGNING_KEY"] = None
     app.config["HOSHI_CAPSULE_SIGNING_KEY_ID"] = None
+    app.config["HOSHI_API_TOKEN"] = os.environ.get("HOSHI_API_TOKEN")
     # Environment values are deployment configuration, never capsule-supplied trust.
     trusted_keys_json = os.environ.get("HOSHI_TRUSTED_CAPSULE_KEYS_JSON", "").strip()
     if trusted_keys_json:
@@ -57,6 +57,22 @@ def create_app(config: dict | None = None) -> Flask:
     if config:
         app.config.update(config)
     init_db()
+
+    def authorize_browser_mutation():
+        """Protect browser-originated writes; CORS alone is not authorization."""
+        origin = request.headers.get("Origin")
+        if origin and origin not in TRUSTED_ORIGINS:
+            return jsonify({"error": "Untrusted browser origin."}), 403
+        if origin == PAGES_ORIGIN:
+            configured_token = app.config.get("HOSHI_API_TOKEN")
+            if not configured_token:
+                return jsonify({
+                    "error": "Lumen-to-Hoshi writes are disabled until HOSHI_API_TOKEN is configured."
+                }), 503
+            supplied_token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+            if not hmac.compare_digest(supplied_token, str(configured_token)):
+                return jsonify({"error": "Valid Hoshi API bearer token required."}), 401
+        return None
 
     @app.after_request
     def add_cors_headers(response):
@@ -80,6 +96,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_file_parse():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         configured_token = os.environ.get("HOSHI_INGEST_TOKEN")
         if configured_token:
             supplied_token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
@@ -140,6 +159,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_command():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         data = request.get_json(silent=True) or {}
         text = str(data.get("text", "")).strip()
         if not text:
@@ -167,6 +189,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_timeline():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         data = request.get_json(silent=True) or {}
         text = str(data.get("text", "")).strip()
         if not text:
@@ -197,6 +222,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_capsule_import():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         capsule = request.get_json(silent=True) or {}
         verdict = verify_almanac_capsule(
             capsule,

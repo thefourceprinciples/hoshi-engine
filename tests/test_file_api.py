@@ -32,3 +32,14 @@ def test_raw_upload_endpoint_rejects_nonlocal_without_token(monkeypatch):
         environ_base={"REMOTE_ADDR": "203.0.113.10"},
     )
     assert response.status_code == 403
+
+
+
+def test_raw_upload_endpoint_rejects_untrusted_browser_origins():
+    app = create_app({"TESTING": True})
+    response = app.test_client().post(
+        "/api/files/parse",
+        data=b"hello",
+        headers={"Origin": "https://attacker.example", "X-Filename": "sample.txt"},
+    )
+    assert response.status_code == 403
