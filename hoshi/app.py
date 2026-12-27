@@ -96,6 +96,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_file_parse():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         configured_token = os.environ.get("HOSHI_INGEST_TOKEN")
         if configured_token:
             supplied_token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
@@ -186,6 +189,9 @@ def create_app(config: dict | None = None) -> Flask:
     def api_timeline():
         if request.method == "OPTIONS":
             return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
         data = request.get_json(silent=True) or {}
         text = str(data.get("text", "")).strip()
         if not text:
