@@ -1,5 +1,6 @@
 from __future__ import annotations
 import hashlib
+import math
 from .capsule_auth import verify_capsule_signature
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
