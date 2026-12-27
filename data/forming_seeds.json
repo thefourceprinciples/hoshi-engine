@@ -433,6 +433,20 @@
       "sha256": "671a7fb5ebfa453a4de2a016a4c525e062cb442c58e8da5d709ccd4039b812c9",
       "water_count": 1,
       "timestamp": "2026-12-26T23:41:17.066488+00:00"
+    },
+    {
+      "framework_id": "FR-232",
+      "origin_alm_id": "ALM-0032",
+      "name": "Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic c",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-232",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Chronovisor Temporal Synthesis**",
+      "return_phrase": "Return to FR-232 (ALM-0032).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "dcd158694172e68d0bec4845a0db15dae5f295a67256490f7e32acdea1f0f51f",
+      "water_count": 1,
+      "timestamp": "2026-12-27T05:47:41.442289+00:00"
     }
   ]
 }
