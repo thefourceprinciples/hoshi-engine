@@ -1,7 +1,40 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-27T05:47:41.442289+00:00`
-- **Total Entries:** `32` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-27T15:22:13.129112+00:00`
+- **Total Entries:** `33` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0033 — Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
+**Timestamp:** `2026-12-27T15:22:13.129112+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0409`) | **Sigillum:** `219cbbff1b130732...`
+
+### Hoshi Almanac Synthesis: Brownfield Remediation & Civic Prioritization
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
+
+---
+
+#### 1. Core Thesis / Finding
+The transition of post-industrial "voids" into viable civic parcels is predicated on a shift from passive inventory-taking to active, multi-vector sustainability integration. While the 2002 EPA mandate transformed brownfield identification into a prerequisite for federal funding (*Mapping the void*, 2007), the most resilient municipal models—exemplified by the Illinois "Office of Brownfields Assistance" (2004)—leverage state-level grant programs to bridge the gap between initial assessment and "holistic revitalization" (*Holistic revitalization*, 2009). Modern prioritization now requires balancing "hot" real estate market pressures with arts-oriented, neighborhood-scale development to ensure long-term socio-ecological stability (*ALL AT ONCE*, 2015).
+
+#### 2. Actionable Architectural Implications
+*   **Inventory-to-Grant Pipeline:** Municipalities must utilize "open-ended" assessment grants (*Mapping the void*, 2007) not merely for cataloging, but as the primary data layer for the **Municipal Brownfields Redevelopment Grant Program** (2004) framework. This ensures that parcel prioritization is "funding-ready" from the moment of identification.
+*   **Multi-Vector Prioritization Matrix:** Civic parcel selection should move beyond simple contamination levels to include "Sustainability Integration" scores. This involves cross-referencing industrial legacy data with potential for "arts-oriented development" and "urban housing" (*ALL AT ONCE*, 2015; *Holistic revitalization*, 2009) to prevent displacement in intensifying markets.
+*   **State-Level Intermediaries:** The 2004 Illinois model suggests that a dedicated "Office of Brownfields Assistance" acts as a critical technical translator between federal EPA requirements and local municipal planning offices, reducing the "perception of contamination" barrier for private developers.
+
+#### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 3.1:** Can the "Illinois 2004" grant model be successfully mapped onto current (2024) Infrastructure Investment and Jobs Act (IIJA) funding flows for the Rust Belt?
+*   **Verification Criterion 3.2:** Does the inclusion of "arts-oriented development" metrics (*ALL AT ONCE*, 2015) in parcel prioritization correlate with a measurable decrease in long-term site vacancy compared to purely industrial/commercial re-use?
+*   **Open Question:** To what extent does the "perception of contamination" mentioned in 2007 inventories still drive private sector avoidance in Tier-2 Rust Belt cities, despite 20 years of improved remediation technology?
+*   **Next Sweep Target:** Retrieve primary witnesses regarding the "IIJA Brownfield" funding allocations for 2023-2024 to compare against the 2004-2009 baseline.
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Mapping the void : brownfield inventories by local governments (2007) — `https://openalex.org/W1567207669`
+- **[OpenAlex-T1]** Holistic revitalization in small post-industrial cities : tools for urban housing development (2009) — `https://openalex.org/W1481422143`
+- **[OpenAlex-T1]** ALL AT ONCE : integrating sustainability into arts-focused neighborhood development in a hot real Estate market (2015) — `https://openalex.org/W2255302012`
+- **[InternetArchive-T2]** Office of Brownfields Assistance : Municipal Brownfields Redevelopment Grant Program : we will get you there (2004-01-01) — `https://archive.org/details/officeofbrownfie00illi`
+- **[InternetArchive-T2]** Office of Brownfields Assistance : Municipal Brownfields Redevelopment Grant Program : we will get you there (2004-01-01) — `https://archive.org/details/officeofbrownfie00unse_0`
 
 ---
 

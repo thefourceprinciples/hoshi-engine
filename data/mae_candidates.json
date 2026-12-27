@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-27T05:47:41.442289+00:00",
-  "count": 13,
+  "updated_at": "2026-12-27T15:22:13.129112+00:00",
+  "count": 14,
   "entries": [
+    {
+      "id": "MAE-HOSHI-ALM-0033",
+      "title": "[Hoshi Verified] Brownfield environmental remediation and municipal civic parcel prioritization",
+      "default_formula": "SrTiO3",
+      "domain": "Hoshi Autonomous Materials Sweep (OpenAlex Grounded)",
+      "invariant": "Hoshi Almanac Synthesis: Brownfield Remediation & Civic Prioritization",
+      "metrology_metrics": [
+        "CUC Gate: ᛡ → ᛥ → ᛪ | D(t)=0.0409",
+        "Primary Witnesses: 5 (https://openalex.org/W1567207669, https://openalex.org/W1481422143, https://openalex.org/W2255302012)",
+        "Sigillum SHA-256: 0749829a8f960b2b8469294c"
+      ],
+      "quarantine": "Requires DFT / experimental bench verification before hardware release.",
+      "timestamp": "2026-12-27T15:22:13.129112+00:00"
+    },
     {
       "id": "MAE-HOSHI-ALM-0030",
       "title": "[Hoshi Verified] Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice def",

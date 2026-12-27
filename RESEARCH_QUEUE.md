@@ -1,24 +1,23 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors
-- `02` Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?
-- `03` Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
-- `04` Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
-- `05` Self-healing state verification and quarantine patterns in DAG memory
-- `06` Lightweight semantic indexing for static GitHub Pages knowledge bases
-- `07` Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels
-- `08` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
-- `09` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
-- `10` Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
-- `11` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
-- `12` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `13` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
-- `14` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
-- `15` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+- `01` Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?
+- `02` Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
+- `03` Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
+- `04` Self-healing state verification and quarantine patterns in DAG memory
+- `05` Lightweight semantic indexing for static GitHub Pages knowledge bases
+- `06` Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels
+- `07` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
+- `08` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
+- `09` Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
+- `10` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
+- `11` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
+- `12` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `13` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `14` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+- `15` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-218** (SPROUT) — Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-218` | `SHA256:34b6f60883f0`
 - **[FORMING_FR] FR-219** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-219` | `SHA256:a65cdf04c3ae`
 - **[FORMING_FR] FR-220** (SPROUT) — Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-220` | `SHA256:ceb61495a559`
 - **[FORMING_FR] FR-221** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-221` | `SHA256:960156ef73b4`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-230** (SPROUT) — Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-230` | `SHA256:0b65018002e6`
 - **[FORMING_FR] FR-231** (SPROUT) — Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" r | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-231` | `SHA256:671a7fb5ebfa`
 - **[FORMING_FR] FR-232** (SPROUT) — Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic c | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-232` | `SHA256:dcd158694172`
+- **[FORMING_FR] FR-233** (SPROUT) — Brownfield environmental remediation and municipal civic parcel prioritization in post-industri | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-233` | `SHA256:0749829a8f96`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0033: Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:0749829a8f96
 [ALMANAC_SYNTHESIZED] ALM-0032: Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:dcd158694172
 [ALMANAC_SYNTHESIZED] ALM-0031: Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" rate in status propagation compared to the 1981-era manual record-keeping benchmarks? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:671a7fb5ebfa
 [ALMANAC_SYNTHESIZED] ALM-0030: Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0b65018002e6
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0024: Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:6637c5088ef6
 [ALMANAC_SYNTHESIZED] ALM-0023: Verification Criterion 1:** Can the $10^5$ THG efficiency enhancement observed in graphene microribbons be maintained when integrated into a hybrid phononic-photonic lattice? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:c26d5c4676e8
 [ALMANAC_SYNTHESIZED] ALM-0022: Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:3c7c83767cc9
-[ALMANAC_SYNTHESIZED] ALM-0021: Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:960156ef73b4
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f

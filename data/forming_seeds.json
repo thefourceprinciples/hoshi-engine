@@ -447,6 +447,20 @@
       "sha256": "dcd158694172e68d0bec4845a0db15dae5f295a67256490f7e32acdea1f0f51f",
       "water_count": 1,
       "timestamp": "2026-12-27T05:47:41.442289+00:00"
+    },
+    {
+      "framework_id": "FR-233",
+      "origin_alm_id": "ALM-0033",
+      "name": "Brownfield environmental remediation and municipal civic parcel prioritization in post-industri",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-233",
+      "status": "sprout",
+      "one_line_invariant": "Hoshi Almanac Synthesis: Brownfield Remediation & Civic Prioritization",
+      "return_phrase": "Return to FR-233 (ALM-0033).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "0749829a8f960b2b8469294c4f44d34381fda7c8e1f89cece9e1aa8ec56db664",
+      "water_count": 1,
+      "timestamp": "2026-12-27T15:22:13.129112+00:00"
     }
   ]
 }
