@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from hoshi.cuc_runes import (
     CUC_32_RUNES,
     DARKNESS_BREAKER_MAX,
@@ -60,9 +62,6 @@ def test_invariant_rune_cannot_be_inverted():
 def test_sigillum_is_deterministic():
     assert compute_sigillum_sha256("hoshi|evidence") == compute_sigillum_sha256("hoshi|evidence")
     assert len(compute_sigillum_sha256("hoshi|evidence")) == 64
-
-
-import pytest
 
 
 @pytest.mark.parametrize("field", [
