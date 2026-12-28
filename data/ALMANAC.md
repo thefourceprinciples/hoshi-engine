@@ -1,7 +1,38 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-28T06:37:12.689049+00:00`
-- **Total Entries:** `35` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-28T19:02:20.540582+00:00`
+- **Total Entries:** `36` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0036 — Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions
+**Timestamp:** `2026-12-28T19:02:20.540582+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0405`) | **Sigillum:** `b887fb498a051052...`
+
+### **Synthesis Report: Agentic Diagnostic Autonomy and XRL-Driven System Repair**
+
+**Sweep Stream:** hoshi-autonomous  
+**Primary Witnesses:** *DxDirector* (2026); *EvalXRL* (2026); *LLM Survey in Drug Discovery* (2026)
+
+---
+
+### **1. Core Thesis / Finding**
+The paradigm of Large Language Models (LLMs) is shifting from passive information retrieval to **Agentic Diagnostic Autonomy**. Current research indicates that LLMs are transitioning into "directors" capable of navigating full-process workflows—specifically in clinical diagnostics and reinforcement learning (RL) debugging—by utilizing "slow thinking" (iterative reasoning) to resolve ambiguity without constant human intervention (*DxDirector*, 2026). Furthermore, the utility of Explainable AI (XAI) is being redefined: explanations are no longer just for human consumption but serve as critical telemetry for autonomous "repair agents" to diagnose and fix malfunctioning sub-systems (*EvalXRL*, 2026).
+
+### **2. Actionable Architectural Implications**
+*   **Implementation of "Slow Thinking" Loops:** Systems must move beyond single-inference responses toward iterative strategy determination. Architectures should incorporate a "Diagnostic Strategy Layer" that autonomously decides when to request external data (e.g., clinical tests or code telemetry) and when to escalate to a human supervisor (*DxDirector*, 2026).
+*   **XRL-Integrated Debugging Pipelines:** For autonomous agents managing complex environments (e.g., RL-based grid control or drug discovery pipelines), the architecture must generate "functionally-grounded" explanations. These explanations should be formatted as actionable inputs for a secondary "Repair Agent" LLM, rather than just natural language summaries (*EvalXRL*, 2026).
+*   **Multi-Modal Precision Ingestion:** To support precision medicine and drug discovery, the data backbone must support the convergence of molecular structural data and longitudinal clinical records, allowing the agent to perform "patient stratification" as a precursor to autonomous treatment recommendation (*Survey of LLMs in Drug Discovery*, 2026).
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1 (Utility-Based XRL):** Can the system demonstrate a >30% increase in "bug-fix success rate" when the LLM repair agent is provided with XRL-generated explanations compared to raw error logs? (*Ref: EvalXRL, 2026*)
+*   **Verification Criterion 2 (Intervention Thresholding):** Can the "DxDirector" framework maintain diagnostic accuracy while reducing human physician "intervention requests" by at least 50% in ambiguous clinical scenarios? (*Ref: DxDirector, 2026*)
+*   **Open Question:** How does the "slow thinking" latency of an agentic LLM impact real-time safety-critical systems (e.g., autonomous surgical robots or live power grid RL agents)?
+*   **Open Question:** Can the "agentic director" model be cross-applied to the *Hoshi Almanac’s* own "Chronovisor" synthesis to autonomously resolve "deterministic canon" conflicts without human editorial oversight?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** DxDirector: an agentic large language model driving the full-process clinical diagnosis (2026) — `https://doi.org/10.1038/s41467-026-71928-5`
+- **[OpenAlex-T1]** Evaluating RL Explainability Methods by How Much They Help Fix Bugs in Agents (2026) — `https://doi.org/10.48550/arxiv.2608.17524`
+- **[OpenAlex-T1]** A survey of LLMs in drug discovery and precision medicine (2026) — `https://doi.org/10.3389/fddsv.2026.1854899`
 
 ---
 

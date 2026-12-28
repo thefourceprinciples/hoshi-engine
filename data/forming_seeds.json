@@ -489,6 +489,20 @@
       "sha256": "b3ff7110299d022ae0b295d567c871b59f91c29d23b2a13496100e042b457a9f",
       "water_count": 1,
       "timestamp": "2026-12-28T06:37:12.689049+00:00"
+    },
+    {
+      "framework_id": "FR-236",
+      "origin_alm_id": "ALM-0036",
+      "name": "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Al",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-236",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Agentic Diagnostic Autonomy and XRL-Driven System Repair**",
+      "return_phrase": "Return to FR-236 (ALM-0036).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "e25956d65cf7e2b3efed54671d51e53c756e3888e1024230f7cea48d3b3564b2",
+      "water_count": 1,
+      "timestamp": "2026-12-28T19:02:20.540582+00:00"
     }
   ]
 }

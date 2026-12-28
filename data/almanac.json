@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T06:37:12.689049+00:00",
+  "updated_at": "2026-12-28T19:02:20.540582+00:00",
   "entries": [
     {
       "id": "ALM-0001",
@@ -1996,6 +1996,59 @@
         "sigillum_sha256": "921fa6652ab9954f6bbe4b9f9af938fd8a9373c99a5015e3f7c00be82a37dbcf"
       },
       "synthesis": "### **Hoshi Almanac Sweep: Offline-First Outbox Synchronization**\n**Stream:** hoshi-autonomous  \n**Focus:** Relational Durability and Idempotent Edge Settlement\n\n---\n\n### **1. Core Thesis / Finding**\nModern offline-first architecture has transitioned from \"offline-as-cache\" to \"offline-as-distributed-ledger,\" where the local client (IndexedDB/SQLite) serves as the canonical source of truth and the edge (libSQL/Turso) functions as a settlement layer. Research from **Endurance Softwares (2026)** and the **CLIVORA architecture (2026)** indicates that for enterprise-grade relational integrity, Last-Write-Wins (LWW) and Conflict-Free Replicated Data Types (CRDTs) are often insufficient or too resource-intensive. Instead, the **Durable Transactional Outbox** pattern—utilizing stable operation IDs and idempotent versioned protocols—is the emerging standard for maintaining multi-table consistency across intermittent connections.\n\n### **2. Actionable Architectural Implications**\n\n*   **The Durable Outbox Pattern:** \n    Implement a dedicated `sync_outbox_entries` table within the local persistence layer (IndexedDB or SQLite). As established in the **CLIVORA (2026)** framework, every local mutation must be wrapped in a transaction that simultaneously updates the application state and appends a record to the outbox. This ensures that no local change is \"lost\" if the sync process fails.\n\n*   **Idempotent Edge Settlement:** \n    The edge ledger (libSQL/Turso) must treat incoming outbox entries as a stream of operations rather than state snapshots. According to **Endurance Softwares (2026)**, this requires the use of **Stable Operation IDs**. The server-side reconciliation logic must check these IDs against a \"processed\" log to prevent duplicate execution of the same write during retry cycles.\n\n*   **Relational Divergence Management:** \n    When local schemas reach high complexity (e.g., the 18-version Drift schema in CLIVORA), synchronization must move beyond simple object-sync to **Relational Pulls**. This involves cursor-based pagination and incremental versioning to ensure the local IndexedDB remains a structurally accurate mirror of the edge ledger without requiring full-database re-clones.\n\n*   **Local-First Canonicality:** \n    Architectures must treat the device’s local storage as the \"Primary\" for the user’s session. The \"Glowing Data Stream\" concept (**Endurance Softwares, 2026**) suggests that UI updates should be optimistic and immediate, with the background sync worker handling the asynchronous reconciliation with the libSQL edge in a resumable, non-blocking manner.\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n\n*   **Verification Criterion 1:** Can the proposed outbox pattern maintain a <1% conflict rate in multi-user relational environments where \"Last-Write-Wins\" would typically cause data loss?\n*   **Verification Criterion 2:** Does the overhead of the `sync_outbox_entries` table significantly degrade IndexedDB write performance on low-tier mobile hardware when the outbox exceeds 1,000 pending operations?\n*   **Open Question:** How do libSQL-specific features (like \"embedded replicas\") alter the outbox pattern compared to standard SQLite/Drift implementations?\n*   **Open Question:** Can the \"stable operation ID\" approach be extended to support partial rollbacks of specific relational branches without invalidating the entire local outbox?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T2]** React Native Offline-First Sync: Production Architecture || Endurance Softwares (2026) — `https://doi.org/10.5281/zenodo.22114361`\n- **[OpenAlex-T2]** React Native Offline-First Sync: Production Architecture || Endurance Softwares (2026) — `https://doi.org/10.5281/zenodo.22115454`\n- **[OpenAlex-T2]** Durable Edge-Outbox Synchronization: Managing Relational Divergence in Intermittent Mobile Enterprise Workloads (2026) — `https://doi.org/10.5281/zenodo.22843764`\n- **[InternetArchive-T2]** react-native-offline-first-sync-architecture-guide-2026 (n.d.) — `https://archive.org/details/react-native-offline-first-sync-architecture-guide-2026`"
+    },
+    {
+      "id": "ALM-0036",
+      "timestamp": "2026-12-28T19:02:20.540582+00:00",
+      "source": "hoshi-autonomous",
+      "topic": "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
+      "sha256": "b887fb498a0510529f6c373a7a304adae511aacfc9d015b4304594d2b44aa240",
+      "sigillum_sha256": "e25956d65cf7e2b3efed54671d51e53c756e3888e1024230f7cea48d3b3564b2",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "darkness_dt": 0.0405,
+      "cuc_status": "HARMONIA_WITNESS_LOCKED",
+      "status": "VERIFIED",
+      "witnesses": [
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "DxDirector: an agentic large language model driving the full-process clinical diagnosis",
+          "year": "2026",
+          "url": "https://doi.org/10.1038/s41467-026-71928-5",
+          "abstract": "Clinical diagnosis in the real world often begins with ambiguous patient complaints that require iterative reasoning and testing. While large language models (LLMs) increasingly assist with specific medical queries, they currently lack the ability to autonomously drive this entire diagnostic workflow, limiting their potential to significantly alleviate physician workload. Here we present DxDirector-7B, an agentic LLM designed to navigate the full diagnostic process through advanced slow thinking capabilities. Unlike existing assistants, our model autonomously determines optimal diagnostic strategies, requesting physician intervention only for"
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "Evaluating RL Explainability Methods by How Much They Help Fix Bugs in Agents",
+          "year": "2026",
+          "url": "https://doi.org/10.48550/arxiv.2608.17524",
+          "abstract": "This preliminary paper outlines a planned evaluation benchmark for Explainable Reinforcement Learning (XRL) methods. Current evaluations rely on functionally-grounded metrics like faithfulness and compactness, and on human-grounded proxies like subjective ratings or prediction accuracy. We suggest evaluating XRL methods by how effectively their generated explanations help to diagnose and fix malfunctioning reinforcement learning (RL) agents. We propose EvalXRL, a benchmark in which a Large Language Model (LLM) coding agent uses different XRL methods to diagnose a held-out malfunction in an RL agent, and then repair it. Our proposed benchmark "
+        },
+        {
+          "catalog": "OpenAlex-T1",
+          "title": "A survey of LLMs in drug discovery and precision medicine",
+          "year": "2026",
+          "url": "https://doi.org/10.3389/fddsv.2026.1854899",
+          "abstract": "The convergence of artificial intelligence and biomedical research has catalyzed emerging impact in drug discovery and precision medicine. Large language models (LLMs), originally developed for natural language processing, have emerged as powerful tools capable of processing complex biomedical data, from molecular structures to clinical records. This comprehensive review examines the state-of-the-art applications of LLMs across the drug development pipeline, spanning target identification, molecular generation, property prediction, and drug repurposing in drug discovery, as well as clinical decision support, patient stratification, treatment "
+        }
+      ],
+      "capsule": {
+        "schema": "LUMEN_ALMANAC_CAPSULE_V1",
+        "origin_node": "github-actions:hoshi-autonomous",
+        "exported_at": "2026-12-28T19:02:20.540621+00:00",
+        "rune_sig": "ᛡ → ᛥ → ᛪ",
+        "parent_sigillum_sha256": "6a96a2ced6ce68e12f6c506f37f08d0c3e9531b1c3f8b7828038d926e6e2cb9f",
+        "payload": {
+          "framework_id": "ALM-0036",
+          "name": "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
+          "bed": "RESEARCH",
+          "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH::ALM-0036",
+          "status": "rooted",
+          "one_line_invariant": "CUC Gate HARMONIA_WITNESS_LOCKED (D(t)=0.0405) for Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
+          "return_phrase": "Return to ALM-0036."
+        },
+        "sigillum_sha256": "b30025c35507ca9b4905bd3720b76101a17d27b5548068741d15df1fb73fecdf"
+      },
+      "synthesis": "### **Synthesis Report: Agentic Diagnostic Autonomy and XRL-Driven System Repair**\n\n**Sweep Stream:** hoshi-autonomous  \n**Primary Witnesses:** *DxDirector* (2026); *EvalXRL* (2026); *LLM Survey in Drug Discovery* (2026)\n\n---\n\n### **1. Core Thesis / Finding**\nThe paradigm of Large Language Models (LLMs) is shifting from passive information retrieval to **Agentic Diagnostic Autonomy**. Current research indicates that LLMs are transitioning into \"directors\" capable of navigating full-process workflows—specifically in clinical diagnostics and reinforcement learning (RL) debugging—by utilizing \"slow thinking\" (iterative reasoning) to resolve ambiguity without constant human intervention (*DxDirector*, 2026). Furthermore, the utility of Explainable AI (XAI) is being redefined: explanations are no longer just for human consumption but serve as critical telemetry for autonomous \"repair agents\" to diagnose and fix malfunctioning sub-systems (*EvalXRL*, 2026).\n\n### **2. Actionable Architectural Implications**\n*   **Implementation of \"Slow Thinking\" Loops:** Systems must move beyond single-inference responses toward iterative strategy determination. Architectures should incorporate a \"Diagnostic Strategy Layer\" that autonomously decides when to request external data (e.g., clinical tests or code telemetry) and when to escalate to a human supervisor (*DxDirector*, 2026).\n*   **XRL-Integrated Debugging Pipelines:** For autonomous agents managing complex environments (e.g., RL-based grid control or drug discovery pipelines), the architecture must generate \"functionally-grounded\" explanations. These explanations should be formatted as actionable inputs for a secondary \"Repair Agent\" LLM, rather than just natural language summaries (*EvalXRL*, 2026).\n*   **Multi-Modal Precision Ingestion:** To support precision medicine and drug discovery, the data backbone must support the convergence of molecular structural data and longitudinal clinical records, allowing the agent to perform \"patient stratification\" as a precursor to autonomous treatment recommendation (*Survey of LLMs in Drug Discovery*, 2026).\n\n### **3. Verification Criteria & Open Questions for Next Sweep**\n*   **Verification Criterion 1 (Utility-Based XRL):** Can the system demonstrate a >30% increase in \"bug-fix success rate\" when the LLM repair agent is provided with XRL-generated explanations compared to raw error logs? (*Ref: EvalXRL, 2026*)\n*   **Verification Criterion 2 (Intervention Thresholding):** Can the \"DxDirector\" framework maintain diagnostic accuracy while reducing human physician \"intervention requests\" by at least 50% in ambiguous clinical scenarios? (*Ref: DxDirector, 2026*)\n*   **Open Question:** How does the \"slow thinking\" latency of an agentic LLM impact real-time safety-critical systems (e.g., autonomous surgical robots or live power grid RL agents)?\n*   **Open Question:** Can the \"agentic director\" model be cross-applied to the *Hoshi Almanac’s* own \"Chronovisor\" synthesis to autonomously resolve \"deterministic canon\" conflicts without human editorial oversight?\n\n### Verified Primary Catalog Witnesses\n- **[OpenAlex-T1]** DxDirector: an agentic large language model driving the full-process clinical diagnosis (2026) — `https://doi.org/10.1038/s41467-026-71928-5`\n- **[OpenAlex-T1]** Evaluating RL Explainability Methods by How Much They Help Fix Bugs in Agents (2026) — `https://doi.org/10.48550/arxiv.2608.17524`\n- **[OpenAlex-T1]** A survey of LLMs in drug discovery and precision medicine (2026) — `https://doi.org/10.3389/fddsv.2026.1854899`"
     }
   ]
 }
