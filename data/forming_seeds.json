@@ -475,6 +475,20 @@
       "sha256": "992be7399bb14b91c5ba5ed24e63a199d0d97ffd9f3d9aca75c487480b121e5c",
       "water_count": 1,
       "timestamp": "2026-12-27T20:41:33.298579+00:00"
+    },
+    {
+      "framework_id": "FR-235",
+      "origin_alm_id": "ALM-0035",
+      "name": "Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso l",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-235",
+      "status": "sprout",
+      "one_line_invariant": "Hoshi Almanac Sweep: Offline-First Outbox Synchronization**",
+      "return_phrase": "Return to FR-235 (ALM-0035).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "b3ff7110299d022ae0b295d567c871b59f91c29d23b2a13496100e042b457a9f",
+      "water_count": 1,
+      "timestamp": "2026-12-28T06:37:12.689049+00:00"
     }
   ]
 }

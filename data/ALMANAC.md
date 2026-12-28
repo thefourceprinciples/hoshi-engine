@@ -1,7 +1,48 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-27T20:41:33.298579+00:00`
-- **Total Entries:** `34` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-28T06:37:12.689049+00:00`
+- **Total Entries:** `35` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0035 — Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers
+**Timestamp:** `2026-12-28T06:37:12.689049+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0476`) | **Sigillum:** `6a96a2ced6ce68e1...`
+
+### **Hoshi Almanac Sweep: Offline-First Outbox Synchronization**
+**Stream:** hoshi-autonomous  
+**Focus:** Relational Durability and Idempotent Edge Settlement
+
+---
+
+### **1. Core Thesis / Finding**
+Modern offline-first architecture has transitioned from "offline-as-cache" to "offline-as-distributed-ledger," where the local client (IndexedDB/SQLite) serves as the canonical source of truth and the edge (libSQL/Turso) functions as a settlement layer. Research from **Endurance Softwares (2026)** and the **CLIVORA architecture (2026)** indicates that for enterprise-grade relational integrity, Last-Write-Wins (LWW) and Conflict-Free Replicated Data Types (CRDTs) are often insufficient or too resource-intensive. Instead, the **Durable Transactional Outbox** pattern—utilizing stable operation IDs and idempotent versioned protocols—is the emerging standard for maintaining multi-table consistency across intermittent connections.
+
+### **2. Actionable Architectural Implications**
+
+*   **The Durable Outbox Pattern:** 
+    Implement a dedicated `sync_outbox_entries` table within the local persistence layer (IndexedDB or SQLite). As established in the **CLIVORA (2026)** framework, every local mutation must be wrapped in a transaction that simultaneously updates the application state and appends a record to the outbox. This ensures that no local change is "lost" if the sync process fails.
+
+*   **Idempotent Edge Settlement:** 
+    The edge ledger (libSQL/Turso) must treat incoming outbox entries as a stream of operations rather than state snapshots. According to **Endurance Softwares (2026)**, this requires the use of **Stable Operation IDs**. The server-side reconciliation logic must check these IDs against a "processed" log to prevent duplicate execution of the same write during retry cycles.
+
+*   **Relational Divergence Management:** 
+    When local schemas reach high complexity (e.g., the 18-version Drift schema in CLIVORA), synchronization must move beyond simple object-sync to **Relational Pulls**. This involves cursor-based pagination and incremental versioning to ensure the local IndexedDB remains a structurally accurate mirror of the edge ledger without requiring full-database re-clones.
+
+*   **Local-First Canonicality:** 
+    Architectures must treat the device’s local storage as the "Primary" for the user’s session. The "Glowing Data Stream" concept (**Endurance Softwares, 2026**) suggests that UI updates should be optimistic and immediate, with the background sync worker handling the asynchronous reconciliation with the libSQL edge in a resumable, non-blocking manner.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+
+*   **Verification Criterion 1:** Can the proposed outbox pattern maintain a <1% conflict rate in multi-user relational environments where "Last-Write-Wins" would typically cause data loss?
+*   **Verification Criterion 2:** Does the overhead of the `sync_outbox_entries` table significantly degrade IndexedDB write performance on low-tier mobile hardware when the outbox exceeds 1,000 pending operations?
+*   **Open Question:** How do libSQL-specific features (like "embedded replicas") alter the outbox pattern compared to standard SQLite/Drift implementations?
+*   **Open Question:** Can the "stable operation ID" approach be extended to support partial rollbacks of specific relational branches without invalidating the entire local outbox?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** React Native Offline-First Sync: Production Architecture || Endurance Softwares (2026) — `https://doi.org/10.5281/zenodo.22114361`
+- **[OpenAlex-T2]** React Native Offline-First Sync: Production Architecture || Endurance Softwares (2026) — `https://doi.org/10.5281/zenodo.22115454`
+- **[OpenAlex-T2]** Durable Edge-Outbox Synchronization: Managing Relational Divergence in Intermittent Mobile Enterprise Workloads (2026) — `https://doi.org/10.5281/zenodo.22843764`
+- **[InternetArchive-T2]** react-native-offline-first-sync-architecture-guide-2026 (n.d.) — `https://archive.org/details/react-native-offline-first-sync-architecture-guide-2026`
 
 ---
 

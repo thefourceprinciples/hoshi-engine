@@ -1,6 +1,5 @@
 {
   "queue": [
-    "Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers",
     "Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions",
     "Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes a \"partial retraction\" (e.g., specific figures vs. the entire witness)?",
     "Self-healing state verification and quarantine patterns in DAG memory",
@@ -36,7 +35,8 @@
     "Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a \"false-positive\" rate in status propagation compared to the 1981-era manual record-keeping benchmarks?",
     "Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic canon ledgers",
     "Brownfield environmental remediation and municipal civic parcel prioritization in post-industrial Rust Belt corridors",
-    "Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?"
+    "Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes?",
+    "Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers"
   ],
   "harvested_hashes": [
     "39e849e18199",
