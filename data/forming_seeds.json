@@ -517,6 +517,20 @@
       "sha256": "f68488462450350db0081ec39c267f8f1b62ff4c84d391d82f31333234dab47b",
       "water_count": 1,
       "timestamp": "2026-12-29T02:59:04.034491+00:00"
+    },
+    {
+      "framework_id": "FR-238",
+      "origin_alm_id": "ALM-0038",
+      "name": "Self-healing state verification and quarantine patterns in DAG memory",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-238",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Self-healing state verification and quarantine patterns in DAG memory",
+      "return_phrase": "Return to FR-238 (ALM-0038).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "a77fa343c5017fc03fecbeffd34b7fa1750f1943cecaf7ad71d95077cec23edd",
+      "water_count": 1,
+      "timestamp": "2026-12-29T12:34:59.056044+00:00"
     }
   ]
 }

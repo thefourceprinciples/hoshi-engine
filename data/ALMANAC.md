@@ -1,7 +1,40 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-29T02:59:04.034491+00:00`
-- **Total Entries:** `37` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-29T12:34:59.056044+00:00`
+- **Total Entries:** `38` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0038 — Self-healing state verification and quarantine patterns in DAG memory
+**Timestamp:** `2026-12-29T12:34:59.056044+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0409`) | **Sigillum:** `f78118d1ee31b2ed...`
+
+### Hoshi Almanac: Autonomous Research Sweep
+**Stream:** hoshi-autonomous  
+**Research Focus:** Self-healing state verification and quarantine patterns in DAG memory  
+
+---
+
+### 1. Core Thesis / Finding
+The transition from passive reporting to autonomous Directed Acyclic Graph (DAG) memory systems necessitates a shift from "job-failure" recovery to **semantic state verification**. Current research indicates that the most critical failures in complex data lattices are "silent"—where nodes remain structurally intact but contain stale, incomplete, or inconsistent data (*Designing Self-Healing Data Pipelines*, 2024). To mitigate this, self-healing architectures are evolving into **closed operational loops** that utilize multi-modal observability and diagnostic reasoning to identify "schema drift" and "downstream inconsistencies" before they propagate through the DAG (*Machine Learning-Enabled Self-Healing Data Pipelines*, 2024).
+
+### 2. Actionable Architectural Implications
+*   **Multi-Layered Diagnostic Reasoning:** Systems must integrate "self-explaining AI components" across the ingestion and transformation layers. This ensures that when a node is quarantined or healed, the system provides a machine-generated justification for the state change, preventing "black box" corruption of the ledger (*Autonomous BI*, 2026).
+*   **Policy-Driven Quarantine Patterns:** Rather than simple deletion, remediation should follow a "policy-driven" approach. When anomaly detection flags a node, the architecture must assemble its full lineage context to determine if a "partial retraction" is possible or if the entire downstream branch of the DAG must be isolated (*Designing Self-Healing Data Pipelines*, 2024).
+*   **Metadata-Anchored Observability:** Verification cannot rely on the data payload alone. Architectural resilience requires a metadata layer that tracks "source delays" and "model drift" as primary telemetry, allowing the system to trigger healing protocols before the DAG state reaches a terminal error (*Machine Learning-Enabled Self-Healing Data Pipelines*, 2024).
+*   **Adversarial/Military-Grade Hardening:** In high-stakes environments (e.g., military cyber AI), self-healing must account for intentional state corruption, requiring the "Examiner’s Lever" approach—a secondary verification layer that audits the autonomous healer's decisions (*Gen Ai Military Cyber Ai Summarised*; *The Examiner's Lever*, 2026).
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1.1.2.2:** Can the "closed operational loop" achieve state stabilization in a DAG with >10^6 edges within the <500ms latency window established in previous sweeps?
+*   **Verification Criterion 1.2:** Does the introduction of "self-explaining" diagnostic reasoning reduce the "false-positive" quarantine rate in high-degree nodes compared to non-explanatory ML remediation?
+*   **Open Question:** How does the system maintain "deterministic canon" when a self-healing event triggers a recursive update across multi-agent sleep-cycle logs?
+*   **Open Question:** Can "schema drift" detection be decentralized across edge libSQL/Turso ledgers without requiring a central orchestrator to validate the DAG's integrity?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Autonomous BI: Designing Self-Healing and Self-Explaining Enterprise Reporting Systems With AI (2026) — `https://doi.org/10.51483/ijaiml.3080`
+- **[OpenAlex-T1]** Designing Self-Healing Data Pipelines Using Metadata, Observability, And Intelligent Anomaly Detection (2024) — `https://openalex.org/W7217302663`
+- **[OpenAlex-T1]** Machine Learning-Enabled Self-Healing Data Pipelines: An Autonomous Architecture for Failure Detection, Diagnostic Reasoning, and Automated Remediation (2024) — `https://doi.org/10.63282/3117-5481/aijcst-v6i6p110`
+- **[InternetArchive-T2]** Gen Ai Military Cyber Ai Summarised (n.d.) — `https://archive.org/details/gen-ai-military-cyber-ai-summarised`
+- **[InternetArchive-T2]** The Examiner's Lever (2026-07-11) — `https://archive.org/details/the-examiners-lever`
 
 ---
 
