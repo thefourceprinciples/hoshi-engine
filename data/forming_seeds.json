@@ -503,6 +503,20 @@
       "sha256": "e25956d65cf7e2b3efed54671d51e53c756e3888e1024230f7cea48d3b3564b2",
       "water_count": 1,
       "timestamp": "2026-12-28T19:02:20.540582+00:00"
+    },
+    {
+      "framework_id": "FR-237",
+      "origin_alm_id": "ALM-0037",
+      "name": "Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-237",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Criterion 1.1.2.1.a (Partial Retraction FPR Stability in High-Degree Nodes)",
+      "return_phrase": "Return to FR-237 (ALM-0037).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "f68488462450350db0081ec39c267f8f1b62ff4c84d391d82f31333234dab47b",
+      "water_count": 1,
+      "timestamp": "2026-12-29T02:59:04.034491+00:00"
     }
   ]
 }
