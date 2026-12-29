@@ -531,6 +531,20 @@
       "sha256": "a77fa343c5017fc03fecbeffd34b7fa1750f1943cecaf7ad71d95077cec23edd",
       "water_count": 1,
       "timestamp": "2026-12-29T12:34:59.056044+00:00"
+    },
+    {
+      "framework_id": "FR-239",
+      "origin_alm_id": "ALM-0039",
+      "name": "Lightweight semantic indexing for static GitHub Pages knowledge bases",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-239",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Summary: Lightweight Semantic Indexing for Static Knowledge Bases",
+      "return_phrase": "Return to FR-239 (ALM-0039).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "bf45f2a1e8fba3771e159da7cfd86c4e0faf2eabdd0691c0e84f17c8effc514d",
+      "water_count": 1,
+      "timestamp": "2026-12-29T22:14:16.539195+00:00"
     }
   ]
 }

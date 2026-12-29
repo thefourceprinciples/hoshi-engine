@@ -1,24 +1,23 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Lightweight semantic indexing for static GitHub Pages knowledge bases
-- `02` Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels
-- `03` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
-- `04` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
-- `05` Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
-- `06` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
-- `07` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `08` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
-- `09` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
-- `10` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
-- `11` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
-- `12` Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
-- `13` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
-- `14` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
-- `15` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+- `01` Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels
+- `02` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
+- `03` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
+- `04` Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
+- `05` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
+- `06` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
+- `07` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `08` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `09` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+- `10` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+- `11` Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
+- `12` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
+- `13` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
+- `14` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+- `15` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-224** (SPROUT) — Synthesize Tier-A Chronovisor harvest: World's Fairs in the Americas 1853 to 1986 (DETECTIVE, 1 | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-224` | `SHA256:6637c5088ef6`
 - **[FORMING_FR] FR-225** (SPROUT) — Verification Criterion 1:** Can the automated graph constructor identify and flag a "retracted" | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-225` | `SHA256:27bb7935305a`
 - **[FORMING_FR] FR-226** (SPROUT) — Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-226` | `SHA256:3d6d502fa90e`
 - **[FORMING_FR] FR-227** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-227` | `SHA256:041200026c71`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-236** (SPROUT) — Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Al | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-236` | `SHA256:e25956d65cf7`
 - **[FORMING_FR] FR-237** (SPROUT) — Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-237` | `SHA256:f68488462450`
 - **[FORMING_FR] FR-238** (SPROUT) — Self-healing state verification and quarantine patterns in DAG memory | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-238` | `SHA256:a77fa343c501`
+- **[FORMING_FR] FR-239** (SPROUT) — Lightweight semantic indexing for static GitHub Pages knowledge bases | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-239` | `SHA256:bf45f2a1e8fb`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0039: Lightweight semantic indexing for static GitHub Pages knowledge bases | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:bf45f2a1e8fb
 [ALMANAC_SYNTHESIZED] ALM-0038: Self-healing state verification and quarantine patterns in DAG memory | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:a77fa343c501
 [ALMANAC_SYNTHESIZED] ALM-0037: Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes a "partial retraction" (e.g., specific figures vs. the entire witness)? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:f68488462450
 [ALMANAC_SYNTHESIZED] ALM-0036: Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:e25956d65cf7
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0030: Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0b65018002e6
 [ALMANAC_SYNTHESIZED] ALM-0029: Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:6d12b8f2ab02
 [ALMANAC_SYNTHESIZED] ALM-0028: Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delta-update involves a "high-degree" node (e.g., a paper with >10,000 citations)? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:321721fa31ec
-[ALMANAC_SYNTHESIZED] ALM-0027: Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:041200026c71
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f

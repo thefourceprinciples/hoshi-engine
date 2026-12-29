@@ -1,7 +1,37 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-29T12:34:59.056044+00:00`
-- **Total Entries:** `38` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-29T22:14:16.539195+00:00`
+- **Total Entries:** `39` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0039 — Lightweight semantic indexing for static GitHub Pages knowledge bases
+**Timestamp:** `2026-12-29T22:14:16.539195+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0405`) | **Sigillum:** `dbb4f135d2228998...`
+
+### Sweep Summary: Lightweight Semantic Indexing for Static Knowledge Bases
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Lightweight semantic indexing for static GitHub Pages knowledge bases
+
+---
+
+### 1. Core Thesis / Finding
+The optimization of semantic indexing for static, serverless environments (e.g., GitHub Pages) requires a shift from runtime triple-store querying to **pre-processed self-indexing structures** that exploit structural redundancy. Research into "Effective reorganization and self-indexing of big semantic data" (2021) demonstrates that techniques like **RDF-Tr** (grouping and recoding triples) integrated into compact structures like **HDT++** and **k2-triples++** significantly outperform state-of-the-art compression while maintaining queryability. This suggests that for a static Almanac, the "index" should not be a separate database but a compressed, self-contained binary graph capable of direct traversal in the browser.
+
+### 2. Actionable Architectural Implications
+*   **Build-Time Semantic Analysis:** Incorporate "Semantic-Aware Static Analysis" (2024) patterns into the CI/CD pipeline. Rather than just indexing text, the build process should analyze the "security-critical code semantics" and logical links within the Markdown/JSON-LD source to flag inconsistencies or "semantic bugs" before the static site is deployed.
+*   **Compact Graph Serialization:** Adopt the HDT (Header-Dictionary-Triples) approach for the Almanac’s knowledge graph. By utilizing the structural redundancy exploitation noted in the 2021 research, the Almanac can serve a multi-megabyte knowledge graph as a highly compressed binary blob that the client-side JS can query without full decompression.
+*   **Agent-Readable Ontologies:** Following the "Battery Research" (2025) framework, the indexing must prioritize "formalization of knowledge" via domain-specific ontologies. This ensures that the static index is not merely a search tool for humans but a structured resource for "artificial intelligence agents" to navigate the Almanac’s deterministic canon ledgers.
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1.2:** Can a k2-triples++ compressed index of the current Almanac (approx. 5,000 nodes) maintain a <100ms "point-to-point" traversal latency when executed via WebAssembly in a standard mobile browser?
+*   **Verification Criterion 1.3:** Does the "RDF-Tr" reorganization pattern introduce a loss in "semantic-aware" precision when mapping high-degree nodes (e.g., papers with >10,000 citations) compared to uncompressed JSON-LD?
+*   **Open Question:** How can we reconcile the "partial retraction" flagging (from previous sweeps) with the immutable nature of a pre-indexed binary HDT blob? Does a "delta-patch" for a static index require a full re-build, or can we implement a "quarantine overlay" for compact self-indexes?
+*   **Open Question:** Can the "SmallRace" static analysis framework (2024) be adapted to detect "logical races" in multi-agent sleep-cycle logs during the Almanac synthesis phase?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T1]** Semantic Resources for Managing Knowledge in Battery Research (2025) — `https://doi.org/10.1002/cssc.202500458`
+- **[OpenAlex-T1]** Enforcing Software Security Properties with Semantic-Aware Static Analysis (2024) — `https://openalex.org/W7236514222`
+- **[OpenAlex-T1]** Effective reorganization and self-indexing of big semantic data (2021) — `https://doi.org/10.35376/10324/46440`
 
 ---
 
