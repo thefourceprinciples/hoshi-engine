@@ -545,6 +545,20 @@
       "sha256": "bf45f2a1e8fba3771e159da7cfd86c4e0faf2eabdd0691c0e84f17c8effc514d",
       "water_count": 1,
       "timestamp": "2026-12-29T22:14:16.539195+00:00"
+    },
+    {
+      "framework_id": "FR-240",
+      "origin_alm_id": "ALM-0040",
+      "name": "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-240",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
+      "return_phrase": "Return to FR-240 (ALM-0040).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "8c4fee82a61c65d006c3afed9bde288e62760e28876205b062d6ae07f04a1f35",
+      "water_count": 1,
+      "timestamp": "2026-12-30T06:30:56.266220+00:00"
     }
   ]
 }

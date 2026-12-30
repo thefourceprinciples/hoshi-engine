@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels
-- `02` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
-- `03` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
+- `01` Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
+- `02` Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)
+- `03` Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter variance when telemetry ingress exceeds the allocated buffer bandwidth by >200%?
 - `04` Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
 - `05` Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
 - `06` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
@@ -18,7 +18,6 @@
 - `15` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-225** (SPROUT) — Verification Criterion 1:** Can the automated graph constructor identify and flag a "retracted" | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-225` | `SHA256:27bb7935305a`
 - **[FORMING_FR] FR-226** (SPROUT) — Acoustic levitation standing-wave phase stability and ESP32-S3 transducer array synchronization | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-226` | `SHA256:3d6d502fa90e`
 - **[FORMING_FR] FR-227** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Mani the Prophet (DETECTIVE, 2_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-227` | `SHA256:041200026c71`
 - **[FORMING_FR] FR-228** (SPROUT) — Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delt | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-228` | `SHA256:321721fa31ec`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-237** (SPROUT) — Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-237` | `SHA256:f68488462450`
 - **[FORMING_FR] FR-238** (SPROUT) — Self-healing state verification and quarantine patterns in DAG memory | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-238` | `SHA256:a77fa343c501`
 - **[FORMING_FR] FR-239** (SPROUT) — Lightweight semantic indexing for static GitHub Pages knowledge bases | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-239` | `SHA256:bf45f2a1e8fb`
+- **[FORMING_FR] FR-240** (SPROUT) — Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-240` | `SHA256:8c4fee82a61c`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0040: Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels | HOSHI-AUTONOMOUS | 0_SOURCES | SHA256:8c4fee82a61c
 [ALMANAC_SYNTHESIZED] ALM-0039: Lightweight semantic indexing for static GitHub Pages knowledge bases | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:bf45f2a1e8fb
 [ALMANAC_SYNTHESIZED] ALM-0038: Self-healing state verification and quarantine patterns in DAG memory | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:a77fa343c501
 [ALMANAC_SYNTHESIZED] ALM-0037: Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes a "partial retraction" (e.g., specific figures vs. the entire witness)? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:f68488462450
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0031: Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" rate in status propagation compared to the 1981-era manual record-keeping benchmarks? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:671a7fb5ebfa
 [ALMANAC_SYNTHESIZED] ALM-0030: Materials Atlas Engine (MAE) multi-spectral resonance indexing and lattice defect prediction | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:0b65018002e6
 [ALMANAC_SYNTHESIZED] ALM-0029: Subspace coherence filtering: separating ambient EMF and metallic interference from directional sensor telemetry | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:6d12b8f2ab02
-[ALMANAC_SYNTHESIZED] ALM-0028: Verification Criterion 1.1:** Can the system maintain the <500ms flagging latency when the delta-update involves a "high-degree" node (e.g., a paper with >10,000 citations)? | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:321721fa31ec
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f
