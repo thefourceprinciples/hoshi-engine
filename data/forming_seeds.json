@@ -559,6 +559,20 @@
       "sha256": "8c4fee82a61c65d006c3afed9bde288e62760e28876205b062d6ae07f04a1f35",
       "water_count": 1,
       "timestamp": "2026-12-30T06:30:56.266220+00:00"
+    },
+    {
+      "framework_id": "FR-241",
+      "origin_alm_id": "ALM-0041",
+      "name": "Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff fun",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-241",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus: Cooperative Entropy-Bounded Game Theory (FR-007)**",
+      "return_phrase": "Return to FR-241 (ALM-0041).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "98de70e8529d57f1360a5e62f913a3896b1e5e5ae7d44579b2a69ede70c62826",
+      "water_count": 1,
+      "timestamp": "2026-12-30T16:07:08.626063+00:00"
     }
   ]
 }

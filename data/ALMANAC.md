@@ -1,7 +1,36 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-30T06:30:56.266220+00:00`
-- **Total Entries:** `40` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-30T16:07:08.626063+00:00`
+- **Total Entries:** `41` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0041 — Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers
+**Timestamp:** `2026-12-30T16:07:08.626063+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0518`) | **Sigillum:** `ecc7e02bdea81d90...`
+
+### **Sweep Stream: hoshi-autonomous**
+**Research Focus: Cooperative Entropy-Bounded Game Theory (FR-007)**
+
+---
+
+### **1. Core Thesis / Finding**
+The stability of multi-agent ledgers relies on a **Cooperative Utility Coefficient ($Q_{CUC}$)**, where agent payoff is not static but decays exponentially as a function of the divergence $D(t)$ between an agent’s local state and the collective neighborhood entropy. By framing Multi-Agent Reinforcement Learning (MARL) as a **variational inference problem** (*A Regularized Opponent Model with Maximum Entropy Objective, 2019*), we can define $Q_{CUC} = C \cdot \exp(-D(t))$ as the "likelihood of optimality." In this framework, cooperation is maintained not through altruism, but by ensuring that the cost of non-cooperative "defection" (e.g., failing to update pseudonyms or state) leads to an unrecoverable loss in local privacy and utility (*On non-cooperative location privacy, 2009*). Stability is achieved when the "neighborhood entropy" of agent contributions is maximized, ensuring no single agent becomes a redundant or parasitic node (*Feature Selection with Neighborhood Entropy-Based Cooperative Game Theory, 2014*).
+
+### **2. Actionable Architectural Implications**
+*   **Entropy-Bounded Payoff Gates:** Implement the $Q_{CUC}$ function as a smart-contract layer in the ledger. If an agent’s divergence $D(t)$ (measured as the KL-divergence between their local ledger submission and the neighborhood mean) exceeds a threshold, their payoff $Q$ drops exponentially, effectively triggering an **Anti-Defection Gate** that restricts their write-access.
+*   **1:1 Round-Robin Nash Equilibrium:** Utilize the "Neighborhood Entropy" metric from the 2014 study to weight agent contributions. In a round-robin sequence, each agent must provide a "significant feature" (unique, non-redundant data) to the ledger. If an agent's contribution is identified as redundant (high neighborhood entropy overlap), their turn is skipped, maintaining a 1:1 ratio of contribution to utility.
+*   **Regularized Opponent Modeling (ROMMEO):** Integrate the ROMMEO objective (2019) into the ledger’s consensus mechanism. Agents should maintain a variational lower bound of their peers' likely moves. This allows the ledger to predict and pre-emptively "quarantine" agents whose predicted $D(t)$ trajectory suggests imminent defection or state-drift.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+*   **Verification Criterion 1.2:** Can the $Q_{CUC}$ function maintain a 1:1 round-robin Nash Equilibrium when the number of agents ($N$) exceeds 1,000, or does the computation of "Neighborhood Entropy" (2014) create a latency bottleneck exceeding the 500ms threshold?
+*   **Verification Criterion 1.2.1:** Does the exponential decay $\exp(-D(t))$ successfully prevent "Sybil-mix" attacks (where one agent creates multiple identities to simulate cooperation) by detecting the lack of feature interdependence?
+*   **Open Question:** How does the "cost of pseudonym change" identified in the 2009 location privacy study map to the "gas cost" or "computational energy" required for state-synchronization in a DAG-based ledger?
+*   **Open Question:** Can we derive a "Universal Constant $C$" for the $Q_{CUC}$ formula that balances the incentive for high-speed updates against the risk of entropy-overflow in real-time JS kernels?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** A Regularized Opponent Model with Maximum Entropy Objective (2019) — `https://doi.org/10.24963/ijcai.2019/85`
+- **[OpenAlex-T2]** Feature Selection with Neighborhood Entropy-Based Cooperative Game Theory (2014) — `https://doi.org/10.1155/2014/479289`
+- **[OpenAlex-T2]** On non-cooperative location privacy: a game-theoretic analysis (2009) — `https://doi.org/10.1145/1653662.1653702`
 
 ---
 
