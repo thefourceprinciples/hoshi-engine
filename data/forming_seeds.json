@@ -573,6 +573,20 @@
       "sha256": "98de70e8529d57f1360a5e62f913a3896b1e5e5ae7d44579b2a69ede70c62826",
       "water_count": 1,
       "timestamp": "2026-12-30T16:07:08.626063+00:00"
+    },
+    {
+      "framework_id": "FR-242",
+      "origin_alm_id": "ALM-0042",
+      "name": "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskite",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-242",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Goldschmidt tolerance factor and octahedral distortion in cubic vs. orthorhombic $ABO_3$ perovskites ($SrTiO_3$, $BaTiO_3$)",
+      "return_phrase": "Return to FR-242 (ALM-0042).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "34866310c47f96d3fb4663592e8ed6a68081647cea67ea59b43e4881df0f93ff",
+      "water_count": 1,
+      "timestamp": "2026-12-30T22:06:33.106746+00:00"
     }
   ]
 }
