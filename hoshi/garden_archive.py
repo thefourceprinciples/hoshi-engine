@@ -100,6 +100,32 @@ def init_garden_archive_db(db_path: Path = DB_PATH) -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_garden_relationship_target ON garden_relationships(target_framework_id)"
         )
+        # Enforce append-only history at the database boundary, not merely by
+        # convention in the Python API. Corrections must be new compensating events.
+        conn.executescript(
+            """
+            CREATE TRIGGER IF NOT EXISTS garden_growth_events_no_update
+            BEFORE UPDATE ON garden_growth_events
+            BEGIN
+                SELECT RAISE(ABORT, 'GARDEN_GROWTH_EVENTS_APPEND_ONLY');
+            END;
+            CREATE TRIGGER IF NOT EXISTS garden_growth_events_no_delete
+            BEFORE DELETE ON garden_growth_events
+            BEGIN
+                SELECT RAISE(ABORT, 'GARDEN_GROWTH_EVENTS_APPEND_ONLY');
+            END;
+            CREATE TRIGGER IF NOT EXISTS garden_relationship_events_no_update
+            BEFORE UPDATE ON garden_relationship_events
+            BEGIN
+                SELECT RAISE(ABORT, 'GARDEN_RELATIONSHIP_EVENTS_APPEND_ONLY');
+            END;
+            CREATE TRIGGER IF NOT EXISTS garden_relationship_events_no_delete
+            BEFORE DELETE ON garden_relationship_events
+            BEGIN
+                SELECT RAISE(ABORT, 'GARDEN_RELATIONSHIP_EVENTS_APPEND_ONLY');
+            END;
+            """
+        )
 
         # Capture legacy records exactly once. New records are tracked through
         # explicit lifecycle events rather than being mislabeled as migrations.
@@ -191,7 +217,7 @@ def list_growth_events(
                 """
                 SELECT * FROM garden_growth_events
                 WHERE framework_id = ?
-                ORDER BY created_at ASC, rowid ASC LIMIT ?
+                ORDER BY created_at DESC, rowid DESC LIMIT ?
                 """,
                 (framework_id.strip().upper(), safe_limit),
             ).fetchall()
@@ -199,10 +225,12 @@ def list_growth_events(
             rows = conn.execute(
                 """
                 SELECT * FROM garden_growth_events
-                ORDER BY created_at ASC, rowid ASC LIMIT ?
+                ORDER BY created_at DESC, rowid DESC LIMIT ?
                 """,
                 (safe_limit,),
             ).fetchall()
+    # Select the newest bounded window, then return it in chronological order.
+    rows = list(reversed(rows))
     return [
         {
             **dict(row),
