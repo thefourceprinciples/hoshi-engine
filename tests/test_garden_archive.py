@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sqlite3
 
 import pytest
 
 from hoshi.db import init_db
 from hoshi.garden import plant_seed, update_stage, water_framework
 from hoshi.garden_archive import (
+    append_growth_event,
     build_garden_graph,
     init_garden_archive_db,
     list_growth_events,
@@ -45,17 +47,16 @@ def test_plant_and_water_append_immutable_growth_events(tmp_path: Path):
 
 def test_legacy_baseline_is_created_once_and_does_not_claim_prior_history(tmp_path: Path):
     db_file = tmp_path / "legacy_garden.db"
-    init_db(db_file)
-    _plant(db_file, "FR-802", "Legacy specimen")
-
-    # Simulate a pre-existing row by removing its new-record event, then run
-    # the one-time migration baseline on a fresh archive metadata table.
-    from hoshi.db import get_conn
-    from contextlib import closing
-
-    with closing(get_conn(db_file)) as conn, conn:
-        conn.execute("DELETE FROM garden_growth_events WHERE framework_id = 'FR-802'")
-        conn.execute("DELETE FROM garden_archive_meta WHERE meta_key = 'legacy_baseline_v1'")
+    # Model a database created before the archive ledger existed. Avoid calling
+    # the current Garden initializer, which would correctly install the ledger.
+    with sqlite3.connect(db_file) as conn:
+        conn.execute(
+            "CREATE TABLE garden_seeds (framework_id TEXT PRIMARY KEY, name TEXT NOT NULL)"
+        )
+        conn.execute(
+            "INSERT INTO garden_seeds (framework_id, name) VALUES (?, ?)",
+            ("FR-802", "Legacy specimen"),
+        )
 
     init_garden_archive_db(db_file)
     init_garden_archive_db(db_file)
@@ -145,3 +146,56 @@ def test_visual_graph_exposes_archive_edges_without_authority(tmp_path: Path):
     assert {"FR-808", "FR-809"}.issubset(node_ids)
     assert len(graph["edges"]) == 1
     assert graph["edges"][0]["review_state"] == "unreviewed"
+
+
+def test_growth_and_relationship_event_ledgers_reject_updates_and_deletes(tmp_path: Path):
+    db_file = tmp_path / "append_only.db"
+    init_db(db_file)
+    _plant(db_file, "FR-810", "Append-only source")
+    _plant(db_file, "FR-811", "Append-only target")
+    edge = propose_relationship(
+        "FR-810", "FR-811", "related", "A reviewable relationship proposal.",
+        created_by="test", db_path=db_file,
+    )
+    growth_event = list_growth_events("FR-810", db_path=db_file)[0]
+
+    with sqlite3.connect(db_file) as conn:
+        with pytest.raises(sqlite3.IntegrityError, match="GARDEN_GROWTH_EVENTS_APPEND_ONLY"):
+            conn.execute(
+                "UPDATE garden_growth_events SET rationale = 'rewritten' WHERE event_id = ?",
+                (growth_event["event_id"],),
+            )
+        with pytest.raises(sqlite3.IntegrityError, match="GARDEN_GROWTH_EVENTS_APPEND_ONLY"):
+            conn.execute(
+                "DELETE FROM garden_growth_events WHERE event_id = ?",
+                (growth_event["event_id"],),
+            )
+        with pytest.raises(sqlite3.IntegrityError, match="GARDEN_RELATIONSHIP_EVENTS_APPEND_ONLY"):
+            conn.execute(
+                "UPDATE garden_relationship_events SET rationale = 'rewritten' WHERE relationship_id = ?",
+                (edge["relationship_id"],),
+            )
+        with pytest.raises(sqlite3.IntegrityError, match="GARDEN_RELATIONSHIP_EVENTS_APPEND_ONLY"):
+            conn.execute(
+                "DELETE FROM garden_relationship_events WHERE relationship_id = ?",
+                (edge["relationship_id"],),
+            )
+
+
+def test_growth_history_limit_returns_latest_events_in_chronological_order(tmp_path: Path):
+    db_file = tmp_path / "bounded_history.db"
+    init_db(db_file)
+    _plant(db_file, "FR-812", "History specimen")
+
+    for sequence in range(205):
+        append_growth_event(
+            "FR-812",
+            event_type="history_marker",
+            actor="test",
+            rationale=f"History marker {sequence}.",
+            snapshot={"sequence": sequence},
+            db_path=db_file,
+        )
+
+    events = list_growth_events("FR-812", limit=3, db_path=db_file)
+    assert [event["snapshot"]["sequence"] for event in events] == [202, 203, 204]
