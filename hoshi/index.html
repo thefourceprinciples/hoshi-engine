@@ -1208,17 +1208,63 @@
         event.source !== window.parent ||
         !GARDEN_BRIDGE_ALLOWED_ORIGINS.has(event.origin) ||
         !request ||
-        request.type !== "LKI_GARDEN_SNAPSHOT_REQUEST_V1" ||
         typeof request.request_id !== "string" ||
         request.request_id.length > 128
       ) return;
 
       await gardenBridgeReady;
-      window.parent.postMessage({
-        type: "HOSHI_GARDEN_SNAPSHOT_RESPONSE_V1",
-        request_id: request.request_id,
-        snapshot: buildGardenBridgeSnapshot()
-      }, event.origin);
+      if (request.type === "LKI_GARDEN_SNAPSHOT_REQUEST_V1") {
+        window.parent.postMessage({
+          type: "HOSHI_GARDEN_SNAPSHOT_RESPONSE_V1",
+          request_id: request.request_id,
+          snapshot: buildGardenBridgeSnapshot()
+        }, event.origin);
+        return;
+      }
+
+      if (request.type === "LKI_GARDEN_HISTORY_REQUEST_V1") {
+        const localId = typeof request.local_id === "string" ? request.local_id.trim().toUpperCase() : "";
+        if (!/^[A-Z0-9][A-Z0-9._-]{0,99}$/.test(localId)) return;
+        let response = {
+          availability: "unavailable",
+          reason: backendOnline ? "history_request_failed" : "standalone_cache_has_no_history",
+          framework_id: localId,
+          events: []
+        };
+        if (backendOnline) {
+          try {
+            const historyResponse = await fetch(
+              `${API_BASE}/api/garden/records/${encodeURIComponent(localId)}/history`,
+              { signal: AbortSignal.timeout(3000) }
+            );
+            if (historyResponse.ok) {
+              const payload = await historyResponse.json();
+              if (payload && Array.isArray(payload.events)) {
+                response = {
+                  availability: "available",
+                  framework_id: localId,
+                  history_semantics: String(payload.history_semantics || ""),
+                  events: payload.events
+                };
+              } else {
+                response.reason = "invalid_history_payload";
+              }
+            } else if (historyResponse.status === 404) {
+              response.reason = "no_history_for_record";
+            } else {
+              response.reason = "history_http_" + historyResponse.status;
+            }
+          } catch (_) {
+            response.reason = "history_request_failed";
+          }
+        }
+        window.parent.postMessage({
+          type: "HOSHI_GARDEN_HISTORY_RESPONSE_V1",
+          request_id: request.request_id,
+          local_id: localId,
+          history: response
+        }, event.origin);
+      }
     });
 
     refreshAll().finally(() => {
