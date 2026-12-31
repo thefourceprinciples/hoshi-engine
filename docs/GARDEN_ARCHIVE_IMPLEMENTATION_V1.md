@@ -43,6 +43,10 @@ Subsequent planting/refresh, watering, and lifecycle-stage changes append events
 
 The snapshot digest protects the captured snapshot representation. It is not a claim that the full record lineage, source authenticity, or institutional truth has been proven.
 
+SQLite triggers reject UPDATE and DELETE operations against both growth-event and relationship-event ledgers. Corrections must be represented by additional events rather than rewriting prior events. This is an application/database invariant, not protection against a privileged actor replacing the database file or dropping schema objects; storage custody and backup controls remain separate requirements.
+
+History queries return the most recent bounded window in chronological order. A bounded response must not silently imply that it contains the complete lifetime history; consumers should disclose truncation when the number of returned events reaches the requested limit.
+
 ## 5. Persistent Mycelium relationships
 
 The `garden_relationships` table stores explicit cross-record edges with unique relationship ID, source and target record IDs, controlled relation type, description, evidence references, provenance metadata, review state, creator label, and timestamp.
