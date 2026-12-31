@@ -697,6 +697,7 @@
         byId.set(id, {
           ...existing,
           framework_id: id,
+          source_origin: "static_almanac_entry",
           name: `[${entry.source || "cloud"}] ${entry.topic || id}`,
           bed,
           almanac_shelfmark: `ALMANAC::${zone}::${bed}::${id}`,
@@ -757,6 +758,8 @@
           const frId = `FR-${String(nextNum++).padStart(3, "0")}`;
           cachedAlmanac.push({
             framework_id: frId,
+            source_origin: "lumen_doc_index_projection",
+            projection_only: true,
             name: title,
             almanac_shelfmark: `ALMANAC::ZONE-200::CANON::${frId}`,
             status: "rooted",
@@ -1148,7 +1151,8 @@
 
     function buildGardenBridgeSnapshot() {
       const records = Array.isArray(cachedAlmanac) ? cachedAlmanac
-        .filter(seed => seed && typeof seed.framework_id === "string" && seed.framework_id.trim())
+        .filter(seed => seed && typeof seed.framework_id === "string" && seed.framework_id.trim() &&
+          (backendOnline || seed.source_origin === "static_almanac_entry"))
         .map(seed => ({
           source_ref: {
             system: "hoshi-engine",
@@ -1172,6 +1176,7 @@
         source: {
           system: "hoshi-engine",
           mode: backendOnline ? "backend_live" : "standalone_cache",
+          record_scope: backendOnline ? "sqlite_garden_records" : "static_almanac_entries_only",
           generated_at: new Date().toISOString()
         },
         records,
