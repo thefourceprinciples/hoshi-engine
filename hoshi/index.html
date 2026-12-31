@@ -374,6 +374,7 @@
 
     let backendOnline = false;
     let cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
+    let cachedGardenGraph = null;
     let cachedMemories = [];
     let selectedFrId = "";
     let canvasNodes = [];
@@ -398,34 +399,28 @@
     }
 
     function computeMyceliumLinks(seed) {
-      if (!seed) return [];
-      const stop = new Set(["the", "and", "for", "with", "under", "core", "tier", "return", "system", "model", "from", "into"]);
-      const words = `${seed.name} ${seed.one_line_invariant}`
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter(w => w.length > 4 && !stop.has(w));
-      const wordSet = new Set(words);
-
-      const links = [];
-      for (const other of cachedAlmanac) {
-        if (other.framework_id === seed.framework_id || other.status === "quarantined") continue;
-        if (seed.sha256 && other.sha256 && seed.sha256 === other.sha256) {
-          links.push({ target: other, kind: "Witness Thread (Tier-A)", score: 10 });
-          continue;
-        }
-        const otherWords = `${other.name} ${other.one_line_invariant}`.toLowerCase().split(/[^a-z0-9]+/);
-        const shared = [...new Set(otherWords.filter(w => wordSet.has(w)))];
-        if (shared.length >= 2) {
-          const sameZone = String(seed.almanac_shelfmark || "").slice(0, 18) === String(other.almanac_shelfmark || "").slice(0, 18);
-          links.push({
-            target: other,
-            kind: sameZone ? `Plot Thread (${shared.slice(0, 2).join(", ")})` : `Isomorphism (${shared.slice(0, 2).join(", ")})`,
-            score: shared.length
-          });
-        }
-      }
-      links.sort((a, b) => b.score - a.score);
-      return links.slice(0, 5);
+      if (!seed || !cachedGardenGraph || !Array.isArray(cachedGardenGraph.edges)) return [];
+      const records = new Map(cachedAlmanac.map(record => [record.framework_id, record]));
+      return cachedGardenGraph.edges
+        .filter(edge =>
+          edge.source_framework_id === seed.framework_id ||
+          edge.target_framework_id === seed.framework_id
+        )
+        .map(edge => {
+          const targetId = edge.source_framework_id === seed.framework_id
+            ? edge.target_framework_id
+            : edge.source_framework_id;
+          const target = records.get(targetId);
+          if (!target) return null;
+          return {
+            target,
+            kind: `${edge.relation_type} · ${edge.review_state}`,
+            score: 0,
+            review_state: edge.review_state,
+            relationship_id: edge.relationship_id
+          };
+        })
+        .filter(Boolean);
     }
 
     function drawGardenCanvas() {
@@ -547,7 +542,7 @@
         const label = `<span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--inv);">🍄 UNDERGROUND MYCELIUM (${links.length}):</span>`;
         tray.innerHTML = label + (links.length
           ? links.map(l => `<button class="mycelium-pill" onclick="openSeedDocument('${l.target.framework_id}')">🔗 ${l.target.framework_id} · ${l.kind}</button>`).join("")
-          : `<span style="font-size:0.72rem; color:var(--muted);">No cross-plot threads detected yet (Water or root more primary sources).</span>`);
+          : `<span style="font-size:0.72rem; color:var(--muted);">No persisted relationship proposals connect this record yet.</span>`);
       }
 
       const out = document.getElementById("engine-output");
@@ -702,6 +697,7 @@
         byId.set(id, {
           ...existing,
           framework_id: id,
+          source_origin: "static_almanac_entry",
           name: `[${entry.source || "cloud"}] ${entry.topic || id}`,
           bed,
           almanac_shelfmark: `ALMANAC::${zone}::${bed}::${id}`,
@@ -738,12 +734,20 @@
         const st = await sRes.json();
         cachedAlmanac = await aRes.json();
         cachedMemories = await mRes.json();
+        cachedGardenGraph = null;
+        try {
+          const graphRes = await fetch(`${API_BASE}/api/garden/graph`, { signal: AbortSignal.timeout(1200) });
+          if (graphRes.ok) cachedGardenGraph = await graphRes.json();
+        } catch (_) {
+          cachedGardenGraph = null;
+        }
         document.getElementById("m-coherence").textContent = Number(st.coherence_score ?? 0.789).toFixed(3);
             } catch (_) {
         backendOnline = false;
         pill.textContent = "STANDALONE CLOUD ARCHIVE (GitHub Pages Vault)";
         pill.className = "pill offline";
         cachedAlmanac = JSON.parse(localStorage.getItem("LUMEN_ALMANAC_SEEDS") || "[]");
+        cachedGardenGraph = null;
         const docIndex = JSON.parse(localStorage.getItem("LUMEN_DOC_INDEX_V1") || "[]");
         const knownNames = new Set(cachedAlmanac.map(s => String(s.name || "").toLowerCase()));
         let nextNum = cachedAlmanac.length + 1;
@@ -754,6 +758,8 @@
           const frId = `FR-${String(nextNum++).padStart(3, "0")}`;
           cachedAlmanac.push({
             framework_id: frId,
+            source_origin: "lumen_doc_index_projection",
+            projection_only: true,
             name: title,
             almanac_shelfmark: `ALMANAC::ZONE-200::CANON::${frId}`,
             status: "rooted",
@@ -1130,7 +1136,101 @@
       if (hit) openSeedDocument(hit.seed.framework_id);
     });
 
-    refreshAll();
+
+    // Read-only parent bridge for the Garden-first Lumen experience.
+    // Hoshi remains the source of these records; Lumen receives a projection,
+    // never authority to mutate this archive through the bridge.
+    const GARDEN_BRIDGE_ALLOWED_ORIGINS = new Set([
+      location.origin,
+      "https://thefourceprinciples.github.io"
+    ]);
+    let resolveGardenBridgeReady;
+    const gardenBridgeReady = new Promise(resolve => {
+      resolveGardenBridgeReady = resolve;
+    });
+
+    function buildGardenBridgeSnapshot() {
+      const records = Array.isArray(cachedAlmanac) ? cachedAlmanac
+        .filter(seed => seed && typeof seed.framework_id === "string" && seed.framework_id.trim() &&
+          (backendOnline || seed.source_origin === "static_almanac_entry"))
+        .map(seed => ({
+          source_ref: {
+            system: "hoshi-engine",
+            local_id: seed.framework_id.trim().toUpperCase()
+          },
+          label: String(seed.name || seed.framework_id).slice(0, 500),
+          plot: String(seed.almanac_shelfmark || "").slice(0, 500),
+          lifecycle_stage: String(seed.status || "unknown").slice(0, 80),
+          invariant: String(seed.one_line_invariant || "").slice(0, 2000)
+        })) : [];
+
+      const relationshipsAvailable = Boolean(
+        backendOnline &&
+        cachedGardenGraph &&
+        Array.isArray(cachedGardenGraph.edges)
+      );
+
+      return {
+        contract: "HOSHI_GARDEN_SCENE_BRIDGE_V1",
+        authority: "visualization_only",
+        source: {
+          system: "hoshi-engine",
+          mode: backendOnline ? "backend_live" : "standalone_cache",
+          record_scope: backendOnline ? "sqlite_garden_records" : "static_almanac_entries_only",
+          generated_at: new Date().toISOString()
+        },
+        records,
+        relationships: {
+          availability: relationshipsAvailable ? "available" : "unavailable",
+          items: relationshipsAvailable ? cachedGardenGraph.edges.map(edge => ({
+            relationship_id: String(edge.relationship_id || ""),
+            source_local_id: String(edge.source_framework_id || ""),
+            target_local_id: String(edge.target_framework_id || ""),
+            relation_type: String(edge.relation_type || "related"),
+            description: String(edge.description || ""),
+            review_state: String(edge.review_state || "unreviewed"),
+            evidence_refs: Array.isArray(edge.evidence_refs) ? edge.evidence_refs.filter(x => typeof x === "string") : [],
+            provenance: edge.provenance && typeof edge.provenance === "object" ? edge.provenance : {}
+          })) : null
+        },
+        limitations: [
+          "framework_id is a Hoshi-local legacy identifier and is not asserted to be an LKI record_id.",
+          "A standalone cache is not proof of a live SQLite archive connection.",
+          "Unavailable relationships are unknown, not an assertion that no relationships exist.",
+          "Garden lifecycle stages are organizational labels, not epistemic confidence or institutional review."
+        ]
+      };
+    }
+
+    window.addEventListener("message", async event => {
+      const request = event.data;
+      if (
+        event.source !== window.parent ||
+        !GARDEN_BRIDGE_ALLOWED_ORIGINS.has(event.origin) ||
+        !request ||
+        request.type !== "LKI_GARDEN_SNAPSHOT_REQUEST_V1" ||
+        typeof request.request_id !== "string" ||
+        request.request_id.length > 128
+      ) return;
+
+      await gardenBridgeReady;
+      window.parent.postMessage({
+        type: "HOSHI_GARDEN_SNAPSHOT_RESPONSE_V1",
+        request_id: request.request_id,
+        snapshot: buildGardenBridgeSnapshot()
+      }, event.origin);
+    });
+
+    refreshAll().finally(() => {
+      resolveGardenBridgeReady();
+      if (window.parent !== window) {
+        let parentOrigin = "";
+        try { parentOrigin = new URL(document.referrer).origin; } catch (_) {}
+        if (GARDEN_BRIDGE_ALLOWED_ORIGINS.has(parentOrigin)) {
+          window.parent.postMessage({ type: "HOSHI_GARDEN_BRIDGE_READY_V1" }, parentOrigin);
+        }
+      }
+    });
   </script>
 </body>
 </html>

@@ -18,6 +18,7 @@ from .cuc_runes import (
 from .capsule_auth import sign_almanac_capsule
 from .db import fetch_latest_state, fetch_recent_memories, init_db
 from .garden import get_almanac_list, plant_seed, water_framework
+from .garden_archive import build_garden_graph, list_growth_events, propose_relationship
 from .router import chronovisor_query, engine_step
 from .file_ingest import IngestError, MAX_UPLOAD_BYTES, process_file
 
@@ -172,6 +173,52 @@ def create_app(config: dict | None = None) -> Flask:
     @app.route("/api/almanac", methods=["GET"])
     def api_almanac():
         return jsonify(get_almanac_list())
+
+    @app.route("/api/garden/graph", methods=["GET"])
+    def api_garden_graph():
+        return jsonify(build_garden_graph())
+
+    @app.route("/api/garden/records/<fr_id>/history", methods=["GET"])
+    def api_garden_record_history(fr_id: str):
+        events = list_growth_events(framework_id=fr_id)
+        if not events:
+            return jsonify({"error": f"{fr_id.upper()} has no Garden history or does not exist."}), 404
+        return jsonify({
+            "framework_id": fr_id.upper(),
+            "history_semantics": "Append-only snapshots; baseline_snapshot records only the state visible at migration time.",
+            "events": events,
+        })
+
+    @app.route("/api/garden/relationships", methods=["POST", "OPTIONS"])
+    def api_garden_relationships():
+        if request.method == "OPTIONS":
+            return ("", 204)
+        denied = authorize_browser_mutation()
+        if denied:
+            return denied
+        data = request.get_json(silent=True) or {}
+        if not isinstance(data, dict):
+            return jsonify({"error": "A JSON object is required."}), 400
+        try:
+            relationship = propose_relationship(
+                source_framework_id=data.get("source_framework_id", ""),
+                target_framework_id=data.get("target_framework_id", ""),
+                relation_type=data.get("relation_type", ""),
+                description=data.get("description", ""),
+                created_by=data.get("created_by", "hoshi-api-client"),
+                evidence_refs=data.get("evidence_refs", []),
+                provenance=data.get("provenance", {}),
+            )
+        except KeyError as exc:
+            return jsonify({"error": str(exc).strip("'")}), 404
+        except (TypeError, ValueError) as exc:
+            return jsonify({"error": str(exc)}), 400
+        return jsonify({
+            "status": "proposed",
+            "authority": "none",
+            "relationship": relationship,
+            "notice": "This edge is unreviewed and does not establish truth, endorsement, or promotion.",
+        }), 201
 
     @app.route("/api/cas/<fr_id>", methods=["GET"])
     def api_cas(fr_id: str):
