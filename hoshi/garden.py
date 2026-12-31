@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 
 from .cuc_runes import compute_sigillum_sha256
 from .db import BASE_DIR, DB_PATH, get_conn, json_dumps, json_loads
+from .garden_archive import append_growth_event, init_garden_archive_db
 
 ALMANAC_JSON_PATH = BASE_DIR / "data" / "almanac.json"
 
@@ -150,6 +151,7 @@ def init_garden_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE garden_seeds ADD COLUMN water_count INTEGER DEFAULT 0")
 
     sync_cloud_almanac_to_garden(db_path)
+    init_garden_archive_db(db_path)
 
 
 def plant_seed(
@@ -195,7 +197,17 @@ def plant_seed(
             """,
             (code, name.strip(), clean_bed, shelfmark, stage, invariant.strip(), ret, quarantine_notes.strip(), rune_sig.strip(), digest),
         )
-    return water_framework(code, level=1, db_path=db_path) or {}
+    result = water_framework(code, level=1, db_path=db_path) or {}
+    if result:
+        append_growth_event(
+            code,
+            event_type="planted_or_replanted",
+            actor="hoshi-system",
+            rationale="Garden record created or refreshed through the planting operation.",
+            snapshot=result,
+            db_path=db_path,
+        )
+    return result
 
 
 def update_stage(fr_id: str, stage: str, note: str = "", db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
@@ -219,7 +231,17 @@ def update_stage(fr_id: str, stage: str, note: str = "", db_path: Path = DB_PATH
                 "UPDATE garden_seeds SET status = ?, rune_sig = ?, updated_at = CURRENT_TIMESTAMP WHERE framework_id = ?",
                 (clean_stage, new_sig, code),
             )
-    return water_framework(code, level=1, db_path=db_path)
+    result = water_framework(code, level=1, db_path=db_path)
+    if result:
+        append_growth_event(
+            code,
+            event_type="stage_changed",
+            actor="hoshi-system",
+            rationale=f"Garden lifecycle stage changed to {clean_stage}; this records a state change, not an epistemic promotion.",
+            snapshot=result,
+            db_path=db_path,
+        )
+    return result
 
 
 def list_garden_seeds(db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
@@ -299,6 +321,16 @@ def water_framework(fr_id: str, level: int = 1, increment: bool = False, db_path
     seed["branches"] = json_loads(seed.pop("branches_json", "[]"), [])
     seed["fruit"] = json_loads(seed.pop("fruit_json", "[]"), [])
     seed["mycelium"] = json_loads(seed.pop("mycelium_json", "[]"), [])
+
+    if increment:
+        append_growth_event(
+            code,
+            event_type="watered",
+            actor="hoshi-system",
+            rationale="A cultivation action advanced the Garden lifecycle counter; no evidence or review status is implied.",
+            snapshot=seed,
+            db_path=db_path,
+        )
 
     if level <= 1:
         return {
