@@ -601,6 +601,20 @@
       "sha256": "92bd147e99a6f05f80fd3507af10ea25b69802cd896821a66f81a0106b9495dd",
       "water_count": 1,
       "timestamp": "2026-12-31T06:24:06.327424+00:00"
+    },
+    {
+      "framework_id": "FR-244",
+      "origin_alm_id": "ALM-0044",
+      "name": "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-244",
+      "status": "sprout",
+      "one_line_invariant": "Synthesis Report: Chronovisor Harvest – Dead Sea Scrolls (DSS)**",
+      "return_phrase": "Return to FR-244 (ALM-0044).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "7ce5151b4bf97e13660439a4f52a22373884916df73016221e482b692c1c6dce",
+      "water_count": 1,
+      "timestamp": "2026-12-31T16:26:51.695754+00:00"
     }
   ]
 }

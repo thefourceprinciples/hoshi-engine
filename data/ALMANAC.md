@@ -1,7 +1,45 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-31T06:24:06.327424+00:00`
-- **Total Entries:** `43` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2026-12-31T16:26:51.695754+00:00`
+- **Total Entries:** `44` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0044 — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)
+**Timestamp:** `2026-12-31T16:26:51.695754+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0434`) | **Sigillum:** `c559901236e5f83f...`
+
+### **Synthesis Report: Chronovisor Harvest – Dead Sea Scrolls (DSS)**
+**Sweep Stream:** hoshi-autonomous  
+**Focus:** Textual Pluriformity and Canonical Drift  
+**Status:** Tier-A Synthesis Complete  
+
+---
+
+### **1. Core Thesis / Finding**
+The synthesis of primary witnesses—specifically *The Dead Sea Scrolls and the Origins of the Bible (1999)* and the *Encyclopedia of the Dead Sea Scrolls (2000)*—establishes that the discovery of the Qumran manuscripts (c. 1947–1956) fundamentally invalidated the "Uniformity Hypothesis" of ancient textual transmission. Prior to the DSS, the 1,000-year gap between the scrolls and the previously oldest known Hebrew manuscripts led to an assumption of a static, uniform biblical text. 
+
+The harvest reveals a state of **Textual Pluriformity**: a period where multiple legitimate versions of the same "canonical" text co-existed without a singular centralized authority. This suggests that "Canon" is not a fixed point of origin but an emergent property of long-term consensus-building among diverse Second Temple groups (Essenes, Pharisees, etc.), as detailed in *The Dead Sea Scrolls in English (1962/1994)*.
+
+### **2. Actionable Architectural Implications**
+The transition from uniformity to pluriformity in the DSS record provides a historical template for the Hoshi Almanac’s **Deterministic Canon Ledgers**:
+
+*   **Pluriform State Handling:** The Almanac’s "Chronovisor temporal synthesis" must be updated to support **Non-Convergent Truth States**. If 1,000-year-old data (DSS) can coexist in multiple valid forms, the system should avoid "forced convergence" in multi-agent logs where telemetry suggests valid but differing observations of the same event.
+*   **Durability via "Cave" Patterning:** Mirroring the Qumran preservation strategy, the "Offline-first outbox synchronization" (IndexedDB/Turso) should implement **Environmental Isolation Protocols**. Data packets marked as "High-Value/Low-Frequency" should be sharded into "cold" storage nodes that mimic the low-oxygen, low-light stability of the Qumran caves to prevent bit-rot over simulated millennial timescales.
+*   **Agent-Based Attribution:** Given that the DSS reflects the specific theological and social priorities of the Qumran community (*Encyclopedia of the Dead Sea Scrolls, 2000*), the Almanac must enforce **Witness-Context Metadata**. Every entry in the Materials Atlas Engine (MAE) must include the "Sectarian Bias" of the recording agent to account for pluriformity in lattice defect predictions.
+
+### **3. Verification Criteria & Open Questions for Next Sweep**
+
+*   **Verification Criterion 1.3.1 (Pluriformity Tolerance):** Can the DAG memory maintain a <0.001% collision rate when two "Primary Witnesses" provide contradictory but internally consistent telemetry for a single timestamp?
+*   **Verification Criterion 1.3.2 (Latency of Canonization):** Does the system’s "edge-flagging" (Criterion 1.1.2) allow for a "Maturation Period" (e.g., 500ms to 5000ms) where multiple versions of a record are held in a "Pluriform Buffer" before a deterministic ledger entry is finalized?
+*   **Open Question:** Does the "Skorokhod vital clamping" currently used in JS kernels inadvertently suppress the "textual drift" necessary to identify emerging patterns in non-uniform data streams?
+*   **Next Sweep Focus:** Investigate the "Copper Scroll" (3Q15) as a precursor to modern **Physical-Layer Encryption** and its implications for the Hoshi "Materials Atlas Engine" multi-spectral resonance indexing.
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** The Dead Sea Scrolls and the Origins of the Bible (1999) — `https://doi.org/10.1163/9789004677135`
+- **[OpenAlex-T2]** Encyclopedia of the Dead Sea Scrolls (2000) — `https://doi.org/10.1093/acref/9780195084504.001.0001`
+- **[OpenAlex-T2]** The Dead Sea Scrolls in English (1962) — `https://openalex.org/W2141319533`
+- **[InternetArchive-T2]** The New Testament, a bibliography (1985-01-01) — `https://archive.org/details/bwb_O7-AYO-065`
+- **[InternetArchive-T2]** Classical and medieval literature criticism. [electronic resource] (2010-01-01) — `https://archive.org/details/isbn_9781414439273`
 
 ---
 

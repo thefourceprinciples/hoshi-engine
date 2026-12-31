@@ -1,6 +1,5 @@
 {
   "queue": [
-    "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
     "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
     "Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac?",
     "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
@@ -38,7 +37,8 @@
     "Skorokhod vital clamping and bounded telemetry overflow prevention in real-time JS kernels",
     "Cooperative Entropy-Bounded Game Theory (FR-007): formalizing Q_CUC = C * exp(-D(t)) payoff functions, primary-witness anti-defection gates, and 1:1 round-robin Nash equilibrium in multi-agent ledgers",
     "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)",
-    "Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter variance when telemetry ingress exceeds the allocated buffer bandwidth by >200%?"
+    "Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter variance when telemetry ingress exceeds the allocated buffer bandwidth by >200%?",
+    "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)"
   ],
   "harvested_hashes": [
     "39e849e18199",
