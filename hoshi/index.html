@@ -1133,7 +1133,99 @@
       if (hit) openSeedDocument(hit.seed.framework_id);
     });
 
-    refreshAll();
+
+    // Read-only parent bridge for the Garden-first Lumen experience.
+    // Hoshi remains the source of these records; Lumen receives a projection,
+    // never authority to mutate this archive through the bridge.
+    const GARDEN_BRIDGE_ALLOWED_ORIGINS = new Set([
+      location.origin,
+      "https://thefourceprinciples.github.io"
+    ]);
+    let resolveGardenBridgeReady;
+    const gardenBridgeReady = new Promise(resolve => {
+      resolveGardenBridgeReady = resolve;
+    });
+
+    function buildGardenBridgeSnapshot() {
+      const records = Array.isArray(cachedAlmanac) ? cachedAlmanac
+        .filter(seed => seed && typeof seed.framework_id === "string" && seed.framework_id.trim())
+        .map(seed => ({
+          source_ref: {
+            system: "hoshi-engine",
+            local_id: seed.framework_id.trim().toUpperCase()
+          },
+          label: String(seed.name || seed.framework_id).slice(0, 500),
+          plot: String(seed.almanac_shelfmark || "").slice(0, 500),
+          lifecycle_stage: String(seed.status || "unknown").slice(0, 80),
+          invariant: String(seed.one_line_invariant || "").slice(0, 2000)
+        })) : [];
+
+      const relationshipsAvailable = Boolean(
+        backendOnline &&
+        cachedGardenGraph &&
+        Array.isArray(cachedGardenGraph.edges)
+      );
+
+      return {
+        contract: "HOSHI_GARDEN_SCENE_BRIDGE_V1",
+        authority: "visualization_only",
+        source: {
+          system: "hoshi-engine",
+          mode: backendOnline ? "backend_live" : "standalone_cache",
+          generated_at: new Date().toISOString()
+        },
+        records,
+        relationships: {
+          availability: relationshipsAvailable ? "available" : "unavailable",
+          items: relationshipsAvailable ? cachedGardenGraph.edges.map(edge => ({
+            relationship_id: String(edge.relationship_id || ""),
+            source_local_id: String(edge.source_framework_id || ""),
+            target_local_id: String(edge.target_framework_id || ""),
+            relation_type: String(edge.relation_type || "related"),
+            description: String(edge.description || ""),
+            review_state: String(edge.review_state || "unreviewed"),
+            evidence_refs: Array.isArray(edge.evidence_refs) ? edge.evidence_refs.filter(x => typeof x === "string") : [],
+            provenance: edge.provenance && typeof edge.provenance === "object" ? edge.provenance : {}
+          })) : null
+        },
+        limitations: [
+          "framework_id is a Hoshi-local legacy identifier and is not asserted to be an LKI record_id.",
+          "A standalone cache is not proof of a live SQLite archive connection.",
+          "Unavailable relationships are unknown, not an assertion that no relationships exist.",
+          "Garden lifecycle stages are organizational labels, not epistemic confidence or institutional review."
+        ]
+      };
+    }
+
+    window.addEventListener("message", async event => {
+      const request = event.data;
+      if (
+        event.source !== window.parent ||
+        !GARDEN_BRIDGE_ALLOWED_ORIGINS.has(event.origin) ||
+        !request ||
+        request.type !== "LKI_GARDEN_SNAPSHOT_REQUEST_V1" ||
+        typeof request.request_id !== "string" ||
+        request.request_id.length > 128
+      ) return;
+
+      await gardenBridgeReady;
+      window.parent.postMessage({
+        type: "HOSHI_GARDEN_SNAPSHOT_RESPONSE_V1",
+        request_id: request.request_id,
+        snapshot: buildGardenBridgeSnapshot()
+      }, event.origin);
+    });
+
+    refreshAll().finally(() => {
+      resolveGardenBridgeReady();
+      if (window.parent !== window) {
+        let parentOrigin = "";
+        try { parentOrigin = new URL(document.referrer).origin; } catch (_) {}
+        if (GARDEN_BRIDGE_ALLOWED_ORIGINS.has(parentOrigin)) {
+          window.parent.postMessage({ type: "HOSHI_GARDEN_BRIDGE_READY_V1" }, parentOrigin);
+        }
+      }
+    });
   </script>
 </body>
 </html>
