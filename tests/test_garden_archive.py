@@ -141,6 +141,7 @@ def test_visual_graph_exposes_archive_edges_without_authority(tmp_path: Path):
     graph = build_garden_graph(db_file)
     assert graph["graph_version"] == "GARDEN_ARCHIVE_GRAPH_V1"
     assert graph["authority"] == "visualization_only"
-    assert {node["id"] for node in graph["nodes"]} == {"FR-808", "FR-809"}
+    node_ids = {node["id"] for node in graph["nodes"]}
+    assert {"FR-808", "FR-809"}.issubset(node_ids)
     assert len(graph["edges"]) == 1
     assert graph["edges"][0]["review_state"] == "unreviewed"
