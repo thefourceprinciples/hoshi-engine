@@ -67,6 +67,12 @@ Relationship lifecycle events are recorded in `garden_relationship_events`.
 
 `GET /api/garden/records/{framework_id}/history` returns the record's append-only snapshots and their migration/history semantics.
 
+### Read-only Lumen scene bridge
+
+The Hoshi page answers a same-origin/allowlisted-parent postMessage request with HOSHI_GARDEN_SCENE_BRIDGE_V1. The response contains source-local record references, labels, Plot shelfmarks, lifecycle labels, invariants, and explicitly available relationship proposals. It reports whether the source is a live backend or standalone browser/static cache.
+
+The bridge is read-only. It does not expose mutation commands. It never converts framework_id into an LKI record_id, never treats a missing relationship set as an empty graph, and includes explicit limitations so the consuming interface can preserve those distinctions. The bridge is a transport projection, not the future canonical LKI_SCENE_V1 contract.
+
 ### Propose a relationship
 
 `POST /api/garden/relationships` accepts a JSON object such as:
