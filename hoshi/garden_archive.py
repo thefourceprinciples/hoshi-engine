@@ -85,6 +85,14 @@ def init_garden_archive_db(db_path: Path = DB_PATH) -> None:
             """
         )
         conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS garden_archive_meta (
+                meta_key TEXT PRIMARY KEY,
+                meta_value TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_garden_growth_record ON garden_growth_events(framework_id, created_at)"
         )
         conn.execute(
@@ -94,33 +102,34 @@ def init_garden_archive_db(db_path: Path = DB_PATH) -> None:
             "CREATE INDEX IF NOT EXISTS idx_garden_relationship_target ON garden_relationships(target_framework_id)"
         )
 
-        # Baselines are intentionally labelled as migration snapshots. They do
-        # not invent evidence, review decisions, or pre-migration history.
-        rows = conn.execute("SELECT * FROM garden_seeds ORDER BY framework_id").fetchall()
-        for row in rows:
-            exists = conn.execute(
-                "SELECT 1 FROM garden_growth_events WHERE framework_id = ? LIMIT 1",
-                (row["framework_id"],),
-            ).fetchone()
-            if exists:
-                continue
-            snapshot = dict(row)
+        # Capture legacy records exactly once. New records are tracked through
+        # explicit lifecycle events rather than being mislabeled as migrations.
+        baseline_done = conn.execute(
+            "SELECT 1 FROM garden_archive_meta WHERE meta_key = 'legacy_baseline_v1'"
+        ).fetchone()
+        if not baseline_done:
+            rows = conn.execute("SELECT * FROM garden_seeds ORDER BY framework_id").fetchall()
+            for row in rows:
+                snapshot = dict(row)
+                conn.execute(
+                    """
+                    INSERT INTO garden_growth_events (
+                        event_id, framework_id, event_type, actor, rationale,
+                        snapshot_json, snapshot_sha256
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        str(uuid.uuid4()),
+                        row["framework_id"],
+                        "baseline_snapshot",
+                        "hoshi-migration",
+                        "Captured the current Garden record during history-ledger initialization; earlier history is unknown.",
+                        _canonical_json(snapshot),
+                        _sha256(snapshot),
+                    ),
+                )
             conn.execute(
-                """
-                INSERT INTO garden_growth_events (
-                    event_id, framework_id, event_type, actor, rationale,
-                    snapshot_json, snapshot_sha256
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    str(uuid.uuid4()),
-                    row["framework_id"],
-                    "baseline_snapshot",
-                    "hoshi-migration",
-                    "Captured the current Garden record during history-ledger initialization; earlier history is unknown.",
-                    _canonical_json(snapshot),
-                    _sha256(snapshot),
-                ),
+                "INSERT INTO garden_archive_meta (meta_key, meta_value) VALUES ('legacy_baseline_v1', 'complete')"
             )
 
 
