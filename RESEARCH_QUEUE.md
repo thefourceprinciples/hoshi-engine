@@ -1,24 +1,23 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `02` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
-- `03` Verification Criterion 1.2.3:** Does the Petri net-based delay estimation accurately predict the <500ms latency requirement for high-degree nodes under stochastic load?
-- `04` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
-- `05` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
-- `06` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
-- `07` Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
-- `08` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
-- `09` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
-- `10` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
-- `11` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
-- `12` Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
-- `13` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
-- `14` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
-- `15` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
+- `01` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `02` Verification Criterion 1.2.3:** Does the Petri net-based delay estimation accurately predict the <500ms latency requirement for high-degree nodes under stochastic load?
+- `03` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+- `04` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
+- `05` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
+- `06` Verification Criterion 1:** Can the STL monitor trigger a "spark shed" event within <2ms of a burst detection to ensure the total pipeline remains under the 10ms threshold?
+- `07` Synthesize Tier-A Chronovisor harvest: Gospel of Mary (DETECTIVE, 3_SOURCES)
+- `08` Rockford and Rock River corridor brownfield remediation, EPA FRS parcel scoring, and municipal infrastructure renewal
+- `09` Synthesize Tier-A Chronovisor harvest: Nag Hammadi library (DETECTIVE, 3_SOURCES)
+- `10` Formal algebraic invariants for multi-subspace state collapse and zero-hallucination CUC entropy bounds
+- `11` Verification Criterion 2:** Does the integration of 1996 baseline ecological data significantly alter the current FRS parcel priority list for the Rock River corridor?
+- `12` Synthesize Tier-A Chronovisor harvest: Artificial Intelligence Act (DETECTIVE, 2_SOURCES)
+- `13` Photonic and acoustic metamaterial wave-guiding for low-power tabletop harmonic field arrays
+- `14` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
+- `15` Automated cross-corpus citation graph construction from OpenAlex and Internet Archive primary witnesses
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-232** (SPROUT) — Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic c | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-232` | `SHA256:dcd158694172`
 - **[FORMING_FR] FR-233** (SPROUT) — Brownfield environmental remediation and municipal civic parcel prioritization in post-industri | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-233` | `SHA256:0749829a8f96`
 - **[FORMING_FR] FR-234** (SPROUT) — Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-f | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-234` | `SHA256:992be7399bb1`
 - **[FORMING_FR] FR-235** (SPROUT) — Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso l | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-235` | `SHA256:b3ff7110299d`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-244** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-244` | `SHA256:7ce5151b4bf9`
 - **[FORMING_FR] FR-245** (SPROUT) — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-245` | `SHA256:dd79440e0586`
 - **[FORMING_FR] FR-246** (SPROUT) — Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge le | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-246` | `SHA256:2e3bc4bf1651`
+- **[FORMING_FR] FR-247** (SPROUT) — How can we implement delta-indexing in a static environment to avoid full-graph re-serializatio | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-247` | `SHA256:fea994c25289`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0047: How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes? | HOSHI-AUTONOMOUS | 2_SOURCES | SHA256:fea994c25289
 [ALMANAC_SYNTHESIZED] ALM-0046: Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:2e3bc4bf1651
 [ALMANAC_SYNTHESIZED] ALM-0045: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:dd79440e0586
 [ALMANAC_SYNTHESIZED] ALM-0044: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:7ce5151b4bf9
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0038: Self-healing state verification and quarantine patterns in DAG memory | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:a77fa343c501
 [ALMANAC_SYNTHESIZED] ALM-0037: Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes a "partial retraction" (e.g., specific figures vs. the entire witness)? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:f68488462450
 [ALMANAC_SYNTHESIZED] ALM-0036: Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:e25956d65cf7
-[ALMANAC_SYNTHESIZED] ALM-0035: Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:b3ff7110299d
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f

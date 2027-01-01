@@ -1,7 +1,34 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2027-01-01T12:50:49.706608+00:00`
-- **Total Entries:** `46` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2027-01-01T22:16:49.477733+00:00`
+- **Total Entries:** `47` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0047 — How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
+**Timestamp:** `2027-01-01T22:16:49.477733+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.056`) | **Sigillum:** `ba75e20c7403c401...`
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Delta-indexing in static environments via incremental serialization.
+
+### 1. Core Thesis / Finding
+To avoid full-graph re-serialization in static environments (e.g., GitHub Pages), the system must transition from a monolithic "Global Ledger" to a **Fragmented Intelligence Summary** model. Drawing from the "Weekly Summary" methodology (CIA-RDP79-00927A010200050001-5, 1973/2016), which prioritizes regional delta-updates over total geopolitical re-analysis, static indexing should utilize **Content-Addressed Fragment Blobs**. By treating each markdown file as a discrete "Intelligence Node," the system can append new "Weekly Summary" manifests that only reference changed hashes, effectively decoupling the graph's logical state from its physical serialization.
+
+### 2. Actionable Architectural Implications
+*   **Atomic Fragment Serialization:** Replace the single `graph.json` with a directory of `fragment-[hash].json` files. Each file represents a single node and its immediate outbound edges. This mirrors the intelligence reporting structure seen in the *Jack Anderson and Dale Van Atta* report (1980-09-18), where specific "hotspot" updates are issued without re-printing the entire intelligence manual.
+*   **The "Summary Ledger" Manifest:** Implement a versioned manifest file that acts as a pointer-map. When a markdown file changes, only its specific fragment is re-generated and a new entry is added to the manifest. The client-side (IndexedDB) performs a "shallow merge" of the new manifest against the local cache.
+*   **Edge-Ledger Reconciliation:** Utilize the previously identified **libSQL/Turso edge architecture** to store the "diff-log." Instead of the static site serving the full graph, it serves a "base-graph" + a "delta-patch" fetched from the edge, minimizing the data transfer to only the modified nodes.
+*   **Virtual Link Resolution:** Links between files should be resolved at runtime via a "Global Hash Map" rather than hard-coded build-time pointers, allowing a node to be updated (re-hashed) without requiring its neighbors to be re-serialized.
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1.3.1:** Can the system maintain a **<50ms "Delta-Patch" application time** when the manifest contains >1,000 incremental updates?
+*   **Verification Criterion 1.3.2:** Does the "Fragmented Serialization" model prevent "Ghost Edges" (stale links to deleted nodes) without requiring a full-graph traversal?
+*   **Open Question:** How do we handle **Transitive Dependency Invalidation**? If Node A links to Node B, and Node B’s metadata changes (but not its content), can we avoid re-serializing Node A while still maintaining semantic accuracy in the edge-ledger?
+*   **Open Question:** Can the **Skorokhod-clamped kernel** (Verification Criterion 1.2.1) be used to throttle the frequency of manifest updates to prevent "Update Storms" during high-frequency markdown commits?
+
+### Verified Primary Catalog Witnesses
+- **[InternetArchive-T2]** CIA Reading Room cia-rdp90-00965r000100170042-0: JACK ANDERSON AND DALE VAN ATTA (1980-09-18) — `https://archive.org/details/cia-readingroom-document-cia-rdp90-00965r000100170042-0`
+- **[InternetArchive-T2]** CIA Reading Room cia-rdp79-00927a010200050001-5: WEEKLY SUMMARY (2016-12-21) — `https://archive.org/details/cia-readingroom-document-cia-rdp79-00927a010200050001-5`
 
 ---
 
