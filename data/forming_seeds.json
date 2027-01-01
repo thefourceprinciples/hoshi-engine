@@ -615,6 +615,20 @@
       "sha256": "7ce5151b4bf97e13660439a4f52a22373884916df73016221e482b692c1c6dce",
       "water_count": 1,
       "timestamp": "2026-12-31T16:26:51.695754+00:00"
+    },
+    {
+      "framework_id": "FR-245",
+      "origin_alm_id": "ALM-0045",
+      "name": "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-245",
+      "status": "sprout",
+      "one_line_invariant": "Research Focus:** Hume-Rothery atomic size mismatch ($\\delta$) and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
+      "return_phrase": "Return to FR-245 (ALM-0045).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "dd79440e05867379e58307bf3023d6ba74741a811bf5f878fa1a50b173fc0393",
+      "water_count": 1,
+      "timestamp": "2027-01-01T01:25:36.420013+00:00"
     }
   ]
 }

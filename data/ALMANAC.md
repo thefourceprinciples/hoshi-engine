@@ -1,7 +1,40 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2026-12-31T16:26:51.695754+00:00`
-- **Total Entries:** `44` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2027-01-01T01:25:36.420013+00:00`
+- **Total Entries:** `45` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0045 — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
+**Timestamp:** `2027-01-01T01:25:36.420013+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0476`) | **Sigillum:** `78bde38e4ac5798f...`
+
+**Sweep Stream:** hoshi-autonomous
+**Research Focus:** Hume-Rothery atomic size mismatch ($\delta$) and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)
+
+### 1. Core Thesis / Finding
+The phase stability of the FeCrNiCoCu high-entropy alloy (HEA) system is governed by a dual-constraint topological and electronic framework. According to *Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys (2015)*, the empirical boundary for solid solution stability requires an atomic size mismatch ($\delta$) of $< 6.6\%$. Within this stable regime, the Valence Electron Concentration (VEC) acts as the primary determinant for lattice symmetry: 
+*   **FCC Stability:** Favored when $\text{VEC} \ge 8.0$.
+*   **BCC Stability:** Favored when $\text{VEC} < 6.87$.
+*   **Duplex (FCC+BCC):** Occurs in the transition zone $6.87 \le \text{VEC} < 8.0$.
+
+In the specific FeCrNiCoCu system, the inclusion of Cu (VEC=11) and Ni (VEC=10) drives the global VEC toward the FCC regime, while Cr (VEC=6) acts as a BCC stabilizer. However, *Atomic packing and size effect on the Hume-Rothery rule (2019)* suggests that simple $\delta$ calculations often overlook local lattice distortions; the "effective" atomic size is modulated by the hybridization of $sd$ orbitals, a mechanism further detailed in *Hybridization Mechanism for Cohesion of Cd-based Quasicrystals (2001)*, which indicates that electronic pseudogaps at the Fermi level stabilize these complex configurations.
+
+### 2. Actionable Architectural Implications
+*   **Phase-Gate Filtering:** HEA design algorithms within the Materials Atlas Engine (MAE) must implement a nested conditional filter: first, a $\delta$-threshold check ($< 6.6\%$) to eliminate intermetallic/Laves phase risks, followed by a VEC-based symmetry assignment.
+*   **Cu-Segregation Modeling:** Architectural models must account for the "Cu-anomaly." Despite a high VEC favoring FCC, Cu has a positive enthalpy of mixing with Fe and Cr, leading to elemental segregation. The system must flag alloys where $\Delta H_{mix} > 0$ as "metastable/segregated" regardless of VEC-predicted symmetry.
+*   **Hybridization Correction:** Integrate an $e/a$ (electrons per atom) ratio correction factor derived from *A test of Hume-Rothery rules for stable quasicrystals (2004)* to refine VEC boundaries when transition metals with partially filled d-shells (Cr, Fe, Co) are dominant.
+
+### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1.3.1:** Can the system predict the transition from single-phase FCC to duplex FCC+BCC in FeCrNiCoCu $X$ variants when Cr content exceeds 20% (lowering VEC below 8.0)?
+*   **Verification Criterion 1.3.2:** Does the inclusion of the "Atomic Packing Efficiency" metric from the 2019 Intermetallics witness reduce the false-positive rate of solid-solution predictions compared to the 2015 $\delta$-only model?
+*   **Open Question:** How does the "lattice friction" induced by the atomic size mismatch $\delta$ correlate with the Skorokhod-clamped telemetry jitter observed in high-stress mechanical simulations?
+*   **Open Question:** Can the "Hybridization Mechanism" (2001) be used to explain the anomalous stability of Cr-rich BCC phases in HEAs where the VEC suggests a duplex structure?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Atomic packing and size effect on the Hume-Rothery rule (2019) — `https://doi.org/10.1016/j.intermet.2019.04.001`
+- **[OpenAlex-T2]** Beyond Atomic Sizes and Hume-Rothery Rules: Understanding and Predicting High-Entropy Alloys (2015) — `https://doi.org/10.1007/s11837-015-1594-2`
+- **[OpenAlex-T2]** A test of Hume-Rothery rules for stable quasicrystals (2004) — `https://doi.org/10.1016/j.jnoncrysol.2003.11.065`
+- **[InternetArchive-T2]** Hybridization Mechanism for Cohesion of Cd-based Quasicrystals (2001-08-06) — `https://archive.org/details/arxiv-cond-mat0012485`
 
 ---
 
