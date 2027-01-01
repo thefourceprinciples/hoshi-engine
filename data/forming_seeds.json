@@ -629,6 +629,20 @@
       "sha256": "dd79440e05867379e58307bf3023d6ba74741a811bf5f878fa1a50b173fc0393",
       "water_count": 1,
       "timestamp": "2027-01-01T01:25:36.420013+00:00"
+    },
+    {
+      "framework_id": "FR-246",
+      "origin_alm_id": "ALM-0046",
+      "name": "Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge le",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-246",
+      "status": "sprout",
+      "one_line_invariant": "Research Synthesis: Stochastic Topology Mapping to libSQL/Turso Edge Ledgers**",
+      "return_phrase": "Return to FR-246 (ALM-0046).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "2e3bc4bf1651106967b5a3639488f7dc5fd06224d1bbb2c0176e366b114b8a5a",
+      "water_count": 1,
+      "timestamp": "2027-01-01T12:50:49.706608+00:00"
     }
   ]
 }

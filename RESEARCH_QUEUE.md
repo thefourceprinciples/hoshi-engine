@@ -1,9 +1,9 @@
 # HOSHI CHRONOVISOR // UNIFIED RESEARCH & SEED QUEUE
 
 ## 1. UPCOMING BALANCED SWEEP QUEUE (NEXT ROTATION)
-- `01` Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac?
-- `02` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
-- `03` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `01` How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?
+- `02` Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression
+- `03` Verification Criterion 1.2.3:** Does the Petri net-based delay estimation accurately predict the <500ms latency requirement for high-degree nodes under stochastic load?
 - `04` Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
 - `05` Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\Delta)$) or the total library size ($O(N)$)?
 - `06` Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides
@@ -18,7 +18,6 @@
 - `15` Synthesize Tier-A Chronovisor harvest: Brownfield 17201 (BASE, 1_SOURCES)
 
 ## 2. FORMING FR-XXX FRAMEWORK SEEDS (ZONE-200 / ZONE-300)
-- **[FORMING_FR] FR-231** (SPROUT) — Verification Criterion 1.1.2:** Does the AI-driven edge-flagging introduce a "false-positive" r | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-231` | `SHA256:671a7fb5ebfa`
 - **[FORMING_FR] FR-232** (SPROUT) — Chronovisor temporal synthesis: cross-linking multi-agent sleep-cycle logs into deterministic c | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-232` | `SHA256:dcd158694172`
 - **[FORMING_FR] FR-233** (SPROUT) — Brownfield environmental remediation and municipal civic parcel prioritization in post-industri | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-233` | `SHA256:0749829a8f96`
 - **[FORMING_FR] FR-234** (SPROUT) — Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-f | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-234` | `SHA256:992be7399bb1`
@@ -33,8 +32,10 @@
 - **[FORMING_FR] FR-243** (SPROUT) — Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter varianc | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-243` | `SHA256:92bd147e99a6`
 - **[FORMING_FR] FR-244** (SPROUT) — Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-244` | `SHA256:7ce5151b4bf9`
 - **[FORMING_FR] FR-245** (SPROUT) — Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-e | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-245` | `SHA256:dd79440e0586`
+- **[FORMING_FR] FR-246** (SPROUT) — Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge le | `ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-246` | `SHA256:2e3bc4bf1651`
 
 ## 3. RECENT COMPLETED ALMANAC SYNTHESES
+[ALMANAC_SYNTHESIZED] ALM-0046: Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:2e3bc4bf1651
 [ALMANAC_SYNTHESIZED] ALM-0045: Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu) | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:dd79440e0586
 [ALMANAC_SYNTHESIZED] ALM-0044: Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES) | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:7ce5151b4bf9
 [ALMANAC_SYNTHESIZED] ALM-0043: Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter variance when telemetry ingress exceeds the allocated buffer bandwidth by >200%? | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:92bd147e99a6
@@ -46,7 +47,6 @@
 [ALMANAC_SYNTHESIZED] ALM-0037: Criterion 1.1.2.1.a:** Can the system maintain the <0.01% FPR when a high-degree node undergoes a "partial retraction" (e.g., specific figures vs. the entire witness)? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:f68488462450
 [ALMANAC_SYNTHESIZED] ALM-0036: Autonomous prompt-seed mutation: deriving high-leverage follow-up research queries from open Almanac questions | HOSHI-AUTONOMOUS | 3_SOURCES | SHA256:e25956d65cf7
 [ALMANAC_SYNTHESIZED] ALM-0035: Offline-first outbox synchronization patterns between browser IndexedDB and edge libSQL/Turso ledgers | HOSHI-AUTONOMOUS | 4_SOURCES | SHA256:b3ff7110299d
-[ALMANAC_SYNTHESIZED] ALM-0034: Verification Criterion 1.1.2.1:** Can the system achieve a <0.01% false-positive rate in edge-flagging while maintaining the <500ms latency requirement for high-degree nodes? | HOSHI-AUTONOMOUS | 5_SOURCES | SHA256:992be7399bb1
 
 ## 4. CHRONOVISOR TIER-A HARVESTED ANCHORS
 [HARVESTED] Dead Sea Scrolls | DETECTIVE | 4_SOURCES | SHA256:976a6a34c74f

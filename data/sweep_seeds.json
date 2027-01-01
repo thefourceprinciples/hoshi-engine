@@ -1,8 +1,8 @@
 {
   "queue": [
-    "Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac?",
     "How can we implement delta-indexing in a static environment to avoid full-graph re-serialization when a single markdown file changes?",
     "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary dendrite suppression",
+    "Verification Criterion 1.2.3:** Does the Petri net-based delay estimation accurately predict the <500ms latency requirement for high-degree nodes under stochastic load?",
     "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?",
     "Serialization Latency:** Does the update time scale linearly with the number of changed files ($O(\\Delta)$) or the total library size ($O(N)$)?",
     "Interstitial hydrogen storage thermodynamics and lattice expansion embrittlement in transition-metal hydrides",
@@ -38,7 +38,8 @@
     "Goldschmidt tolerance factor and octahedral distortion in cubic vs orthorhombic ABO3 perovskites (SrTiO3, BaTiO3)",
     "Verification Criterion 1.2.1:** Can the Skorokhod-clamped kernel maintain a <2ms jitter variance when telemetry ingress exceeds the allocated buffer bandwidth by >200%?",
     "Synthesize Tier-A Chronovisor harvest: Dead Sea Scrolls (DETECTIVE, 4_SOURCES)",
-    "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)"
+    "Hume-Rothery atomic size mismatch delta and VEC phase stability boundaries in FCC vs BCC high-entropy alloys (FeCrNiCoCu)",
+    "Hardware Mapping:** How do these stochastic topologies map to the specific libSQL/Turso edge ledger architecture previously identified in the Almanac?"
   ],
   "harvested_hashes": [
     "39e849e18199",
