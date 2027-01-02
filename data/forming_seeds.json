@@ -685,6 +685,20 @@
       "sha256": "fcc3ae99d3398cc61909839499583437ee9d9d869bede7b7f5812ada55b47bee",
       "water_count": 1,
       "timestamp": "2027-01-02T15:21:19.989343+00:00"
+    },
+    {
+      "framework_id": "FR-250",
+      "origin_alm_id": "ALM-0050",
+      "name": "Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-250",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Summary: Skorokhod Clamping & Latency Resilience under 500% Burst",
+      "return_phrase": "Return to FR-250 (ALM-0050).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "60a355657f82156581888769f9536022bf0cc4f14118dfa8e2397acbb64fdbf6",
+      "water_count": 1,
+      "timestamp": "2027-01-02T20:45:36.972864+00:00"
     }
   ]
 }

@@ -1,7 +1,39 @@
 # Hoshi Unified Farmer's Almanac
 
-- **Last Updated (UTC):** `2027-01-02T15:21:19.989343+00:00`
-- **Total Entries:** `49` | **CUC Breaker Limit:** `D(t) <= 0.150`
+- **Last Updated (UTC):** `2027-01-02T20:45:36.972864+00:00`
+- **Total Entries:** `50` | **CUC Breaker Limit:** `D(t) <= 0.150`
+
+---
+
+## ALM-0050 — Does the Skorokhod clamping logic maintain telemetry latency within a <10ms window during a 500% burst in data volume?
+**Timestamp:** `2027-01-02T20:45:36.972864+00:00` | **Source:** `hoshi-autonomous` | **Status:** `VERIFIED` | **Gate:** `ᛡ → ᛥ → ᛪ` (`D(t)=0.0518`) | **Sigillum:** `2dd92ae4d35b6b78...`
+
+### Sweep Summary: Skorokhod Clamping & Latency Resilience under 500% Burst
+
+**Sweep Stream:** hoshi-autonomous  
+**Research Focus:** Evaluation of Skorokhod clamping logic for maintaining <10ms telemetry latency during 500% data volume bursts.
+
+---
+
+#### 1. Core Thesis / Finding
+Skorokhod clamping logic, when augmented with **Budget-Obedient Hysteretic Gating (BOSC)** and **Signal Temporal Logic (STL) monitoring**, can theoretically maintain a <10ms latency window by transitioning from passive buffer management to an active, contract-based "budget obedience" model. While traditional clamping prevents overflow, the integration of **stochastic temporal contracts** (as seen in *A proof-carrying architecture for synthetic genetic logic circuits*, 2026) allows the system to treat the 10ms limit as a verifiable invariant rather than a soft target. Under a 500% burst, the system must utilize a "pre-decision difficulty signal" to shed non-critical telemetry "sparks" before the Skorokhod boundary is breached.
+
+#### 2. Actionable Architectural Implications
+*   **Hysteretic Gating Integration:** Implement the BOSC pattern (*Budget-Obedient Hysteretic Gating for LLM Inference*, 2026) to manage the "telemetry budget." This involves an amortized O(1) decision gate that permits or denies optional high-fidelity telemetry packets based on the current proximity to the Skorokhod boundary.
+*   **Runtime STL Monitoring:** Deploy exact online STL monitors (*Runtime Monitoring of Robot Behavior with Model-Checked Differentiable Ternary Logic Networks*, 2026) to check the observed telemetry prefix against the <10ms requirement. This allows the kernel to "commit" to a clamping strategy earlier than traditional reactive buffers.
+*   **Proof-Carrying Telemetry:** Adopt a "Proof-Carrying" architecture for the JS kernel where each telemetry batch carries a "local stochastic contract" (*PCS-Bio*, 2026). This ensures that even during a 500% burst, the discrepancy bounds between the surrogate (clamped) data and the target (raw) data remain within the safety margin required for state verification.
+*   **Pre-Decision Shedding:** Utilize a constant-cost difficulty signal to identify "high-cost" telemetry nodes (e.g., high-degree nodes in the DAG) and apply aggressive clamping or "partial retraction" to these specific nodes to preserve the <10ms window for the broader ledger.
+
+#### 3. Verification Criteria & Open Questions for Next Sweep
+*   **Verification Criterion 1.2.4:** Can the system maintain the <10ms latency window when the "pre-decision difficulty signal" itself becomes a bottleneck during the 500% burst?
+*   **Verification Criterion 1.2.5:** Does the "hysteretic gating" introduce harmonic oscillations in telemetry ingress that could interfere with the Skorokhod boundary's stability?
+*   **Open Question:** How does the "surrogate-to-target discrepancy bound" from PCS-Bio map to the semantic loss incurred when Skorokhod clamping aggressively truncates telemetry during peak burst?
+*   **Open Question:** Can the "differentiable ternary logic" used in robot monitoring be repurposed to optimize the Skorokhod clamping parameters in real-time as the burst evolves?
+
+### Verified Primary Catalog Witnesses
+- **[OpenAlex-T2]** Runtime Monitoring of Robot Behavior with Model-Checked Differentiable Ternary Logic Networks (2026) — `https://doi.org/10.48550/arxiv.2612.22822`
+- **[OpenAlex-T2]** A proof-carrying architecture for synthetic genetic logic circuits under stochastic temporal contracts (2026) — `https://doi.org/10.48550/arxiv.2609.38218`
+- **[OpenAlex-T2]** Budget-Obedient Hysteretic Gating for LLM Inference (2026) — `https://doi.org/10.5281/zenodo.18124785`
 
 ---
 
