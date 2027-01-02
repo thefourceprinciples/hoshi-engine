@@ -657,6 +657,20 @@
       "sha256": "fea994c25289ff99abb6328106c6177ec7277a8864c27ce52225c56cb7aebc12",
       "water_count": 1,
       "timestamp": "2027-01-01T22:16:49.477733+00:00"
+    },
+    {
+      "framework_id": "FR-248",
+      "origin_alm_id": "ALM-0048",
+      "name": "Garnet-type Li7La3Zr2O12 (LLZO) solid electrolyte lithium-ion conductivity and grain-boundary d",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-248",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: LLZO Grain-Boundary Engineering & Dendrite Suppression**",
+      "return_phrase": "Return to FR-248 (ALM-0048).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "58ad5eaf5ff1c8cf7835704f4b696fcae9da312bfc2c13f937712266798dc0fe",
+      "water_count": 1,
+      "timestamp": "2027-01-02T06:19:23.363841+00:00"
     }
   ]
 }
