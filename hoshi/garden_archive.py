@@ -446,6 +446,8 @@ def request_observation_review(
             )
             claim_snapshot = dict(claim)
             claim_snapshot.update({
+                "relationship_id": relationship_id,
+                "observation_id": observation,
                 "review_request": payload,
                 "review_request_actor": reviewer,
                 "review_request_rationale": reason,
