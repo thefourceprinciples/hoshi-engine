@@ -14,6 +14,9 @@ from hoshi.garden_archive import (
     list_growth_events,
     list_relationships,
     propose_relationship,
+    list_relationship_events,
+    request_observation_review,
+    review_relationship,
 )
 
 
