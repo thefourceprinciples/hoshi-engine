@@ -347,6 +347,195 @@ def list_relationships(
     ]
 
 
+
+
+REVIEW_DECISIONS = {"accepted", "rejected", "inconclusive"}
+
+
+def list_relationship_events(
+    relationship_id: str,
+    *,
+    db_path: Path = DB_PATH,
+) -> List[Dict[str, Any]]:
+    """Return the append-only event history for one explicit relationship."""
+    identity = str(relationship_id or "").strip()
+    if not identity:
+        raise ValueError("GARDEN_RELATIONSHIP_ID_REQUIRED")
+    with closing(get_conn(db_path)) as conn:
+        rows = conn.execute(
+            """
+            SELECT * FROM garden_relationship_events
+            WHERE relationship_id = ?
+            ORDER BY created_at ASC, rowid ASC
+            """,
+            (identity,),
+        ).fetchall()
+    return [
+        {**dict(row), "payload": json_loads(row["payload_json"], {})}
+        for row in rows
+    ]
+
+
+def request_observation_review(
+    observation_framework_id: str,
+    *,
+    actor: str,
+    rationale: str,
+    db_path: Path = DB_PATH,
+) -> Dict[str, Any]:
+    """Append bounded review requests for claims explicitly linked to an observation.
+
+    Only supports and contradicts edges are review-relevant. The function
+    records a request; it does not alter the claim or decide the relationship.
+    """
+    observation = str(observation_framework_id or "").strip().upper()
+    reviewer = str(actor or "").strip()
+    reason = str(rationale or "").strip()
+    if not observation:
+        raise ValueError("GARDEN_OBSERVATION_ID_REQUIRED")
+    if not reviewer or not reason:
+        raise ValueError("GARDEN_REVIEW_ACTOR_AND_RATIONALE_REQUIRED")
+
+    relationship_ids: List[str] = []
+    affected: List[str] = []
+    with closing(get_conn(db_path)) as conn, conn:
+        exists = conn.execute(
+            "SELECT 1 FROM garden_seeds WHERE framework_id = ?", (observation,)
+        ).fetchone()
+        if not exists:
+            raise KeyError(f"GARDEN_RECORD_NOT_FOUND:{observation}")
+
+        edges = conn.execute(
+            """
+            SELECT * FROM garden_relationships
+            WHERE relation_type IN ('supports', 'contradicts')
+              AND (source_framework_id = ? OR target_framework_id = ?)
+            ORDER BY relationship_id ASC
+            """,
+            (observation, observation),
+        ).fetchall()
+
+        for edge in edges:
+            source = edge["source_framework_id"]
+            target = edge["target_framework_id"]
+            claim_id = target if source == observation else source
+            claim = conn.execute(
+                "SELECT * FROM garden_seeds WHERE framework_id = ?", (claim_id,)
+            ).fetchone()
+            if claim is None:
+                raise KeyError(f"GARDEN_REVIEW_CLAIM_NOT_FOUND:{claim_id}")
+
+            relationship_id = edge["relationship_id"]
+            payload = {
+                "observation_id": observation,
+                "claim_id": claim_id,
+                "relationship_id": relationship_id,
+                "relation_type": edge["relation_type"],
+                "review_state": edge["review_state"],
+            }
+            conn.execute(
+                """
+                INSERT INTO garden_relationship_events (
+                    event_id, relationship_id, event_type, actor, rationale, payload_json
+                ) VALUES (?, ?, 'review_requested', ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()), relationship_id, reviewer, reason,
+                    _canonical_json(payload),
+                ),
+            )
+            claim_snapshot = dict(claim)
+            claim_snapshot.update({
+                "relationship_id": relationship_id,
+                "observation_id": observation,
+                "review_request": payload,
+                "review_request_actor": reviewer,
+                "review_request_rationale": reason,
+            })
+            conn.execute(
+                """
+                INSERT INTO garden_growth_events (
+                    event_id, framework_id, event_type, actor, rationale,
+                    snapshot_json, snapshot_sha256
+                ) VALUES (?, ?, 'review_requested', ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()), claim_id, reviewer, reason,
+                    _canonical_json(claim_snapshot), _sha256(claim_snapshot),
+                ),
+            )
+            relationship_ids.append(relationship_id)
+            affected.append(claim_id)
+
+    return {
+        "response_version": "GARDEN_RESPONSE_V1",
+        "observation_id": observation,
+        "affected_record_ids": sorted(set(affected)),
+        "relationship_ids": relationship_ids,
+        "authority": "review_request_only",
+    }
+
+
+def review_relationship(
+    relationship_id: str,
+    *,
+    decision: str,
+    actor: str,
+    rationale: str,
+    db_path: Path = DB_PATH,
+) -> Dict[str, Any]:
+    """Record an explicit human review decision without rewriting event history."""
+    identity = str(relationship_id or "").strip()
+    outcome = str(decision or "").strip().lower()
+    reviewer = str(actor or "").strip()
+    reason = str(rationale or "").strip()
+    if not identity:
+        raise ValueError("GARDEN_RELATIONSHIP_ID_REQUIRED")
+    if outcome not in REVIEW_DECISIONS:
+        raise ValueError("INVALID_GARDEN_REVIEW_DECISION")
+    if not reviewer:
+        raise ValueError("GARDEN_REVIEW_HUMAN_ACTOR_REQUIRED")
+    if not reason:
+        raise ValueError("GARDEN_REVIEW_RATIONALE_REQUIRED")
+
+    with closing(get_conn(db_path)) as conn, conn:
+        edge = conn.execute(
+            "SELECT * FROM garden_relationships WHERE relationship_id = ?",
+            (identity,),
+        ).fetchone()
+        if edge is None:
+            raise KeyError(f"GARDEN_RELATIONSHIP_NOT_FOUND:{identity}")
+        if edge["review_state"] != "unreviewed":
+            raise ValueError("GARDEN_RELATIONSHIP_ALREADY_REVIEWED")
+
+        payload = {
+            "relationship_id": identity,
+            "source_framework_id": edge["source_framework_id"],
+            "target_framework_id": edge["target_framework_id"],
+            "relation_type": edge["relation_type"],
+            "decision": outcome,
+            "review_state": outcome,
+            "authority": "human_review_record",
+        }
+        conn.execute(
+            "UPDATE garden_relationships SET review_state = ? WHERE relationship_id = ?",
+            (outcome, identity),
+        )
+        conn.execute(
+            """
+            INSERT INTO garden_relationship_events (
+                event_id, relationship_id, event_type, actor, rationale, payload_json
+            ) VALUES (?, ?, 'review_decision', ?, ?, ?)
+            """,
+            (
+                str(uuid.uuid4()), identity, reviewer, reason,
+                _canonical_json(payload),
+            ),
+        )
+
+    return payload
+
+
 def build_garden_graph(db_path: Path = DB_PATH) -> Dict[str, Any]:
     """Return archive-backed nodes and explicit edges for visualization."""
     from .garden import list_garden_seeds

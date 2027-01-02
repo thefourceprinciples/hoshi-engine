@@ -14,6 +14,9 @@ from hoshi.garden_archive import (
     list_growth_events,
     list_relationships,
     propose_relationship,
+    list_relationship_events,
+    request_observation_review,
+    review_relationship,
 )
 
 
@@ -199,3 +202,170 @@ def test_growth_history_limit_returns_latest_events_in_chronological_order(tmp_p
 
     events = list_growth_events("FR-812", limit=3, db_path=db_file)
     assert [event["snapshot"]["sequence"] for event in events] == [202, 203, 204]
+
+
+def test_observation_review_targets_only_explicitly_connected_claims(tmp_path: Path):
+    db_file = tmp_path / "response_targets.db"
+    init_db(db_file)
+    _plant(db_file, "FR-813", "Initial claim")
+    _plant(db_file, "FR-814", "Supporting evidence")
+    _plant(db_file, "FR-815", "Contradictory evidence")
+    _plant(db_file, "FR-816", "New observation")
+    _plant(db_file, "FR-817", "Unrelated control")
+
+    support = propose_relationship(
+        "FR-814", "FR-813", "supports", "Evidence supports the claim.",
+        created_by="test", db_path=db_file,
+    )
+    contradiction = propose_relationship(
+        "FR-816", "FR-813", "contradicts", "New observation challenges the claim.",
+        created_by="test", db_path=db_file,
+    )
+    propose_relationship(
+        "FR-815", "FR-817", "related", "A non-review relationship.",
+        created_by="test", db_path=db_file,
+    )
+
+    result = request_observation_review(
+        "FR-816", actor="test-observer",
+        rationale="A new observation may alter the claim's evidential position.",
+        db_path=db_file,
+    )
+
+    assert result["observation_id"] == "FR-816"
+    assert water_framework("FR-816", level=2, db_path=db_file)["framework_id"] == "FR-816"
+    assert result["affected_record_ids"] == ["FR-813"]
+    assert result["relationship_ids"] == [contradiction["relationship_id"]]
+    assert support["relationship_id"] not in result["relationship_ids"]
+    assert "FR-817" not in result["affected_record_ids"]
+
+
+def test_observation_review_appends_request_events_without_rewriting_history(tmp_path: Path):
+    db_file = tmp_path / "response_events.db"
+    init_db(db_file)
+    _plant(db_file, "FR-818", "Claim")
+    _plant(db_file, "FR-819", "Observation")
+    edge = propose_relationship(
+        "FR-819", "FR-818", "contradicts", "Observation challenges claim.",
+        created_by="test", db_path=db_file,
+    )
+    before = list_growth_events("FR-818", db_path=db_file)
+
+    request_observation_review(
+        "FR-819", actor="test-observer", rationale="Review requested.",
+        db_path=db_file,
+    )
+
+    after = list_growth_events("FR-818", db_path=db_file)
+    assert len(after) == len(before) + 1
+    assert after[:-1] == before
+    assert after[-1]["event_type"] == "review_requested"
+    assert after[-1]["snapshot"]["relationship_id"] == edge["relationship_id"]
+    relationship_events = list_relationship_events(edge["relationship_id"], db_path=db_file)
+    assert relationship_events[-1]["event_type"] == "review_requested"
+
+
+def test_review_request_does_not_change_existing_claim_conclusion(tmp_path: Path):
+    db_file = tmp_path / "response_preservation.db"
+    init_db(db_file)
+    _plant(db_file, "FR-820", "Claim to preserve")
+    _plant(db_file, "FR-821", "New observation")
+    before = water_framework("FR-820", level=2, db_path=db_file)
+    original = (before["status"], before["one_line_invariant"])
+
+    propose_relationship(
+        "FR-821", "FR-820", "contradicts", "Potential contradiction.",
+        created_by="test", db_path=db_file,
+    )
+    request_observation_review(
+        "FR-821", actor="test-observer", rationale="Assess new evidence.",
+        db_path=db_file,
+    )
+    after = water_framework("FR-820", level=2, db_path=db_file)
+    assert (after["status"], after["one_line_invariant"]) == original
+
+
+def test_review_decision_requires_human_actor_and_appends_revision(tmp_path: Path):
+    db_file = tmp_path / "human_review.db"
+    init_db(db_file)
+    _plant(db_file, "FR-822", "Claim")
+    _plant(db_file, "FR-823", "Observation")
+    edge = propose_relationship(
+        "FR-823", "FR-822", "contradicts", "Potential contradiction.",
+        created_by="test", db_path=db_file,
+    )
+    request_observation_review(
+        "FR-823", actor="test-observer", rationale="Review requested.",
+        db_path=db_file,
+    )
+
+    with pytest.raises(ValueError, match="GARDEN_REVIEW_HUMAN_ACTOR_REQUIRED"):
+        review_relationship(
+            edge["relationship_id"], decision="accepted", actor="",
+            rationale="No reviewer.", db_path=db_file,
+        )
+
+    reviewed = review_relationship(
+        edge["relationship_id"], decision="accepted",
+        actor="human-steward", rationale="Evidence independently checked.",
+        db_path=db_file,
+    )
+    assert reviewed["review_state"] == "accepted"
+    events = list_relationship_events(edge["relationship_id"], db_path=db_file)
+    assert events[-1]["event_type"] == "review_decision"
+    assert events[-1]["actor"] == "human-steward"
+    assert events[-1]["payload"]["decision"] == "accepted"
+    with pytest.raises(ValueError, match="GARDEN_RELATIONSHIP_ALREADY_REVIEWED"):
+        review_relationship(
+            edge["relationship_id"], decision="rejected",
+            actor="second-steward", rationale="A second decision is not a revision.",
+            db_path=db_file,
+        )
+
+
+def test_unrelated_observation_does_not_trigger_global_review(tmp_path: Path):
+    db_file = tmp_path / "response_isolation.db"
+    init_db(db_file)
+    _plant(db_file, "FR-824", "Claim")
+    _plant(db_file, "FR-825", "Evidence")
+    _plant(db_file, "FR-826", "Unrelated observation")
+    edge = propose_relationship(
+        "FR-825", "FR-824", "supports", "Evidence supports claim.",
+        created_by="test", db_path=db_file,
+    )
+    unrelated_history = list_growth_events("FR-824", db_path=db_file)
+
+    result = request_observation_review(
+        "FR-826", actor="test-observer", rationale="Independent observation.",
+        db_path=db_file,
+    )
+    assert result["affected_record_ids"] == []
+    assert result["relationship_ids"] == []
+    assert list_growth_events("FR-824", db_path=db_file) == unrelated_history
+    assert [event["event_type"] for event in list_relationship_events(
+        edge["relationship_id"], db_path=db_file
+    )] == ["proposed"]
+
+
+def test_reviewed_relationship_state_is_visible_but_not_authoritative(tmp_path: Path):
+    db_file = tmp_path / "response_graph.db"
+    init_db(db_file)
+    _plant(db_file, "FR-827", "Claim")
+    _plant(db_file, "FR-828", "Observation")
+    edge = propose_relationship(
+        "FR-828", "FR-827", "contradicts", "Potential contradiction.",
+        created_by="test", db_path=db_file,
+    )
+    request_observation_review(
+        "FR-828", actor="test-observer", rationale="Review requested.",
+        db_path=db_file,
+    )
+    review_relationship(
+        edge["relationship_id"], decision="inconclusive",
+        actor="human-steward", rationale="Available evidence is insufficient.",
+        db_path=db_file,
+    )
+
+    graph = build_garden_graph(db_file)
+    assert graph["authority"] == "visualization_only"
+    assert graph["edges"][0]["review_state"] == "inconclusive"
