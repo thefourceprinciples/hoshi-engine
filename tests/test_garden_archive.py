@@ -233,6 +233,7 @@ def test_observation_review_targets_only_explicitly_connected_claims(tmp_path: P
     )
 
     assert result["observation_id"] == "FR-816"
+    assert water_framework("FR-816", level=2, db_path=db_file)["framework_id"] == "FR-816"
     assert result["affected_record_ids"] == ["FR-813"]
     assert result["relationship_ids"] == [contradiction["relationship_id"]]
     assert support["relationship_id"] not in result["relationship_ids"]
@@ -314,6 +315,12 @@ def test_review_decision_requires_human_actor_and_appends_revision(tmp_path: Pat
     assert events[-1]["event_type"] == "review_decision"
     assert events[-1]["actor"] == "human-steward"
     assert events[-1]["payload"]["decision"] == "accepted"
+    with pytest.raises(ValueError, match="GARDEN_RELATIONSHIP_ALREADY_REVIEWED"):
+        review_relationship(
+            edge["relationship_id"], decision="rejected",
+            actor="second-steward", rationale="A second decision is not a revision.",
+            db_path=db_file,
+        )
 
 
 def test_unrelated_observation_does_not_trigger_global_review(tmp_path: Path):
@@ -326,6 +333,7 @@ def test_unrelated_observation_does_not_trigger_global_review(tmp_path: Path):
         "FR-825", "FR-824", "supports", "Evidence supports claim.",
         created_by="test", db_path=db_file,
     )
+    unrelated_history = list_growth_events("FR-824", db_path=db_file)
 
     result = request_observation_review(
         "FR-826", actor="test-observer", rationale="Independent observation.",
@@ -333,6 +341,7 @@ def test_unrelated_observation_does_not_trigger_global_review(tmp_path: Path):
     )
     assert result["affected_record_ids"] == []
     assert result["relationship_ids"] == []
+    assert list_growth_events("FR-824", db_path=db_file) == unrelated_history
     assert [event["event_type"] for event in list_relationship_events(
         edge["relationship_id"], db_path=db_file
     )] == ["proposed"]
