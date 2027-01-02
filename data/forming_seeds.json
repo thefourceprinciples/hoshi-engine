@@ -671,6 +671,20 @@
       "sha256": "58ad5eaf5ff1c8cf7835704f4b696fcae9da312bfc2c13f937712266798dc0fe",
       "water_count": 1,
       "timestamp": "2027-01-02T06:19:23.363841+00:00"
+    },
+    {
+      "framework_id": "FR-249",
+      "origin_alm_id": "ALM-0049",
+      "name": "Verification Criterion 1.2.3:** Does the Petri net-based delay estimation accurately predict th",
+      "bed": "RESEARCH",
+      "almanac_shelfmark": "ALMANAC::ZONE-200::RESEARCH_MODELS::RESEARCH::FR-249",
+      "status": "sprout",
+      "one_line_invariant": "Sweep Synthesis: Verification Criterion 1.2.3**",
+      "return_phrase": "Return to FR-249 (ALM-0049).",
+      "rune_sig": "ᛡ → ᛥ → ᛪ",
+      "sha256": "fcc3ae99d3398cc61909839499583437ee9d9d869bede7b7f5812ada55b47bee",
+      "water_count": 1,
+      "timestamp": "2027-01-02T15:21:19.989343+00:00"
     }
   ]
 }
